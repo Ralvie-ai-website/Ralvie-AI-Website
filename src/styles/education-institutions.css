@@ -7,3 +7,7 @@
 .education-visual .support-widget{bottom:36px}
 .education-visual .visit-widget{left:-18px;top:58%;bottom:auto;transform:translateY(-50%)}
 @media(max-width:620px){.education-visual .admission-screen{left:-10px}}
+
+/* Keep the campus overview compact within the preview card. */
+.campus-screen article b{font-size:.75rem}
+.campus-screen article small{font-size:.5rem}
