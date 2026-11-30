@@ -5,8 +5,9 @@ import Footer from '../../../components/Footer.astro';
 import Icon from '../../../components/Icon.astro';
 import ProductivityFinalCta from '../../../components/ProductivityFinalCta.astro';
 import { Image } from 'astro:assets';
-import enterpriseHeroImage from '../../../assets/enterprise hero section image.jpg';
+import enterpriseHeroImage from '../../../assets/enterprise-hero.jpg';
 import '../../../styles/enterprise.css';
+import '../../../styles/industry-preview-typography.css';
 
 const title = 'Enterprise Workforce Productivity & Analytics Platform | Ralvie AI';
 const description = 'Give enterprise leaders clearer visibility into workforce activity, time, projects, tasks, workload, and productivity with Ralvie AI Productivity.';
@@ -26,7 +27,7 @@ const features = [['monitor','Automatic activity','Capture supported application
 ---
 <Layout title={title} description={description} theme="light" showScene={false}>
   <Header title="Ralvie AI" theme="light"/><script type="application/ld+json" is:inline set:html={JSON.stringify(schema)}/>
-  <main class="enterprise-page pt-(--header-height)">
+  <main class="enterprise-page">
     <section class="enterprise-hero"><div class="enterprise-shell hero-grid">
       <div class="hero-copy"><span class="eyebrow">RALVIE AI PRODUCTIVITY FOR ENTERPRISE</span><h1 class="industry-title-lines"><span>Turn Workforce</span><span>Activity Into</span><span><em>Enterprise Intelligence.</em></span></h1><p class="industry-description-lines"><span>Understand how work happens across teams, projects,</span><span>departments, and locations—without adding more</span><span>manual reporting for employees.</span></p><div class="hero-actions"><a href="https://me.ralvie.ai/auth/signup" target="_blank" rel="noopener noreferrer" class="primary-btn">Start your free trial <Icon name="arrow-right"/></a><a href="#get-started" class="secondary-btn"><Icon name="calendar"/> Book a demo</a></div><small>Workforce analytics · AI timesheets · Workload visibility · Project intelligence</small></div>
       <div class="hero-visual">

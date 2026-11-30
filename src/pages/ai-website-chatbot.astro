@@ -49,7 +49,7 @@ const faqSchema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:
 <Layout title={title} description={description}>
   <Header title="Ralvie AI" theme="light" />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
-  <main class="chat-page pt-(--header-height)">
+  <main class="chat-page">
     <section class="hero">
       <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="container-page hero-grid">
@@ -295,4 +295,11 @@ const faqSchema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:
   @media(max-width:700px){.channels{grid-template-columns:1fr;padding-top:94px}.channels .core{top:0;transform:translate(-50%,0)}.omnichannel .section-title h2>span{white-space:normal}}
   @media(max-width:600px){h1{font-size:3.2rem}.section{padding:5rem 0}.hero-actions{flex-direction:column}.proof{display:grid;grid-template-columns:1fr 1fr}.chat-shell{--shell-pad:.9rem;padding:var(--shell-pad)}.chat-body{height:350px}.intent{overflow:auto}.feature-grid,.action-grid,.industry-grid,.source-grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.final-cta .secondary{margin:.7rem 0 0}.comparison-list span,.comparison-list b{font-size:.69rem;padding:.75rem}.channels>a,.channels>article{padding:1.1rem}}
   .composer [data-composer-text]{position:relative;min-width:0;overflow:hidden;white-space:nowrap;color:#59627b}.composer.is-typing [data-composer-text]:after{content:'';display:inline-block;width:1px;height:1em;margin-left:2px;background:#5368e7;vertical-align:-2px;animation:composer-caret .7s steps(1) infinite}.composer.is-typing{border-color:rgba(83,104,231,.34);box-shadow:0 0 0 3px rgba(83,104,231,.07)}.composer.is-sending button{transform:scale(.9);box-shadow:0 0 0 5px rgba(82,104,231,.12)}.composer button{transition:transform .18s ease,box-shadow .18s ease}@keyframes composer-caret{50%{opacity:0}}
+  .chat-page{padding-top:0!important}.chat-page>.hero{display:block!important;margin-top:0!important;padding-top:calc(var(--header-height) + 1.5rem)!important}
+
+  /* Preserve the designed title lines without allowing them to cross into the
+     live-chat panel at wide browser zoom levels. */
+  .chat-page .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+  .chat-page .hero-copy{min-width:0;}
+  .chat-page .hero-copy h1{max-width:100%;font-size:clamp(3.2rem,5vw,5.25rem);}
 </style>

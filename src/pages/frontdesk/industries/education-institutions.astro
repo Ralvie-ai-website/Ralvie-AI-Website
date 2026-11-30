@@ -5,9 +5,10 @@ import Footer from '../../../components/Footer.astro';
 import Icon from '../../../components/Icon.astro';
 import FrontdeskFinalCta from '../../../components/FrontdeskFinalCta.astro';
 import { Image } from 'astro:assets';
-import educationImage from '../../../assets/Education.jpg';
+import educationImage from '../../../assets/education-hero.jpg';
 import '../../../styles/real-estate.css';
 import '../../../styles/education-institutions.css';
+import '../../../styles/industry-preview-typography.css';
 
 const title = 'AI Receptionist for Schools, Colleges & Universities | Ralvie AI Frontdesk';
 const description = 'Help education institutions answer student and parent enquiries 24/7, automate admissions questions, route calls, capture enquiries, and schedule campus visits.';
@@ -26,7 +27,7 @@ const schema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq
 ---
 <Layout title={title} description={description} theme="light" showScene={false}>
   <Header title="Ralvie AI" theme="light"/><script type="application/ld+json" is:inline set:html={JSON.stringify(schema)}/>
-  <main class="estate-page education-page pt-(--header-height)">
+  <main class="estate-page education-page">
     <section class="estate-hero education-mesh"><div class="estate-shell hero-grid"><div class="hero-copy"><span class="estate-pill"><i></i> RALVIE AI FRONTDESK FOR EDUCATION</span><h1 class="industry-title-lines"><span>Give Every Student, Parent,</span><span>and Prospect a Faster Way</span><span><em>to Get Answers.</em></span></h1><p class="industry-description-lines"><span>Answer common questions and capture prospective-student enquiries.</span><span>Support admissions workflows, schedule campus visits, and route</span><span>people to the right department—24/7.</span></p><div class="estate-actions"><a href="https://app.frontdesk.ralvie.ai/client-trial" target="_blank" rel="noopener noreferrer" class="estate-primary">Start your free trial <Icon name="arrow-right"/></a><a href="#get-started" class="estate-secondary"><Icon name="calendar"/> Book a demo</a></div><small>24/7 student support · Admissions enquiries · Smart routing · Multilingual support</small></div>
       <div class="estate-visual education-visual"><Image src={educationImage} alt="Students and staff at an education institution" class="estate-image education-image" widths={[640,960,1280]} sizes="(max-width:920px) 100vw, 52vw" loading="eager"/><div class="admission-screen"><header><div><small>NEW ADMISSIONS ENQUIRY</small><strong>Prospective student</strong></div><span>Qualified</span></header><div class="student-row"><span>AK</span><div><b>Amelia Khan</b><small>International applicant</small></div></div><div class="admission-data"><p><small>PROGRAM</small><b>MSc Data Science</b></p><p><small>INTAKE</small><b>Fall 2027</b></p><p><small>CAMPUS</small><b>Main Campus</b></p></div><footer><span><Icon name="sparkles"/> Intent understood</span><b>Send to admissions →</b></footer></div><div class="visit-widget"><span><Icon name="calendar"/></span><div><small>CAMPUS VISITS</small><strong>18 scheduled</strong><em>6 spaces remaining</em></div></div><div class="support-widget"><span><Icon name="headset"/></span><div><small>LIVE SUPPORT</small><strong>94% answered</strong><em>Today</em></div></div></div>
     </div></section>

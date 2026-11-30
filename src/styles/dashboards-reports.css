@@ -3,6 +3,13 @@
 @media(max-width:1050px){.reports-hero-ui{min-width:500px}.report-kpis{grid-template-columns:1fr 1fr}.report-widget{min-width:145px}.dark-insight-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.reports-hero-ui{min-width:0;margin-top:45px}.widget-live,.widget-growth{right:1%}.widget-report{left:1%}.report-feature-grid,.audience-report-grid{grid-template-columns:1fr 1fr}.report-flow{flex-wrap:wrap}.report-flow>i{display:none}.report-studio-section .split{grid-template-columns:1fr}.report-builder{margin-top:30px}}
 @media(max-width:620px){.reports-hero-ui{padding:14px 14px 155px}.report-canvas{grid-template-columns:1fr}.report-canvas>aside{display:none}.report-widget{min-width:calc(50% - 7px)}.widget-live{top:auto;right:auto;bottom:82px;left:0}.widget-report{left:auto;right:0;bottom:82px}.widget-growth{right:0;bottom:17px}.report-feature-grid,.audience-report-grid,.dark-insight-grid{grid-template-columns:1fr}.builder-fields{grid-template-columns:1fr}.reports-final-cta{padding:80px 0}.reports-final-cta h2{font-size:42px}}
+@media(min-width:901px){.reports-hero-ui{left:-32px}}
+
+/* Match audience-report cards to the shared workflow-card type scale. */
+.audience-report-grid h3{font-size:18px}.audience-report-grid p{font-size:13px;line-height:1.55}
+
+/* Give the dashboard hero a clearer outer edge against the mesh background. */
+.reports-hero-ui.dashboard-app{border-color:#c8cede}
 
 .reports-hero{padding-bottom:72px}
 @media(max-width:900px){.reports-hero{padding-bottom:60px}}

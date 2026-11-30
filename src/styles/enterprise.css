@@ -30,3 +30,5 @@
 
 /* Exact outlined-label treatment for the Enterprise workflow key title. */
 .enterprise-page .dark-section .section-head .eyebrow{min-height:2.45rem!important;padding:.24rem 1.45rem!important;border:1.5px solid transparent!important;border-radius:999px!important;background:transparent!important;background-image:none!important;box-shadow:inset 0 1px 0 rgb(255 255 255 / 55%),0 13px 30px rgb(7 15 55 / 38%),0 0 32px rgb(101 99 239 / 21%)!important;color:#a9a1ff!important;font-family:var(--font-sans)!important;font-size:.82rem!important;font-weight:700!important;letter-spacing:-.02em!important;line-height:1.4!important}.enterprise-page .dark-section .section-head .eyebrow::before{display:block!important}
+
+.industry-title-lines>span{display:block}

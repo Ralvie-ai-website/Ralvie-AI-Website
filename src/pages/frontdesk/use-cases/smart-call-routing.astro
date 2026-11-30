@@ -7,6 +7,7 @@ import '../../../styles/customer-support.css';
 import '../../../styles/support-typography-fix.css';
 import '../../../styles/smart-call-routing.css';
 import '../../../styles/smart-call-routing-overrides.css';
+import '../../../styles/frontdesk-preview-typography.css';
 
 const title = 'Smart AI Call Routing & Call Transfer | Ralvie AI Frontdesk';
 const description = 'Route every caller to the right person, department, location, or workflow with Ralvie AI Frontdesk. Understand caller intent, answer routine questions, capture context, and intelligently transfer calls when human assistance is needed.';
@@ -43,7 +44,7 @@ const faqSchema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:
 <Layout title={title} description={description} theme="light" showScene={false}>
   <Header title="Ralvie AI" theme="light" />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
-  <main class="support-page routing-page pt-(--header-height)">
+  <main class="support-page routing-page">
     <section class="support-hero routing-hero">
       <i class="route-orb orb-one"></i><i class="route-orb orb-two"></i>
       <div class="support-shell routing-hero-grid">

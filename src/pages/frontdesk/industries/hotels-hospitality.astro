@@ -5,8 +5,9 @@ import Footer from '../../../components/Footer.astro';
 import Icon from '../../../components/Icon.astro';
 import FrontdeskFinalCta from '../../../components/FrontdeskFinalCta.astro';
 import { Image } from 'astro:assets';
-import hotelImage from '../../../assets/hotels and hospitlaity.jpg';
+import hotelImage from '../../../assets/hotels-hero.jpg';
 import '../../../styles/hotels-hospitality.css';
+import '../../../styles/industry-preview-typography.css';
 
 const title = 'AI Receptionist for Hotels & Hospitality | Ralvie AI Frontdesk';
 const description = 'Help hotels answer guest calls, handle routine enquiries, route requests, support reservation workflows, and stay available 24/7 with Ralvie AI Frontdesk.';
@@ -24,7 +25,7 @@ const schema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq
 ---
 <Layout title={title} description={description} theme="light" showScene={false}>
   <Header title="Ralvie AI" theme="light"/><script type="application/ld+json" is:inline set:html={JSON.stringify(schema)}/>
-  <main class="hotel-page pt-(--header-height)">
+  <main class="hotel-page">
     <section class="hotel-hero hotel-mesh"><div class="hotel-shell hero-grid"><div class="hero-copy"><span class="hotel-pill"><i></i> RALVIE AI FRONTDESK FOR HOTELS & HOSPITALITY</span><h1 class="industry-title-lines"><span>Give Every Guest</span><span>an Always-Available</span><span><em>Front Desk.</em></span></h1><p class="industry-description-lines"><span>Answer routine questions, support reservation enquiries, and</span><span>capture guest requests. Route calls and keep conversations</span><span>moving across every channel—24/7.</span></p><div class="hotel-actions"><a href="https://app.frontdesk.ralvie.ai/client-trial" target="_blank" rel="noopener noreferrer" class="hotel-primary">Start your free trial <Icon name="arrow-right"/></a><a href="#get-started" class="hotel-secondary"><Icon name="calendar"/> Book a demo</a></div><small>24/7 guest support · Multilingual conversations · Smart routing · Guest request intake</small></div>
       <div class="hotel-visual"><Image src={hotelImage} alt="Hotel reception team welcoming a guest" class="hotel-image" widths={[640,960,1280]} sizes="(max-width:920px) 100vw, 52vw" loading="eager"/><div class="guest-card"><span><Icon name="bell"/></span><div><small>GUEST REQUESTS</small><strong>38 active</strong><em>Across 4 departments</em></div></div><div class="stay-screen"><header><div><small>RESERVATION ENQUIRY</small><strong>Stay request</strong></div><span>Ready</span></header><div class="stay-guest"><span>LM</span><div><b>Leah Martin</b><small>2 guests · 3 nights</small></div></div><div class="stay-data"><p><small>CHECK-IN</small><b>18 Sep</b></p><p><small>ROOM</small><b>King suite</b></p><p><small>PROPERTY</small><b>City Hotel</b></p></div><footer><span><Icon name="sparkles"/> Intent understood</span><b>Route to reservations</b></footer></div></div>
     </div></section>

@@ -184,11 +184,14 @@
   border: 1px solid #ececf0;
 }
 .productivity-page .media-card.lilac {
+  border: 1.5px solid rgba(104, 87, 190, 0.29);
   background: #f0ebfb;
 }
 .productivity-page .media-card.cyan {
+  border: 1.5px solid rgba(79, 154, 184, 0.29);
   background: #edf6fa;
 }
 .productivity-page .media-card.rose {
+  border: 1.5px solid rgba(177, 104, 146, 0.29);
   background: #f8eef5;
 }

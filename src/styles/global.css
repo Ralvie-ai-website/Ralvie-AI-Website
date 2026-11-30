@@ -239,9 +239,10 @@
   }
 }
 
-/* The fixed header overlays every page hero; do not leave an opaque header-height strip. */
+/* Keep the header-height space inside page flow so page artwork can paint behind
+   the transparent fixed navigation. */
 main[class~="pt-(--header-height)"] {
-  padding-top: 0 !important;
+  padding-top: var(--header-height) !important;
 }
 
 /* Unified key-title capsule used across hero and section headings. */
@@ -1183,9 +1184,14 @@ html body main :is(
    readable while the interactive preview receives the extra room. */
 @media (min-width: 1600px) {
   .phone-page .hero-grid,
-  .chat-page .hero-grid,
   .forms-page .hero .hero-grid {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) !important;
+  }
+
+  /* Keep chatbot copy and its demo in separate columns at wide/low-zoom
+     viewports. Its fixed title lines must never extend under the demo. */
+  .chat-page .hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
   }
 }
 
@@ -1562,7 +1568,9 @@ html body main .key-title-reference{display:inline-flex!important;align-items:ce
 html body main .enterprise-page .dark-section .section-head .eyebrow.key-title-reference::before{display:block!important;content:''!important}
 
 /* Compact outlined key titles in every dark section of the six AI Frontdesk pages. */
-html body main:is(.phone-page,.chat-page,.email-page,.crm-page,.voice-page,.forms-page) > section.hero{margin-top:clamp(1.5rem,3vw,2.75rem)!important}
+/* The frontdesk hero is the page's topmost surface. A margin here exposed the
+   body behind the transparent header and produced the visible horizontal gap. */
+html body main:is(.phone-page,.chat-page,.email-page,.crm-page,.voice-page,.forms-page) > section.hero{margin-top:0!important}
 html body main:is(.phone-page,.chat-page,.email-page,.crm-page,.voice-page,.forms-page) section:is([class*="dark"],.conversation-band,.knowledge,.knowledge-band,.label-section,.control-section,.story,.customize,.insights,.everywhere,.how,.action-band,.night-section,.frontdesk-core-features,.other-features,.pf-motion-section,.pf-responsible,.pf-final,.other-core-features,.frontdesk-shared-cta,.final-cta) :is(.section-title,.section-head,.reveal,.copy,.knowledge-copy,.other-features__head) > :is(.eyebrow,.hero-eyebrow,.cta-pill,.other-features__eyebrow),
 html body main.phone-page .conversation-band .conversation-label{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:max-content!important;min-height:2.45rem!important;padding:.1rem .8rem!important;border:1.5px solid transparent!important;border-radius:999px!important;background:linear-gradient(var(--frontdesk-key-title-surface,#171e49),var(--frontdesk-key-title-surface,#171e49)) padding-box,linear-gradient(100deg,#a8c6ff 0%,#9f8df5 50%,#9a5cdf 100%) border-box!important;box-shadow:inset 0 1px 0 rgb(255 255 255 / 22%),0 10px 24px rgb(13 20 62 / 20%)!important;color:#aaa2ff!important;-webkit-text-fill-color:#aaa2ff!important;font-family:var(--font-sans)!important;font-size:.88rem!important;font-weight:700!important;letter-spacing:-.025em!important;line-height:1.25!important;text-align:center!important;text-transform:none!important}
 html body main:is(.phone-page,.chat-page,.email-page,.crm-page,.voice-page,.forms-page) section.final-cta{--frontdesk-key-title-surface:#141b46}
@@ -1614,6 +1622,32 @@ html body main.forms-page .capabilities .section-title>.eyebrow{background:#1119
 html body main:is(.phone-page,.chat-page,.email-page,.crm-page,.voice-page,.forms-page) section:is(.conversation-band,.knowledge-band,.label-section,.control-section,.story,.customize,.insights,.everywhere,.how,.action-band,.night-section,.frontdesk-core-features,.other-features,.pf-motion-section,.pf-responsible,.pf-final,.other-core-features,.frontdesk-shared-cta,.final-cta,.capabilities) .eyebrow{background:#111943!important;background-image:none!important;border:2px solid #8e82ef!important;color:#b4a8ff!important;-webkit-text-fill-color:#b4a8ff!important;box-shadow:0 14px 30px rgba(8,13,48,.3)!important}
 html body main.frontdesk-page p.chip{background:#111943!important;background-image:none!important;border:2px solid #8e82ef!important;color:#b4a8ff!important;-webkit-text-fill-color:#b4a8ff!important;box-shadow:0 14px 30px rgba(8,13,48,.3)!important}
 html body main.forms-page .channels .text-link{display:none!important}
+
+/* Keep final CTAs aligned to the homepage reference: concise descriptions and compact actions. */
+html body main :is(.productivity-shared-cta,.frontdesk-shared-cta,section.final-cta) :is(.cta-inner,.cta-content,.container-page,.workforce-cta__inner)>p,
+html body main section.final-cta>.container-page>p{max-width:1100px!important;margin:28px auto 0!important;color:#b7bfd7!important;font-size:16px!important;line-height:1.7!important}
+html body main :is(.productivity-shared-cta,.frontdesk-shared-cta,section.final-cta) :is(.cta-actions,.workforce-cta__actions)>a{min-height:48px!important;height:48px!important;gap:13px!important;padding:0 31px!important;border-radius:17px!important;font-size:16px!important;font-weight:800!important}
+html body main :is(.productivity-shared-cta,.frontdesk-shared-cta,section.final-cta) :is(.cta-actions,.workforce-cta__actions)>a svg{width:21px!important;height:21px!important}
+
+/* Use the homepage CTA's navy gradient and ambient color wash site-wide. */
+html body main :is(.productivity-shared-cta,.frontdesk-shared-cta,section.final-cta){background:radial-gradient(circle at 50% 52%,rgba(74,117,184,.25),transparent 42%),linear-gradient(115deg,rgba(116,84,178,.2),transparent 34%),linear-gradient(135deg,#171d4c 0%,#182453 50%,#151b47 100%)!important}
+html body main :is(.productivity-shared-cta,.frontdesk-shared-cta) :is(.cta-glow,.cta-orb),html body main section.final-cta:not(:has(.workforce-cta))>.mesh,html body main section.final-cta:not(:has(.workforce-cta))>.cta-orb{display:none!important}
+
 @media(max-width:900px){html body main.crm-page .story-grid{grid-template-columns:1fr!important;gap:3rem!important}}
 html body main:is(.phone-page,.chat-page,.email-page,.crm-page,.voice-page,.forms-page) section:is([class*="dark"],.conversation-band,.knowledge,.knowledge-band,.label-section,.control-section,.story,.customize,.insights,.everywhere,.how,.action-band,.night-section,.frontdesk-core-features,.other-features,.pf-motion-section,.pf-responsible,.pf-final,.other-core-features,.frontdesk-shared-cta,.final-cta) :is(.section-title,.section-head,.reveal,.copy,.knowledge-copy,.other-features__head) > :is(.eyebrow,.hero-eyebrow,.cta-pill,.other-features__eyebrow)::before,
 html body main.phone-page .conversation-band .conversation-label::before{display:none!important;content:none!important}
+/* The audience/industry card grid is not part of the Frontdesk product pages. */
+html body main:is(.phone-page, .chat-page, .email-page, .crm-page, .voice-page, .forms-page) :is(.industries, .teams) {
+  display: none !important;
+}
+
+main:is(.phone-page, .chat-page, .email-page, .crm-page, .voice-page, .forms-page) {
+  background: linear-gradient(180deg, #fbfcff 0%, #f4f6ff 100%);
+  /* Start the hero at the viewport edge; the hero owns the header clearance. */
+  padding-top: 0 !important;
+}
+
+main:is(.phone-page, .chat-page, .email-page, .crm-page, .voice-page, .forms-page) > .hero {
+  align-items: flex-start !important;
+  padding-top: calc(1.5rem + var(--header-height)) !important;
+}

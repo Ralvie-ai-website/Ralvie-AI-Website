@@ -1,0 +1,6 @@
+/* Keep the ten industry hero mockups legible at the shared product-preview scale. */
+:is(.agency-page .agency-hero-visual,.consult-page .consult-visual,.pro-page .pro-visual,.saas-page .saas-hero-visual,.enterprise-page .hero-visual,.estate-page .estate-visual,.health-page .health-visual,.hotel-page .hotel-visual) :is(small,em){font-size:10px}
+:is(.agency-page .agency-hero-visual,.consult-page .consult-visual,.pro-page .pro-visual,.saas-page .saas-hero-visual,.enterprise-page .hero-visual,.estate-page .estate-visual,.health-page .health-visual,.hotel-page .hotel-visual) :is(header strong,footer b){font-size:14px}
+
+/* Industry headlines are authored as semantic line spans; keep every line separate. */
+.industry-title-lines>span{display:block}

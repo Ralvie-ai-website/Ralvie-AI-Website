@@ -315,6 +315,7 @@ const solutionItemIcon = (item: string, category: string) => {
 
       <a href="/pricing" class="nav-trigger">Pricing</a>
       <a href="/contact" class="nav-trigger">Contact us</a>
+      <a href="/blog" class="nav-trigger">Blog</a>
     </div>
 
     <div class="hidden items-center gap-4 lg:flex">
@@ -373,6 +374,7 @@ const solutionItemIcon = (item: string, category: string) => {
     ))}
     <a href="/pricing">Pricing</a>
     <a href="/contact">Contact us</a>
+    <a href="/blog">Blog</a>
     <a href="/book-demo" class="mobile-menu-demo">Book a demo</a>
   </div>
 </header>
@@ -622,12 +624,17 @@ const solutionItemIcon = (item: string, category: string) => {
     align-items: center;
     gap: var(--space-sm);
     padding: var(--space-md);
+    border: 1px solid transparent;
     border-radius: var(--radius-md);
     text-align: left;
     transition: background-color 0.2s ease;
   }
   .mega-tab:hover {
     background-color: var(--color-surface-container-high);
+  }
+  .mega-tab:hover,
+  .mega-tab.is-active {
+    border-color: rgba(120, 131, 238, 0.52);
   }
   .mega-tab-icon {
     display: flex;
@@ -648,13 +655,13 @@ const solutionItemIcon = (item: string, category: string) => {
   }
   .mega-product-pane {
     margin-left: 0.75rem;
-    border: 1px solid rgba(120, 131, 238, 0.28);
+    border: 1px solid rgba(120, 131, 238, 0.38);
     border-radius: calc(var(--radius-lg) - 0.15rem);
     background:
-      radial-gradient(circle at 6% 8%, rgba(226, 216, 255, 0.46), transparent 38%),
-      radial-gradient(circle at 92% 12%, rgba(218, 227, 255, 0.5), transparent 42%),
-      radial-gradient(circle at 55% 108%, rgba(221, 243, 255, 0.42), transparent 46%),
-      linear-gradient(145deg, rgba(251, 249, 255, 0.99), rgba(245, 248, 255, 0.99));
+      radial-gradient(circle at 6% 8%, rgba(226, 216, 255, 0.2), transparent 38%),
+      radial-gradient(circle at 92% 12%, rgba(218, 227, 255, 0.22), transparent 42%),
+      radial-gradient(circle at 55% 108%, rgba(221, 243, 255, 0.18), transparent 46%),
+      linear-gradient(145deg, rgba(255, 255, 255, 0.99), rgba(252, 253, 255, 0.99));
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.16),
       0 18px 42px rgba(55, 57, 137, 0.18);
@@ -707,6 +714,9 @@ const solutionItemIcon = (item: string, category: string) => {
   .mega-solution-rail {
     justify-content: flex-start;
   }
+  .solution-tab.is-active {
+    border-color: rgba(120, 131, 238, 0.52);
+  }
   .solution-tab-arrow {
     margin-left: auto;
     opacity: 0.45;
@@ -721,6 +731,11 @@ const solutionItemIcon = (item: string, category: string) => {
     background-color: var(--color-surface-container-high);
   }
   .solution-tab.is-active .mega-tab-icon {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    color: var(--color-on-primary);
+  }
+  .product-tab:hover .mega-tab-icon,
+  .solution-tab:hover .mega-tab-icon {
     background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
     color: var(--color-on-primary);
   }
@@ -882,7 +897,7 @@ const solutionItemIcon = (item: string, category: string) => {
     background-color: var(--color-surface-container-high);
   }
   .mega-head:hover .mega-cta {
-    transform: translateX(2px);
+    transform: translateX(7px);
   }
   .mega-head-sub {
     margin-top: var(--space-2xs);
@@ -897,7 +912,7 @@ const solutionItemIcon = (item: string, category: string) => {
     border-radius: var(--radius-full);
     background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
     color: var(--color-on-primary);
-    transition: transform 0.2s ease;
+    transition: transform 0.28s ease;
   }
 
   /* Feature grid: 24px between columns, 4px between rows */
@@ -1003,6 +1018,10 @@ const solutionItemIcon = (item: string, category: string) => {
     backdrop-filter: blur(18px) saturate(135%);
     -webkit-backdrop-filter: blur(18px) saturate(135%);
   }
+  #site-header:not(.header-light) .mega-tab:hover,
+  #site-header:not(.header-light) .mega-tab.is-active {
+    border-color: rgba(120, 131, 238, 0.52);
+  }
   #site-header:not(.header-light) .mega-tab-icon,
   #site-header:not(.header-light) .mega-item-icon {
     border: 1px solid rgba(177, 191, 255, 0.14);
@@ -1025,6 +1044,19 @@ const solutionItemIcon = (item: string, category: string) => {
     color: #dce3ff;
     transform: translateY(-1px);
   }
+  #site-header:not(.header-light) .mega-tab:hover .mega-tab-icon {
+    border-color: rgba(188, 202, 255, 0.34);
+    background: linear-gradient(135deg, rgba(80, 112, 246, 0.9), rgba(124, 105, 239, 0.86));
+    color: #fff;
+  }
+  #site-header .product-tab:hover .mega-tab-icon,
+  #site-header .product-tab.is-active .mega-tab-icon,
+  #site-header .solution-tab:hover .mega-tab-icon,
+  #site-header .solution-tab.is-active .mega-tab-icon {
+    border-color: rgba(188, 202, 255, 0.34) !important;
+    background: linear-gradient(135deg, #5070f6, #7c69ef) !important;
+    color: #fff !important;
+  }
   #site-header:not(.header-light) .product-tab.is-active .mega-tab-icon {
     border-color: rgba(188, 202, 255, 0.34);
     background: linear-gradient(135deg, rgba(80, 112, 246, 0.9), rgba(124, 105, 239, 0.86));
@@ -1033,12 +1065,12 @@ const solutionItemIcon = (item: string, category: string) => {
       0 10px 24px rgba(64, 83, 213, 0.26);
   }
   #site-header:not(.header-light) .mega-product-pane {
-    border-color: rgba(111, 126, 218, 0.22);
+    border-color: rgba(111, 126, 218, 0.32);
     background:
-      radial-gradient(circle at 7% 8%, rgba(226, 216, 255, 0.46), transparent 38%),
-      radial-gradient(circle at 92% 10%, rgba(218, 227, 255, 0.5), transparent 42%),
-      radial-gradient(circle at 55% 108%, rgba(221, 243, 255, 0.42), transparent 46%),
-      linear-gradient(145deg, rgba(251, 249, 255, 0.99), rgba(245, 248, 255, 0.99));
+      radial-gradient(circle at 7% 8%, rgba(226, 216, 255, 0.2), transparent 38%),
+      radial-gradient(circle at 92% 10%, rgba(218, 227, 255, 0.22), transparent 42%),
+      radial-gradient(circle at 55% 108%, rgba(221, 243, 255, 0.18), transparent 46%),
+      linear-gradient(145deg, rgba(255, 255, 255, 0.99), rgba(252, 253, 255, 0.99));
   }
   #site-header:not(.header-light) .mega-product-pane .mega-head h3,
   #site-header:not(.header-light) .mega-product-pane .solution-platform-title {
@@ -1080,6 +1112,25 @@ const solutionItemIcon = (item: string, category: string) => {
   }
   #site-header:not(.header-light) .mega-talk-copy strong {
     color: #aebaff;
+  }
+</style>
+
+<style is:global>
+  /* Frontdesk product heroes begin at the top of the viewport behind this fixed
+     header. Keep the content close to the navigation rather than vertically
+     centering it in a full-height canvas. */
+  main:is(.phone-page, .chat-page, .email-page, .crm-page, .voice-page, .forms-page) {
+    padding-top: 0 !important;
+  }
+
+  main:is(.phone-page, .chat-page, .email-page, .crm-page, .voice-page, .forms-page) > .hero {
+    align-items: flex-start !important;
+    padding-top: calc(var(--header-height) + 1.5rem) !important;
+  }
+
+  #site-header:has(~ main:is(.phone-page, .chat-page, .email-page, .crm-page, .voice-page, .forms-page)) {
+    background: transparent;
+    border-bottom-color: transparent;
   }
 </style>
 

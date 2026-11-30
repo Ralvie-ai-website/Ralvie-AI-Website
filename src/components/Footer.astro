@@ -1,9 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import ralvieLogoWhite from '../assets/Ralvie-logo-white.svg';
-import ralvieLogo from '../assets/Ralvie-logo.svg';
-import torontoSkyline from '../assets/Toronto-light.svg';
 import canadaFlag from '../assets/Canada flag.svg';
+import footerVideo from '../assets/Footer Video_01.mp4';
+import autumnLeaf from '../assets/autumn leaf.svg';
 
 interface Props {
   theme?: 'dark' | 'light';
@@ -56,6 +56,7 @@ const getStarted = [
   { label: 'Pricing', href: '/pricing', external: false },
   { label: 'Book a Demo', href: '/book-demo/', external: false },
   { label: 'Contact us', href: '/contact', external: false },
+  { label: 'Blog', href: '/blog', external: false },
 ];
 const company = [
   { label: 'Privacy Policy', href: '/privacy-policy/', external: false },
@@ -105,10 +106,13 @@ const hrefFor = (link: string) =>
 ---
 
 <footer class:list={['footer', `footer--${theme}`]}>
+  <video class="footer__video" autoplay muted loop playsinline aria-hidden="true">
+    <source src={footerVideo} type="video/mp4" />
+  </video>
   <div class="container-page footer__directory">
     <div class="footer__brand">
       <a href="/" aria-label="Ralvie home"
-        ><Image src={theme === 'light' ? ralvieLogo : ralvieLogoWhite} alt="Ralvie" /></a
+        ><Image src={ralvieLogoWhite} alt="Ralvie" /></a
       >
       <p>
         Ralvie AI Inc,<br />120 East Beaver Creek Rd Suite 200,<br />Richmond Hill, ON L4B 4V1,<br
@@ -174,24 +178,16 @@ const hrefFor = (link: string) =>
           ))
         }
       </ul>
-      <div class="footer__group footer__group--secondary">
-        <h2>Company</h2>
-        <ul>
-          {
-            company.map((item) => (
-              <li><a href={item.href}>{item.label}</a></li>
-            ))
-          }
-        </ul>
-      </div>
     </div>
   </div>
 
   <div class="footer__base">
-    <Image src={torontoSkyline} alt="" class="footer__skyline" aria-hidden="true" />
     <div class="container-page footer__base-inner">
+      <nav class="footer__legal" aria-label="Legal links">
+        {company.map((item, index) => <><a href={item.href}>{item.label}</a>{index === 0 && <span aria-hidden="true">•</span>}</>)}
+      </nav>
       <div class="footer__canada">
-        <span class="footer__maple" aria-hidden="true">🍁</span><span class="footer__rule"
+        <Image src={autumnLeaf} alt="" class="footer__maple" aria-hidden="true" /><span class="footer__rule"
         ></span><div>
           <strong
             >Proudly built in Canada <Image
@@ -216,10 +212,10 @@ const hrefFor = (link: string) =>
     z-index: 1;
   }
   .footer {
-    --bg: #060513;
+    --bg: #0d143c;
     --title: #f0effa;
-    --copy: #686686;
-    --heading: #aaa7ca;
+    --copy: #fff;
+    --heading: #fff;
     --line: rgba(123, 121, 157, 0.12);
     --sky: 0.14;
     position: sticky;
@@ -227,22 +223,44 @@ const hrefFor = (link: string) =>
     bottom: 0;
     background: var(--bg);
     color: var(--copy);
+    isolation: isolate;
+    overflow: hidden;
+    aspect-ratio: 1920 / 1080;
+  }
+  .footer:before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: rgba(1, 6, 29, 0.75);
+    content: '';
+    pointer-events: none;
+  }
+  .footer__video {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
   }
   .footer--light {
-    --bg: #fff;
-    --title: #3f3e49;
-    --copy: #686772;
-    --heading: #74727e;
-    --line: #eeedf4;
-    --sky: 0.86;
+    --bg: #0d143c;
+    --title: #f7f8ff;
+    --copy: #fff;
+    --heading: #fff;
+    --line: rgba(210, 215, 255, 0.2);
+    --sky: 0.3;
   }
   .footer__directory {
+    position: relative;
+    z-index: 2;
     display: grid;
     grid-template-columns: 1.05fr 0.86fr 1.28fr 1.08fr 0.78fr;
     gap: 2.35rem;
-    min-height: 478px;
-    padding-top: 74px;
-    padding-bottom: 47px;
+    min-height: 620px;
+    padding-top: 240px;
+    padding-bottom: 76px;
   }
   .footer__brand img {
     width: 139px;
@@ -315,10 +333,17 @@ const hrefFor = (link: string) =>
   .footer a {
     color: inherit;
     text-decoration: none;
-    transition: color 0.2s;
+    transition: color 0.05s ease, text-shadow 0.05s ease;
   }
   .footer a:hover {
     color: var(--title);
+  }
+  .footer ul li a {
+    color: rgba(225, 232, 250, 0.64);
+  }
+  .footer ul li a:hover {
+    color: #dce5ff;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.28), 0 0 14px rgba(75, 112, 241, 0.32);
   }
   .footer li {
     font-size: 13.2px;
@@ -333,27 +358,30 @@ const hrefFor = (link: string) =>
   }
   .footer__base {
     position: relative;
-    min-height: 72px;
+    z-index: 2;
+    min-height: 90px;
     overflow: visible;
     border-top: 1px solid var(--line);
+    transform: translateY(-3rem);
   }
   .footer__base-inner {
     position: relative;
     z-index: 1;
     display: flex;
-    min-height: 72px;
+    min-height: 90px;
     align-items: center;
     justify-content: space-between;
   }
   .footer__canada {
+    order: 1;
     display: flex;
     align-items: center;
     gap: 14px;
   }
   .footer__maple {
     width: 33px;
-    font-size: 28.05px;
-    line-height: 1;
+    height: 33px;
+    object-fit: contain;
   }
   .footer__rule {
     width: 1px;
@@ -383,9 +411,33 @@ const hrefFor = (link: string) =>
     border: 1px solid rgba(0, 0, 0, 0.08);
   }
   .footer__copyright {
-    margin-right: 37%;
+    position: absolute;
+    left: 50%;
+    margin: 0;
+    transform: translateX(-50%);
     white-space: nowrap;
     color: var(--copy);
+  }
+  .footer__legal {
+    order: 3;
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    margin-left: auto;
+    margin-right: 10rem;
+    color: #fff;
+    font-size: 10.725px;
+    white-space: nowrap;
+  }
+  .footer__legal a {
+    color: inherit;
+  }
+  .footer__legal a:hover {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  .footer__legal span {
+    opacity: .65;
   }
   .footer__skyline {
     position: absolute;
@@ -398,7 +450,28 @@ const hrefFor = (link: string) =>
     opacity: var(--sky);
     pointer-events: none;
   }
+  @media (min-width: 1101px) {
+    /* The footer video scales with its aspect ratio. Center the directory in
+       the remaining space instead of using a fixed top offset. */
+    .footer {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+    }
+    .footer__directory {
+      min-height: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      align-content: center;
+      transform: translateY(clamp(92px, 10vh, 150px));
+    }
+    .footer__base {
+      transform: none;
+    }
+  }
   @media (max-width: 1100px) {
+    .footer {
+      aspect-ratio: auto;
+    }
     .footer__directory {
       grid-template-columns: 1.15fr 1fr 1fr;
       gap: 2.625rem;
@@ -417,6 +490,9 @@ const hrefFor = (link: string) =>
     }
   }
   @media (max-width: 700px) {
+    .footer__base {
+      transform: none;
+    }
     .footer__directory {
       grid-template-columns: 1fr 1fr;
       min-height: 0;
@@ -443,7 +519,14 @@ const hrefFor = (link: string) =>
       width: 480px;
     }
     .footer__copyright {
+      position: static;
+      transform: none;
+      margin: 0;
       white-space: normal;
+    }
+    .footer__legal {
+      font-size: 11px;
+      margin-right: 0;
     }
   }
   @media (max-width: 440px) {

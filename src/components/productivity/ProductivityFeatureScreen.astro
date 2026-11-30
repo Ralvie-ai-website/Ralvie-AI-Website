@@ -169,7 +169,7 @@ const timeRows = [
     <div class="pf-person"><i>AM</i><div><b>Amelia Morgan</b><small>amelia@northstar.co</small></div></div>
   </aside>
   <div class="pf-app-main">
-    <header class="pf-appbar"><span>Productivity / <b>{storyVariantLabels[storyVariant]}</b></span><div>{showAppStatus && <><i></i> Sundial active <em></em> Capture enabled </>}<span class="pf-app-search"><Icon name="search" /> Search...</span><b class="pf-app-more">⋮</b></div></header>
+    <header class="pf-appbar"><span>{type === 'time-logs' && storyVariant === 'overview' ? <>Activities / <b>Time Logs</b></> : <>Productivity / <b>{storyVariantLabels[storyVariant]}</b></>}</span><div>{showAppStatus && <><i class:list={[type === 'time-logs' && storyVariant === 'overview' && 'is-inactive']}></i> {type === 'time-logs' && storyVariant === 'overview' ? 'Sundial: Inactive' : 'Sundial active'} <em class:list={[type === 'time-logs' && storyVariant === 'overview' && 'is-disabled']}></em> {type === 'time-logs' && storyVariant === 'overview' ? 'Capture: Disabled' : 'Capture enabled'} </>}<span class="pf-app-search"><Icon name="search" /> Search...</span><b class="pf-app-more">⋮</b></div></header>
 
     {type === 'dashboard' && <div class="pf-app-content dashboard-view">
       <div class="pf-title"><div><small>WORKFORCE OVERVIEW</small><h3>Productivity dashboard</h3><p>September 1-7, 2026</p></div><button><Icon name="download" /> Download report</button></div>
@@ -187,16 +187,36 @@ const timeRows = [
     </div>}
 
     {type === 'projects' && <div class="pf-app-content table-view">
-      <div class="pf-title"><div><small>WORK / PROJECTS</small><h3>Projects <span>24 active</span></h3><p>Manage and understand project execution.</p></div><button>+ Create project</button></div><div class="pf-toolbar"><span><Icon name="search" /> Search projects...</span><span>All statuses⌄</span><span>All members⌄</span></div>
+      <div class="pf-title"><div><small>WORK / PROJECTS</small><h3>Projects <span>24 active</span></h3><p>Manage and understand project execution.</p></div><button>+ Create project</button></div><div class="pf-toolbar"><span><Icon name="search" /> Search projects...</span><span class="pf-project-filter">All statuses <Icon name="chevron-down" /></span><span class="pf-project-filter">All members <Icon name="chevron-down" /></span></div>
       <div class="pf-table"><header><span>Project</span><span>Source</span><span>Due date</span><span>Progress</span><span>Status</span></header>{projectRows.map(([name,source,date,progress,status])=><article><span><i><Icon name="folder" /></i><b>{name}</b></span><span><em>{source}</em></span><span>{date}</span><span><strong>{progress}</strong><u><i style={`--w:${progress}`}></i></u></span><span><mark class={status.toLowerCase().replaceAll(' ','-')}>{status}</mark></span></article>)}</div>
     </div>}
 
     {type === 'tasks' && <div class="pf-app-content table-view">
-      <div class="pf-title"><div><small>WORK / TASKS</small><h3>Tasks <span>186 total</span></h3><p>Manage actionable work across every project.</p></div><button>+ New task</button></div><div class="pf-toolbar"><span><Icon name="search" /> Search tasks...</span><span>All projects⌄</span><span>All statuses⌄</span></div>
+      <div class="pf-title"><div><small>WORK / TASKS</small><h3>Tasks <span>186 total</span></h3><p>Manage actionable work across every project.</p></div><button>+ New task</button></div><div class="pf-toolbar"><span><Icon name="search" /> Search tasks...</span><span class="pf-task-filter">All projects <Icon name="chevron-down" /></span><span class="pf-task-filter">All statuses <Icon name="chevron-down" /></span></div>
       <div class="pf-table task-table"><header><span>ID / Task</span><span>Project</span><span>Owner</span><span>Progress</span><span>Status</span></header>{taskRows.map(([id,name,project,owner,progress,status])=><article><span><small>{id}</small><b>{name}</b></span><span>{project}</span><span><i class="pf-avatar">{owner.split(' ').map(x=>x[0]).join('')}</i>{owner}</span><span><strong>{progress}</strong><u><i style={`--w:${progress}`}></i></u></span><span><mark class={status.toLowerCase().replaceAll(' ','-')}>{status}</mark></span></article>)}</div>
     </div>}
 
-    {type === 'time-logs' && storyVariant === 'overview' && <div class="pf-app-content pf-tracked-activity-view">
+    {type === 'time-logs' && storyVariant === 'overview' && <div class="pf-app-content pf-time-logs-overview">
+      <div class="pf-time-logs-title"><div><h3>Time Logs</h3><p>Manage and review your team's time entries and tracked activities.</p></div><button type="button">＋&nbsp; New Entry</button></div>
+      <div class="pf-time-logs-tabs"><button class="active" type="button">Day View</button><button type="button">Week View</button></div>
+      <div class="pf-time-logs-controls"><span>India R&amp;D Center123 <Icon name="chevron-down" /></span><span>‹ &nbsp; March 11th, 2026 &nbsp; <Icon name="calendar" /> &nbsp; ›</span><span><Icon name="search" /> Search logs...</span></div>
+      <div class="pf-time-logs-columns">
+        <section class="pf-logged-column"><header><div><b><Icon name="clock" /> Logged Activities</b><em>0h 55m 27s</em></div></header>{[
+          ['0h 3m 37s', 'RA-1: Technical Support', 'Ralvie AI', 'Technical Support', '54%'],
+          ['0h 4m 17s', 'DEV-1: Development', 'Development', 'Development', '39%'],
+          ['0h 15m 27s', 'RA-3: Research', 'Ralvie AI', 'Research', '49%'],
+          ['0h 12m 08s', 'OPS-2: Client Onboarding', 'Customer Success', 'Onboarding', '62%'],
+        ].map(([duration, task, project, category, prediction]) => <article><div><strong>{duration}</strong><em>Billable</em></div><section><b>Worked on task: {task}</b><small><Icon name="briefcase" /> {project}</small><small><Icon name="check" /> {category}</small><footer><span>Auto logged</span><span>Prediction: {prediction}</span></footer></section></article>)}</section>
+        <section class="pf-tracked-column"><header><div><b><Icon name="bolt" /> Tracked Activities</b><em>141</em></div><span>All Logs <Icon name="chevron-down" /></span></header><div class="pf-reference-events">{[
+          ['18:28 – 18:30', '2m', 'R&D Operation Daily Report', 'Work · Microsoft Edge'],
+          ['18:24 – 18:28', '4m', '40 years goal keeper fifa', 'Google Search'],
+          ['18:18 – 18:24', '6m', 'Productivity dashboard', 'Ralvie AI'],
+          ['18:10 – 18:18', '8m', 'Client onboarding workspace', 'Microsoft Teams'],
+        ].map(([time, duration, title, app]) => <article><div class="pf-event-time"><b>{time}</b><small>{duration}</small></div><i></i><section><strong>{title}</strong><em>Unlogged</em><p>{app}</p><small>URL: activity context and task details...</small></section></article>)}</div><footer><b>0 events Selected</b></footer></section>
+      </div>
+    </div>}
+
+    {false && type === 'time-logs' && storyVariant === 'overview' && <div class="pf-app-content pf-tracked-activity-view">
       <div class="pf-tracked-heading"><div><span><Icon name="bolt" /> Tracked Activities</span><b>17</b></div><small>Thursday, September 3, 2026</small></div>
       <section class="pf-tracked-feed">{[
         ['10:00 – 12:30', '1h 10m', 'Postman', 'Activity 5', 'Unlogged', 'Working on API collection', 'Reviewing request items'],

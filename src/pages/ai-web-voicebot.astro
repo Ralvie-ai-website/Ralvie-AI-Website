@@ -37,7 +37,7 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:fa
 <Layout title={title} description={description}>
   <Header title="Ralvie AI" theme="light" />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
-  <main class="voice-page pt-(--header-height)">
+  <main class="voice-page">
     <section class="hero"><div class="mesh"><i></i><i></i><i></i></div><div class="container-page hero-grid">
       <div class="hero-copy reveal"><span class="eyebrow"><i></i> AI web voicebot</span><h1><span class="hero-line ink">Let Visitors</span><span class="hero-line ink">Talk to</span><span class="hero-line">Your Website.</span></h1><p>Ralvie lets visitors speak naturally to your website&mdash;getting answers, exploring options, qualifying needs, and booking appointments.</p><div class="hero-actions"><a href="https://app.frontdesk.ralvie.ai/client-trial" target="_blank" rel="noopener noreferrer" class="primary">Start your free trial <Icon name="arrow-right"/></a><a href="#demo" class="secondary"><Icon name="calendar"/> Book a demo</a></div></div>
       <div class="voice-widget-shell reveal" id="voice-demo">
@@ -95,6 +95,7 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:fa
   .hero-line{display:block}.hero-line.ink{background:none;color:var(--ink)}.intro .narrow{max-width:1200px}.intro h2{white-space:nowrap}.intro .narrow>p{max-width:900px;margin-left:auto;margin-right:auto}.voice-prompts>small{font-size:.64rem}.voice-prompts button{font-size:.62rem;padding:.58rem .78rem}.voice-prompts p{font-size:.55rem}.voice-prompts p svg{width:15px}
   @media(max-width:900px){.hero-grid,.split,.faq-grid{grid-template-columns:1fr;gap:3.5rem}.voice-widget-shell{max-width:600px;width:100%;justify-self:center}.steps{grid-template-columns:repeat(3,1fr)}.feature-grid{grid-template-columns:1fr 1fr}.card,.card.wide{grid-column:span 1}.action-flow{grid-template-columns:repeat(4,1fr)}.action-flow>div>i{display:none}.metrics{grid-template-columns:repeat(3,1fr)}.faq-grid{gap:2rem}.intro h2{white-space:normal}}
   @media(max-width:600px){h1{font-size:3.15rem}.section{padding:5rem 0}.hero-actions{flex-direction:column}.proof{display:grid;grid-template-columns:1fr 1fr}.voice-widget-shell{min-height:540px;padding:1rem}.widget-intro{top:1.4rem}.voice-prompts{bottom:1.1rem;left:.8rem;right:.8rem}.voice-prompts>div{flex-direction:column;align-items:center}.feature-grid,.source-grid,.page-grid,.industry-grid,.steps{grid-template-columns:1fr}.action-flow{grid-template-columns:1fr 1fr}.state-visual{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.conversation-row{align-items:flex-start}.conversation-row em{display:none}.final-cta .secondary{margin:.7rem 0 0}.comparison-list span,.comparison-list b{font-size:.67rem;padding:.75rem}}
+  .voice-page{padding-top:0!important}.voice-page>.hero{display:block!important;margin-top:0!important;padding-top:calc(var(--header-height) + 1.5rem)!important}
 </style>
 
 <script is:inline>

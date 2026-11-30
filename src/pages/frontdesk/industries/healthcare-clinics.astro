@@ -5,8 +5,9 @@ import Footer from '../../../components/Footer.astro';
 import Icon from '../../../components/Icon.astro';
 import FrontdeskFinalCta from '../../../components/FrontdeskFinalCta.astro';
 import { Image } from 'astro:assets';
-import healthcareImage from '../../../assets/healthcare and clinics.jpg';
+import healthcareImage from '../../../assets/healthcare-hero.jpg';
 import '../../../styles/healthcare-clinics.css';
+import '../../../styles/industry-preview-typography.css';
 
 const title = 'AI Receptionist & Patient Communication for Healthcare | Ralvie AI';
 const description = 'Help patients reach your practice faster with Ralvie AI Frontdesk. Answer calls, support appointment workflows, route requests, provide multilingual help, and reduce repetitive front-desk work.';
@@ -25,7 +26,7 @@ const schema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq
 ---
 <Layout title={title} description={description} theme="light" showScene={false}>
   <Header title="Ralvie AI" theme="light"/><script type="application/ld+json" is:inline set:html={JSON.stringify(schema)}/>
-  <main class="health-page pt-(--header-height)">
+  <main class="health-page">
     <section class="health-hero health-mesh"><div class="health-shell hero-grid"><div class="hero-copy"><span class="health-pill"><i></i> RALVIE AI FRONTDESK FOR HEALTHCARE & CLINICS</span><h1 class="industry-title-lines"><span>Give Every Patient</span><span>a Faster Way to</span><span><em>Reach Your Practice.</em></span></h1><p class="industry-description-lines"><span>Answer routine calls, support appointment workflows, and capture</span><span>patient requests. Route conversations and provide a clearer path</span><span>without adding more pressure to your front desk.</span></p><div class="health-actions"><a href="https://app.frontdesk.ralvie.ai/client-trial" target="_blank" rel="noopener noreferrer" class="health-primary">Start your free trial <Icon name="arrow-right"/></a><a href="#get-started" class="health-secondary"><Icon name="calendar"/> Book a demo</a></div><small>24/7 patient access · Appointment assistance · Smart routing · Multilingual support</small></div>
       <div class="health-visual"><Image src={healthcareImage} alt="Healthcare clinic professional supporting a patient" class="health-image" widths={[640,960,1280]} sizes="(max-width:920px) 100vw, 52vw" loading="eager"/><div class="intake-screen"><header><div><small>NEW PATIENT REQUEST</small><strong>Appointment intake</strong></div><span>Live</span></header><div class="patient"><span>AM</span><div><b>Alex Morgan</b><small>General consultation · Downtown</small></div></div><div class="intake-steps">{[['check','Contact captured'],['check','Service identified'],['calendar','Times requested']].map(([i,n],x)=><p class={x<2?'done':''}><Icon name={i}/>{n}</p>)}</div><footer><span>Ready for scheduling</span><b>View request →</b></footer></div><div class="after-card"><span><Icon name="clock"/></span><div><small>AFTER-HOURS</small><strong>18 requests</strong><em>Handled tonight</em></div></div><div class="response-widget"><span><Icon name="phone"/></span><div><small>RESPONSE TIME</small><strong>12 sec</strong><em>↓ 24% this week</em></div></div></div>
     </div></section>

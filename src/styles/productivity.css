@@ -502,7 +502,7 @@ p {
 .work-flow-body { position: relative; padding: 4rem 3.4%; }
 .work-flow-line { position: absolute; top: 50%; left: 10%; right: 10%; height: 3px; background: #dce1f0; transform: translateY(-50%); }
 #how-it-works .steps-grid { position: relative; z-index: 1; gap: 22px; }
-#how-it-works .step-card { position: relative; min-height: 300px; padding: 2.4rem 1rem 1.4rem; border: 1px solid #dfe4ef; border-radius: 26px; background: linear-gradient(135deg, #ffffff 0%, rgba(248,246,254,.5) 100%); box-shadow: none; text-align: center; transition: .4s ease; }
+#how-it-works .step-card { position: relative; min-height: 300px; padding: 2.4rem 1rem 1.4rem; border: 1.5px solid #cfd7e9; border-radius: 26px; background: linear-gradient(135deg, #ffffff 0%, rgba(248,246,254,.5) 100%); box-shadow: 0 10px 24px rgba(54,61,126,.09); text-align: center; transition: .4s ease; }
 #how-it-works .step-icon { display: grid; place-items: center; width: 60px; height: 60px; margin: 0 auto 1.25rem; border-radius: 18px; color: #8987c8; background: #ecebfa; transition: inherit; }
 #how-it-works .step-icon svg { width: 24px; height: 24px; }
 #how-it-works .step-card h3 { margin-top: .7rem; color: #2d2d2d; font-size: 1.3rem; font-weight: 700; }
@@ -578,6 +578,7 @@ p {
   border-radius: 17px;
 }
 .media-card.lilac {
+  border: 1.5px solid rgba(104, 87, 190, 0.32);
   background: linear-gradient(145deg, rgba(210, 194, 255, 0.9), rgba(246, 242, 255, 0.8));
 }
 .media-card.cyan {
@@ -598,11 +599,11 @@ p {
 }
 @media (min-width: 981px) {
   .task-workspace .split-grid {
-    grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
     gap: 48px;
   }
   .timesheet-workspace .split-grid {
-    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+    grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
     gap: 48px;
   }
   .project-workspace .split-grid {
@@ -610,7 +611,7 @@ p {
     gap: 48px;
   }
   .automatic-workspace .split-grid {
-    grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
     gap: 48px;
   }
 }
@@ -1018,5 +1019,71 @@ p {
   .section-copy h2,
   .privacy-grid h2 {
     font-size: 38px;
+  }
+}
+
+@keyframes step-focus {
+  0%, 19.99% { transform: translateY(-8px); border-color: rgba(108,94,236,.34); background: #fff; box-shadow: 0 22px 38px rgba(54,61,126,.14); }
+  20%, 100% { transform: none; border-color: #cfd7e9; background: rgba(248,250,254,.88); box-shadow: 0 10px 24px rgba(54,61,126,.09); }
+}
+
+/* Match the homepage workflow default and active colour system. */
+#how-it-works .step-card{border-color:#e8eaf3;background:#ffffffb8;box-shadow:0 12px 26px rgba(52,60,130,.12)}
+#how-it-works .step-card.is-active{border-color:transparent;background:linear-gradient(145deg,#526df2,#7864e9);box-shadow:0 20px 45px rgba(91,96,210,.22)}
+#how-it-works .step-card.is-active h3,#how-it-works .step-card.is-active p{color:#fff}
+@media (prefers-reduced-motion: no-preference){
+  #how-it-works .step-card p{animation:step-copy-focus 15s linear infinite}
+  #how-it-works .step-card:nth-child(1) p{animation-delay:0s}
+  #how-it-works .step-card:nth-child(2) p{animation-delay:-12s}
+  #how-it-works .step-card:nth-child(3) p{animation-delay:-9s}
+  #how-it-works .step-card:nth-child(4) p{animation-delay:-6s}
+  #how-it-works .step-card:nth-child(5) p{animation-delay:-3s}
+}
+@keyframes step-focus{0%,19.99%{transform:translateY(-8px);border-color:transparent;background:linear-gradient(145deg,#526df2,#7864e9);box-shadow:0 20px 45px rgba(91,96,210,.22)}20%,100%{transform:none;border-color:#e8eaf3;background:#ffffffb8;box-shadow:0 12px 26px rgba(52,60,130,.12)}}
+@keyframes step-title-focus{0%,19.99%{color:#fff}20%,100%{color:#2d2d2d}}
+@keyframes step-copy-focus{0%,19.99%{color:#fff}20%,100%{color:#4e5568}}
+
+/* Keep the icon, step number and copy legible in both workflow states. */
+#how-it-works .step-icon {
+  color: #fff;
+  background: linear-gradient(145deg, #526df2, #7864e9);
+  box-shadow: 0 12px 24px rgba(82, 109, 242, .2);
+}
+#how-it-works .step-number { color: #7b849b; }
+#how-it-works .step-card.is-active .step-icon {
+  color: #5969ed;
+  background: #fff;
+  box-shadow: 0 12px 26px rgba(42, 47, 124, .2);
+}
+#how-it-works .step-card.is-active .step-number { color: rgba(255, 255, 255, .76); }
+
+@media (prefers-reduced-motion: no-preference) {
+  #how-it-works .step-card .step-number { animation: step-number-focus 15s linear infinite; }
+  #how-it-works .step-card:nth-child(1) .step-number { animation-delay: 0s; }
+  #how-it-works .step-card:nth-child(2) .step-number { animation-delay: -12s; }
+  #how-it-works .step-card:nth-child(3) .step-number { animation-delay: -9s; }
+  #how-it-works .step-card:nth-child(4) .step-number { animation-delay: -6s; }
+  #how-it-works .step-card:nth-child(5) .step-number { animation-delay: -3s; }
+}
+
+@keyframes step-icon-focus {
+  0%, 19.99% { color: #5969ed; background: #fff; box-shadow: 0 12px 26px rgba(42, 47, 124, .2); }
+  20%, 100% { color: #fff; background: linear-gradient(145deg, #526df2, #7864e9); box-shadow: 0 12px 24px rgba(82, 109, 242, .2); }
+}
+@keyframes step-number-focus {
+  0%, 19.99% { color: rgba(255, 255, 255, .76); }
+  20%, 100% { color: #7b849b; }
+}
+
+/* A single class controls the whole active card, preventing child colours from
+   drifting out of sync with the card gradient. */
+@media (prefers-reduced-motion: no-preference) {
+  #how-it-works .step-card,
+  #how-it-works .step-card.is-active,
+  #how-it-works .step-card .step-icon,
+  #how-it-works .step-card h3,
+  #how-it-works .step-card p,
+  #how-it-works .step-card .step-number {
+    animation: none !important;
   }
 }

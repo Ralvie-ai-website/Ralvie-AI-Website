@@ -1,0 +1,197 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import WorkforceProductivityCta from '../../components/WorkforceProductivityCta.astro';
+---
+
+<Layout title="Blog | Ralvie AI" description="Practical AI frontdesk and productivity insights." theme="light">
+  <Header title="Ralvie AI" theme="light" />
+  <main class="post-page pt-(--header-height)">
+    <section class="post-intro container-page">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog">Blog</a><span>›</span><span data-post-category>Insights</span></nav>
+      <h1 data-post-title>Loading article…</h1>
+      <p class="post-intro__excerpt" data-post-excerpt></p>
+      <a class="post-primary-action" href="/book-demo">Book a demo</a>
+    </section>
+    <section class="container-page" data-post-cover-wrap hidden>
+      <div class="post-feature">
+        <div class="post-feature__copy"><span data-post-feature-category>Insights</span><h2 data-post-feature-title></h2></div>
+        <div class="post-feature__image"><img class="post-cover" data-post-cover alt="" /></div>
+      </div>
+    </section>
+    <section class="container-page post-byline" data-post-byline hidden>
+      <div class="author-mark" aria-hidden="true" data-author-initials>R</div>
+      <div><strong data-post-author>Ralvie AI</strong><p><span data-post-date></span><span aria-hidden="true"> | </span><span data-post-reading-time></span></p></div>
+    </section>
+    <section class="post-layout container-page">
+      <aside class="post-toc" aria-label="Table of contents"><p>Table of contents</p><ol data-post-toc></ol></aside>
+      <article class="post-content" data-post-content aria-live="polite">Loading article…</article>
+      <aside class="post-cta"><span>RALVIE AI</span><h2>Ready for a more responsive business?</h2><p>Give every caller and customer a helpful answer, around the clock.</p><a href="/book-demo">Book a demo</a></aside>
+    </section>
+    <WorkforceProductivityCta variant="home" />
+  </main>
+  <Footer theme="light" />
+</Layout>
+
+<script>
+  const API = 'https://blog-cms.ralviewebsite.workers.dev/api/public';
+  const slug = new URLSearchParams(window.location.search).get('slug');
+  const title = document.querySelector('[data-post-title]');
+  const featureTitle = document.querySelector('[data-post-feature-title]');
+  const excerpt = document.querySelector('[data-post-excerpt]');
+  const category = document.querySelector('[data-post-category]');
+  const featureCategory = document.querySelector('[data-post-feature-category]');
+  const coverWrap = document.querySelector('[data-post-cover-wrap]');
+  const feature = document.querySelector('.post-feature');
+  const cover = document.querySelector('[data-post-cover]');
+  const byline = document.querySelector('[data-post-byline]');
+  const author = document.querySelector('[data-post-author]');
+  const initials = document.querySelector('[data-author-initials]');
+  const date = document.querySelector('[data-post-date]');
+  const readingTime = document.querySelector('[data-post-reading-time]');
+  const content = document.querySelector('[data-post-content]');
+  const toc = document.querySelector('[data-post-toc]');
+  const categoryName = (post) => typeof post?.category === 'object' ? String(post.category.name ?? 'Insights') : String(post?.category ?? 'Insights');
+  const authorName = (post) => typeof post?.author === 'object' ? String(post.author.name ?? 'Ralvie AI') : String(post?.author ?? 'Ralvie AI');
+  const formatDate = (value) => value ? new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(value)) : '';
+  const slugify = (value, index) => String(value).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || `section-${index + 1}`;
+
+  if (!slug) {
+    if (title) title.textContent = 'Post not found';
+    if (content) content.textContent = 'Select an article from the blog to read it.';
+  } else {
+    fetch(`${API}/posts/${encodeURIComponent(slug)}`)
+      .then((response) => { if (!response.ok) throw new Error('Post not found'); return response.json(); })
+      .then((post) => {
+        const displayAuthor = authorName(post);
+        document.title = `${post.title} | Ralvie AI`;
+        if (title) title.textContent = post.title ?? '';
+        if (featureTitle) featureTitle.textContent = post.title ?? '';
+        if (excerpt) excerpt.textContent = post.excerpt ?? '';
+        if (category) category.textContent = categoryName(post);
+        if (featureCategory) featureCategory.textContent = categoryName(post);
+        if (cover && coverWrap && post.cover_image) { cover.src = post.cover_image; cover.alt = post.title ?? ''; coverWrap.hidden = false; }
+        fetch(`${API}/posts?limit=12`)
+          .then((response) => response.ok ? response.json() : null)
+          .then((data) => {
+            const posts = Array.isArray(data?.posts) ? data.posts : [];
+            const featuredPost = posts.find((item) => Boolean(item.featured)) ?? posts[0];
+            const visibleCards = posts.filter((item) => item.slug !== featuredPost?.slug);
+            const index = visibleCards.findIndex((item) => item.slug === post.slug);
+            const tone = ['cream', 'lavender', 'mint', 'peach', 'sky'][Math.max(index, 0) % 5];
+            feature?.classList.add(tone);
+          })
+          .catch(() => feature?.classList.add('cream'));
+        if (byline) byline.hidden = false;
+        if (author) author.textContent = displayAuthor;
+        if (initials) initials.textContent = displayAuthor.split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase() || 'R';
+        if (date) date.textContent = `Published: ${formatDate(post.published_at)}`;
+        if (readingTime) readingTime.textContent = `${post.reading_time ?? 4} min read`;
+        if (content) {
+          content.innerHTML = post.content_html ?? '';
+          content.querySelectorAll('table').forEach((table) => {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'post-table-wrap';
+            table.before(wrapper);
+            wrapper.append(table);
+          });
+          const headings = [...content.querySelectorAll('h2')];
+          headings.forEach((heading, index) => {
+            heading.id ||= slugify(heading.textContent, index);
+            const item = document.createElement('li'); const link = document.createElement('a');
+            link.href = `#${heading.id}`; link.textContent = heading.textContent ?? ''; item.append(link); toc?.append(item);
+          });
+          if (!headings.length) {
+            document.querySelector('.post-toc')?.setAttribute('hidden', '');
+          } else {
+            const tocLinks = [...(toc?.querySelectorAll('a') ?? [])];
+            const updateActiveSection = () => {
+              const readingOffset = 170;
+              let activeHeading = headings[0];
+              headings.forEach((heading) => {
+                if (heading.getBoundingClientRect().top <= readingOffset) activeHeading = heading;
+              });
+              tocLinks.forEach((link) => link.classList.toggle('is-active', link.getAttribute('href') === `#${activeHeading.id}`));
+            };
+            window.addEventListener('scroll', updateActiveSection, { passive: true });
+            updateActiveSection();
+          }
+        }
+      })
+      .catch(() => { if (title) title.textContent = 'Post not found'; if (content) content.textContent = 'This article is unavailable right now. Please return to the blog and try again.'; });
+  }
+</script>
+
+<style is:global>
+  main.post-page.post-page { padding-top: calc(var(--header-height) + 2rem) !important; padding-bottom: 0 !important; }
+  .post-page .post-layout { grid-template-columns: 240px minmax(0, 1fr) 170px !important; gap: 5rem !important; padding-top: 4rem !important; }
+  .post-page .post-toc { font-size: .95rem !important; }
+  .post-page .post-toc p { font-size: .78rem !important; }
+  .post-page .post-toc ol { gap: .85rem !important; }
+  .post-page .post-toc,
+  .post-page .post-cta { position: sticky; top: calc(var(--header-height) + 1.25rem); align-self: start; }
+  main.post-page .post-toc a:hover,
+  main.post-page .post-toc a:focus-visible { color: #7166ee !important; }
+  main.post-page .post-toc a.is-active { color: #7166ee !important; }
+  .post-page .post-content { color: #4f5361; font-size: 1.08rem; line-height: 1.8; }
+  .post-page .post-content > :first-child { margin-top: 0; }
+  main.post-page .post-content p { margin: 0 0 1.5rem; }
+  main.post-page .post-content h2 { margin: 3.8rem 0 1.25rem; padding-bottom: .85rem; border-bottom: 1px solid #e6e9f4; color: #17203c; font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 500; line-height: 1.13; letter-spacing: -.045em; }
+  main.post-page .post-content h3 { margin: 2.4rem 0 .85rem; color: #242d4c; font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 1.25; }
+  .post-page .post-content h4 { margin: 1.8rem 0 .6rem; color: #303a5a; font-size: 1.1rem; }
+  .post-page .post-content strong { color: #202941; font-weight: 700; }
+  .post-page .post-content ul, .post-page .post-content ol { display: grid; gap: .7rem; margin: 0 0 1.75rem; padding-left: 1.35rem; }
+  .post-page .post-content li { padding-left: .2rem; }
+  .post-page .post-content li::marker { color: #7166ee; font-weight: 800; }
+  .post-page .post-content blockquote { margin: 2rem 0; padding: 1.2rem 1.4rem; border-left: 4px solid #7166ee; border-radius: 0 12px 12px 0; background: #f2f1ff; color: #303956; font-size: 1.12rem; font-style: italic; }
+  .post-page .post-content a { color: #485ed0; font-weight: 600; text-decoration-color: rgba(72, 94, 208, .35); text-underline-offset: .16em; }
+  .post-page .post-content a:hover { color: #7166ee; }
+  .post-page .post-content hr { height: 1px; margin: 3rem 0; border: 0; background: #e4e7f0; }
+  .post-page .post-content .post-table-wrap { margin: 2.25rem 0; overflow-x: auto; border: 1px solid #e4e7f2; border-radius: 16px; box-shadow: 0 12px 30px rgba(25, 39, 88, .06); }
+  .post-page .post-content table { width: 100%; min-width: 620px; border-collapse: collapse; color: #4d5361; font-size: .95rem; line-height: 1.5; }
+  .post-page .post-content thead { background: linear-gradient(100deg, #eef0ff, #f7f3ff); color: #283563; }
+  .post-page .post-content th { padding: 1rem 1.15rem; font-weight: 750; text-align: left; }
+  .post-page .post-content td { padding: .95rem 1.15rem; border-top: 1px solid #e9ebf3; vertical-align: top; }
+  .post-page .post-content tbody tr:nth-child(even) { background: #fbfcff; }
+  .post-page .post-content img { display: block; max-width: 100%; height: auto; margin: 2rem auto; border-radius: 16px; box-shadow: 0 16px 35px rgba(25, 39, 88, .12); }
+  .post-page .post-content pre { margin: 2rem 0; overflow-x: auto; padding: 1.2rem; border-radius: 14px; background: #18224c; color: #edf1ff; }
+  .post-page .post-content code { padding: .12em .34em; border-radius: 4px; background: #eef0ff; color: #4357ba; font-size: .9em; }
+  .post-page .post-content pre code { padding: 0; background: transparent; color: inherit; }
+  .post-page .workforce-cta { min-height: 520px !important; margin-top: 5rem; padding: 64px 24px !important; }
+  .post-page .workforce-cta__chip { min-height: 44px !important; padding-inline: 24px !important; font-size: 11px !important; }
+  .post-page .workforce-cta h2 { max-width: 980px; margin-top: 22px !important; font-size: clamp(2.5rem, 4vw, 3.85rem) !important; }
+  .post-page .workforce-cta p { max-width: 900px; margin-top: 18px !important; font-size: clamp(.98rem, 1.25vw, 1.1rem) !important; line-height: 1.6 !important; }
+  .post-page .workforce-cta__actions { margin-top: 24px !important; }
+  .post-page .workforce-cta__actions a { min-height: 58px !important; padding-inline: 25px !important; font-size: .95rem !important; }
+  .post-page .workforce-cta small { margin-top: 22px !important; }
+  @media (max-width: 900px) { .post-page .post-toc,
+    .post-page .post-cta { position: static; } }
+</style>
+
+<style is:global>
+  .post-page .post-intro { max-width: 1240px; padding-top: 1.25rem; text-align: center; }
+  .post-page .breadcrumb { justify-content: center; color: #222; }
+  .post-page .post-intro h1 { max-width: 1100px; margin-inline: auto; font-family: var(--font-sans), sans-serif; font-size: clamp(2.2rem, 3.8vw, 3.6rem); font-weight: 400; line-height: 1.15; }
+  .post-page .post-intro__excerpt { display: none; }
+  .post-page .post-primary-action { display: inline-flex; margin-top: 1.5rem; padding: .82rem 2.6rem; border-radius: 6px; background: linear-gradient(100deg, #4864f1, #7658e8); color: #fff; font-size: .9rem; font-weight: 700; text-decoration: none; box-shadow: 0 12px 24px rgba(91, 89, 224, .24); }
+  .post-page .post-feature { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 410px; margin-top: 4.5rem; overflow: hidden; border-radius: 32px; background: #fff5dc; }
+  .post-page .post-feature.cream { background: #fff5dc; }
+  .post-page .post-feature.lavender { background: #f1ecff; }
+  .post-page .post-feature.mint { background: #e4f8f0; }
+  .post-page .post-feature.peach { background: #fff0e4; }
+  .post-page .post-feature.sky { background: #e7f3ff; }
+  .post-page .post-feature__copy { padding: clamp(2rem, 5vw, 4rem); }
+  .post-page .post-feature__copy span { color: #4d5aa2; font-size: .72rem; font-weight: 800; letter-spacing: .1em; }
+  .post-page .post-feature__copy h2 { margin: 1.25rem 0 0; color: #20212a; font-family: var(--font-sans), sans-serif; font-size: clamp(1.75rem, 2.5vw, 2.7rem); font-weight: 400; line-height: 1.18; }
+  .post-page .post-feature__image { align-self: stretch; min-height: 0; margin: 1.75rem 0; overflow: hidden; border-radius: 30px 0 0 30px; background: transparent; }
+  .post-page .post-feature__image { min-width: 0; }
+  .post-page .post-feature__image .post-cover { display: block; width: 100% !important; max-width: 100% !important; height: 100% !important; min-height: 0; object-fit: cover !important; }
+  .post-page .post-cover { width: 100%; height: 100%; margin: 0; background: transparent; object-fit: contain; }
+  .post-page .post-byline { max-width: 1240px; padding-top: 1.7rem; }
+  @media (max-width: 700px) { .post-page .post-feature { grid-template-columns: 1fr; margin-top: 2.5rem; border-radius: 24px; } .post-page .post-feature__image { min-height: 240px; margin: 0 1rem 1rem; } .post-page .post-feature__copy { padding: 2rem; } }
+</style>
+
+<style>
+  .post-page{padding-bottom:6rem;background:#fff;color:#111827}.post-intro{padding-top:2rem}.breadcrumb{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1.15rem;color:#f05064;font-size:.72rem}.breadcrumb a{color:inherit;text-decoration:none}.post-intro h1{max-width:1040px;margin:0;font-size:clamp(2.2rem,4vw,4rem);line-height:1.12;letter-spacing:-.045em}.post-intro__excerpt{max-width:1120px;margin:1rem 0 1.6rem;color:#50515a;font-size:clamp(1rem,1.45vw,1.22rem);line-height:1.48}.post-cover{display:block;width:min(100%,1100px);height:clamp(250px,32vw,480px);margin-inline:auto;object-fit:contain;background:#f4f5fb}.post-byline{display:flex;gap:.7rem;align-items:center;padding-top:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid #e6e7eb}.author-mark{display:grid;width:42px;height:42px;place-items:center;border-radius:50%;background:linear-gradient(135deg,#384bc8,#9563dc);color:#fff;font-size:.84rem;font-weight:800}.post-byline strong{display:block;font-size:.82rem}.post-byline p{margin:.15rem 0 0;color:#4e505b;font-size:.76rem}.post-layout{display:grid;grid-template-columns:150px minmax(0,1fr) 170px;gap:2.7rem;padding-top:2rem}.post-toc{font-size:.72rem}.post-toc p{margin:0 0 .7rem;font-size:.62rem;font-weight:800;letter-spacing:.02em;text-transform:uppercase}.post-toc ol{display:grid;gap:.65rem;margin:0;padding:0;list-style:none}.post-toc a{color:#4d505d;text-decoration:none}.post-toc a:hover{color:#eb4960}.post-content{min-width:0;color:#3f4149;font-size:1rem;line-height:1.62}.post-content :global(h2){margin:0 0 1rem;color:#111827;font-size:clamp(1.55rem,2.25vw,2.2rem);line-height:1.18;letter-spacing:-.03em}.post-content :global(h2:not(:first-child)){margin-top:2.5rem}.post-content :global(h3){margin:1.9rem 0 .65rem;color:#171923;font-size:1.3rem}.post-content :global(p){margin:0 0 1.15rem}.post-content :global(img){max-width:100%;height:auto;border-radius:10px}.post-content :global(a){color:#304ed4;text-decoration:underline}.post-content :global(ul),.post-content :global(ol){margin:0 0 1.2rem;padding-left:1.3rem}.post-cta{align-self:start;padding:1.1rem;border:1px solid #ececf0;border-radius:8px;background:#fbfbfd}.post-cta span{color:#6371d9;font-size:.62rem;font-weight:800;letter-spacing:.08em}.post-cta h2{margin:.6rem 0;font-size:1.05rem;line-height:1.15}.post-cta p{margin:0 0 1rem;color:#5f626d;font-size:.74rem;line-height:1.5}.post-cta a{display:block;border-radius:6px;background:#13151e;padding:.65rem;color:#fff;text-align:center;font-size:.72rem;font-weight:700;text-decoration:none}@media(max-width:900px){.post-layout{grid-template-columns:150px minmax(0,1fr)}.post-cta{display:none}}@media(max-width:640px){.post-page{padding-bottom:4rem}.post-intro{padding-top:1.35rem}.post-intro h1{font-size:2.15rem}.post-cover{width:100%;height:250px}.post-layout{display:block;padding-top:1.5rem}.post-toc{margin-bottom:2rem}.post-toc ol{gap:.45rem}.post-byline{padding-top:1.1rem;padding-bottom:1.1rem}.post-content{font-size:.98rem}}
+</style>

@@ -5,8 +5,9 @@ import Footer from '../../../components/Footer.astro';
 import Icon from '../../../components/Icon.astro';
 import ProductivityFinalCta from '../../../components/ProductivityFinalCta.astro';
 import { Image } from 'astro:assets';
-import professionalImage from '../../../assets/Professional services.jpg';
+import professionalImage from '../../../assets/professional-services-hero.jpg';
 import '../../../styles/professional-services-industry.css';
+import '../../../styles/industry-preview-typography.css';
 
 const title = 'AI Productivity & Time Tracking for Professional Services | Ralvie AI';
 const description = 'Help professional services teams understand where client and project time goes with automatic activity capture, AI timesheets, workload analytics, summaries, and productivity reports.';
@@ -24,7 +25,7 @@ const schema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq
 ---
 <Layout title={title} description={description} theme="light" showScene={false}>
   <Header title="Ralvie AI" theme="light"/><script type="application/ld+json" is:inline set:html={JSON.stringify(schema)}/>
-  <main class="pro-page pt-(--header-height)">
+  <main class="pro-page">
     <section class="pro-hero pro-mesh"><div class="pro-shell hero-grid"><div class="hero-copy"><span class="pro-pill">RALVIE AI PRODUCTIVITY FOR PROFESSIONAL SERVICES</span><h1 class="industry-title-lines"><span>Make Every Hour of</span><span>Professional Work Easier</span><span><em>to Understand.</em></span></h1><p class="industry-description-lines"><span>Your professionals should spend time delivering expertise—not</span><span>reconstructing their week. Ralvie connects relevant activity</span><span>with clients, projects, tasks, time records, and summaries.</span></p><div class="pro-actions"><a href="https://me.ralvie.ai/auth/signup" target="_blank" rel="noopener noreferrer" class="pro-primary">Start your free trial <Icon name="arrow-right"/></a><a href="#get-started" class="pro-secondary"><Icon name="calendar"/> Book a demo</a></div><small>Automatic tracking · AI timesheets · Project visibility · Workload analytics · AI summaries</small></div>
       <div class="pro-visual"><Image src={professionalImage} alt="Professional services team discussing client work" class="pro-image" widths={[640,960,1280]} sizes="(max-width:920px) 100vw, 53vw" loading="eager"/><div class="delivery-screen"><header><div><small>DELIVERY COCKPIT</small><strong>Client Portfolio</strong></div><span>Live</span></header><div class="delivery-kpis"><div><small>Active projects</small><b>32</b></div><div><small>Tracked effort</small><b>1,482h</b></div><div><small>On schedule</small><b class="good">87%</b></div></div><div class="delivery-chart">{[48,64,57,78,68,88,73,91].map((h,x)=><i class={`bar-${x}`} style={`--h:${h}%`}></i>)}</div><footer><span>Weekly delivery effort</span><b>+9.2%</b></footer></div><div class="util-card"><span><Icon name="chart-bar"/></span><div><small>CLIENT UTILIZATION</small><strong>76%</strong><em>+4.8%</em></div></div></div>
     </div></section>

@@ -117,17 +117,15 @@ const faqSchema = {
 <Layout title={title} description={description} theme="light" showScene={false}>
   <Header title="Ralvie AI" theme="light" />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
-  <main class="employee-page time-page pt-(--header-height)">
+  <main class="employee-page time-page">
     <section class="employee-hero time-hero mesh-bg">
       <div class="employee-shell hero-copy">
         <span class="pill">Automatic time tracking</span><h1>
           <span class="time-title-lead">Track Time Automatically.</span>
           <em>Understand the Work Behind Every Hour.</em>
-        </h1><p>
-          Ralvie AI Productivity helps teams move beyond manual timers and incomplete timesheets by
-          automatically capturing relevant work activity throughout the day. Understand active
-          time, idle periods, applications, projects, tasks, and work sessions while AI transforms
-          activity into structured timesheets and productivity insights.
+        </h1><p class="hero-description">
+          Ralvie automatically captures work activity, helping teams understand time, projects,
+          tasks, and build more accurate timesheets.
         </p><div class="hero-actions"><a href="https://me.ralvie.ai/auth/signup" target="_blank" rel="noopener noreferrer" class="primary-btn">Start your free trial <Icon name="arrow-right"/></a><a href="#get-started" class="secondary-btn"><Icon name="calendar"/> Book a demo</a></div><div class="hero-dashboard glass time-dashboard time-photo-dashboard">
           <Image
             src={timeTrackingImage}
@@ -236,11 +234,7 @@ const faqSchema = {
     <section class="section">
       <div class="employee-shell split time-timeline-layout">
         <div class="timeline glass time-timeline">
-          <header class="timeline-app-head">
-            <div><span class="card-icon"><Icon name="clock" /></span><span><small>Activity log</small><strong
-                  >Wednesday, August 25</strong
-                ></span></div><button type="button">Day view <Icon name="chevron-down" /></button>
-          </header><div class="timeline-summary">
+          <div class="timeline-summary">
             <span><small>Tracked</small><strong>7h 52m</strong></span><span><small>Active</small><strong
                 >6h 58m</strong
               ></span><span><small>Idle</small><strong>54m</strong></span>
@@ -592,30 +586,6 @@ const faqSchema = {
                   <h3>{name}</h3>
                   <p>{copy}</p>
                 </>
-              </article>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
-    <section class="section platform-workflow-section soft-mesh">
-      <div class="employee-shell">
-        <div class="section-head center">
-          <span class="eyebrow">Time tracking is only the beginning</span><h2>
-            One workday powers the entire <em>productivity workflow.</em>
-          </h2>
-        </div><div class="glass platform-workflow">
-          {
-            [
-              ['target', 'Automatic activity tracking', 'Capture work context'],
-              ['monitor', 'Screen captures', 'Review visual work context'],
-              ['folder', 'Projects & tasks', 'Connect hours with work'],
-              ['sparkles', 'Summary agent', 'Explain progress'],
-              ['chart-bar', 'Reports & analytics', 'Understand broader patterns'],
-            ].map(([icon, label, copy], i) => (
-              <article>
-                <span><Icon name={icon} /></span><strong>{label}</strong><small>{copy}</small>{i < 4 && <b>→</b>}
               </article>
             ))
           }

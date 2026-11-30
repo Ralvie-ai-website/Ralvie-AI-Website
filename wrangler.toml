@@ -1,6 +1,8 @@
 
 name = "ralvie-ai-website"
 compatibility_date = "2026-11-23"
+main = "src/worker.ts"
 
 [assets]
 directory = "./dist"
+binding = "ASSETS"

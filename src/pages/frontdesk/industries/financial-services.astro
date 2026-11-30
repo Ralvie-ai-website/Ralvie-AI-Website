@@ -5,9 +5,10 @@ import Footer from '../../../components/Footer.astro';
 import Icon from '../../../components/Icon.astro';
 import FrontdeskFinalCta from '../../../components/FrontdeskFinalCta.astro';
 import { Image } from 'astro:assets';
-import financeImage from '../../../assets/finance services.jpg';
+import financeImage from '../../../assets/financial-services-hero.jpg';
 import '../../../styles/real-estate.css';
 import '../../../styles/financial-services.css';
+import '../../../styles/industry-preview-typography.css';
 
 const title = 'AI Receptionist for Financial Services | Ralvie AI Frontdesk';
 const description = 'Help financial services organizations answer client enquiries 24/7, capture leads, schedule consultations, route calls, and connect conversations with business workflows.';
@@ -26,7 +27,7 @@ const schema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq
 ---
 <Layout title={title} description={description} theme="light" showScene={false}>
   <Header title="Ralvie AI" theme="light"/><script type="application/ld+json" is:inline set:html={JSON.stringify(schema)}/>
-  <main class="estate-page finance-page pt-(--header-height)">
+  <main class="estate-page finance-page">
     <section class="estate-hero finance-mesh"><div class="estate-shell hero-grid"><div class="hero-copy"><span class="estate-pill"><i></i> RALVIE AI FRONTDESK FOR FINANCIAL SERVICES</span><h1 class="industry-title-lines"><span>Give Every Client</span><span>a Faster Path to the</span><span><em>Right Financial Service.</em></span></h1><p class="industry-description-lines"><span>Answer routine enquiries, capture prospects, and schedule</span><span>consultations. Collect administrative information and route</span><span>clients to the right professional—24/7.</span></p><div class="estate-actions"><a href="https://app.frontdesk.ralvie.ai/client-trial" target="_blank" rel="noopener noreferrer" class="estate-primary">Start your free trial <Icon name="arrow-right"/></a><a href="#get-started" class="estate-secondary"><Icon name="calendar"/> Book a demo</a></div><small>24/7 client support · Lead capture · Consultation scheduling · Smart routing</small></div>
       <div class="estate-visual finance-visual"><Image src={financeImage} alt="Financial services professionals helping a client" class="estate-image finance-image" widths={[640,960,1280]} sizes="(max-width:920px) 100vw, 52vw" loading="eager"/><div class="finance-intake"><header><div><small>NEW CLIENT ENQUIRY</small><strong>Business financing</strong></div><span>Qualified</span></header><div class="client-row"><span>NS</span><div><b>Northstar Retail</b><small>Commercial prospect</small></div></div><div class="finance-data"><p><small>REQUIREMENT</small><b>Growth capital</b></p><p><small>TIMELINE</small><b>30–60 days</b></p><p><small>REGION</small><b>Toronto</b></p></div><footer><span><Icon name="sparkles"/> High intent</span><b>Route to lending →</b></footer></div><div class="consult-widget"><span><Icon name="calendar"/></span><div><small>CONSULTATIONS</small><strong>14 booked</strong><em>Today</em></div></div><div class="answer-widget"><span><Icon name="phone"/></span><div><small>ANSWER RATE</small><strong>96%</strong><em>↑ 8% this month</em></div></div></div>
     </div></section>

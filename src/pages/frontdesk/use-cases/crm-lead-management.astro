@@ -7,6 +7,7 @@ import ralvieLogoIcon from '../../../assets/Ralvie-logo-icon.svg';
 import '../../../styles/customer-support.css';
 import '../../../styles/support-typography-fix.css';
 import '../../../styles/crm-lead-management.css';
+import '../../../styles/frontdesk-preview-typography.css';
 
 const title = 'AI Lead Capture & Appointment Booking | Ralvie AI Frontdesk';
 const description = 'Capture, qualify, and route leads with Ralvie AI Frontdesk. Engage prospects across phone, chat, web voice, SMS, email, and forms, then move qualified leads directly toward appointment booking.';
@@ -38,7 +39,7 @@ const faqSchema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:
 <Layout title={title} description={description} theme="light" showScene={false}>
   <Header title="Ralvie AI" theme="light" />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
-  <main class="support-page crm-lead-page pt-(--header-height)">
+  <main class="support-page crm-lead-page">
     <section class="support-hero crm-hero mesh-bg"><div class="support-shell hero-grid">
       <div class="hero-copy"><span class="hero-eyebrow"><span class="pulse"></span> AI lead capture & appointment booking</span><h1><span class="hero-line ink">Capture the Lead.</span><span class="hero-line ink">Qualify the Need.</span><span class="hero-line">Book the Next Step.</span></h1><p class="hero-description">Capture, qualify, and move prospects from any channel toward the right next step—including a booked appointment.</p><div class="hero-actions"><a href="https://app.frontdesk.ralvie.ai/client-trial" target="_blank" rel="noopener noreferrer" class="primary-btn">Start your free trial <Icon name="arrow-right"/></a><a href="#get-started" class="secondary-btn"><Icon name="calendar"/> Book a demo</a></div></div>
       <div class="lead-board app-window" aria-label="AI CRM lead pipeline demonstration"><header><div><small>AI CRM</small><b>Lead opportunity workspace</b></div><span>Live</span></header><div class="lead-kpis"><article><small>New leads</small><b>128</b><em>+18%</em></article><article><small>Qualified</small><b>64</b><em>+12%</em></article><article><small>Demo requests</small><b>29</b><em>+8%</em></article></div><div class="pipeline-mini"><div class="pipeline-head"><b>Priority leads</b><span>View pipeline</span></div>{[['EC','Emily Carter','MapleWave Solutions','Enterprise demo','High'],['NL','Noah Laurent','Cedar Health Group','AI Phone Receptionist','Qualified'],['SP','Sophie Patel','Northern Stay Hotels','Website Chatbot','New']].map(([initials,name,company,interest,status],i)=><article><i class={`avatar a${i+1}`}>{initials}</i><div><b>{name}</b><small>{company}</small></div><span>{interest}</span><em>{status}</em></article>)}</div><footer><span>Conversation</span><Icon name="arrow-right"/><span>Qualified lead</span><Icon name="arrow-right"/><span>Sales action</span></footer></div>

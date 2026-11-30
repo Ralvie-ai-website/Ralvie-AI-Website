@@ -20,6 +20,7 @@ import customer06 from '../../../assets/Customer_06.mp3';
 import '../../../styles/customer-support.css';
 import '../../../styles/support-typography-fix.css';
 import '../../../styles/human-call-chat.css';
+import '../../../styles/frontdesk-preview-typography.css';
 
 const title = 'Human-Like AI Call & Chat Handling | Ralvie AI Frontdesk';
 const description = 'Handle customer calls and chats with natural, human-like AI. Ralvie AI Frontdesk understands intent, follows context, answers questions, captures information, performs actions, and hands off to humans when needed.';
@@ -61,7 +62,7 @@ const faqSchema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:
 <Layout title={title} description={description} theme="light" showScene={false}>
   <Header title="Ralvie AI" theme="light" />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
-  <main class="support-page human-page pt-(--header-height)">
+  <main class="support-page human-page">
     <section class="support-hero human-hero"><div class="support-shell human-hero-grid">
       <div class="hero-copy"><span class="hero-eyebrow"><span class="pulse"></span> Human-like AI call & chat handling</span><h1><span class="hero-line ink">Customer</span><span class="hero-line ink">Conversations</span><span class="hero-line">That Feel Natural.</span></h1><p class="hero-description">Natural AI conversations across phone and chat that understand context, take configured actions, and bring in your team when needed.</p><div class="hero-actions"><a href="https://app.frontdesk.ralvie.ai/client-trial" target="_blank" rel="noopener noreferrer" class="primary-btn">Start your free trial <Icon name="arrow-right"/></a><a href="#get-started" class="secondary-btn"><Icon name="calendar"/> Book a demo</a></div></div>
       <div class="conversation-console app-window" aria-label="Calls and chat support workspace"><header><img src={ralvieLogoIcon.src} alt="Ralvie AI"/><div><small>Ralvie AI Frontdesk</small><b>Conversation inbox</b></div><span>● Live</span></header><nav><b>All inbox</b><b class="active">Calls</b><b>Voicemails</b><b>Omnichannel</b><b>Chat</b></nav><div class="console-body"><aside>{[['EC','Emily Carter','Call completed'],['NL','Noah Laurent','Needs follow-up'],['SP','Sophie Patel','Chat · Active']].map(([i,n,s],x)=><article class:list={[x===0&&'selected']}><span>{i}</span><div><b>{n}</b><small>{s}</small></div><time>{x===0?'Now':`${x*4}m`}</time></article>)}</aside><main><div class="console-tabs"><b>Recording & transcript</b><span>Summary & analysis</span></div><div class="recording-row"><button>▶</button><b>Call recording · 02:14</b></div><div class="mini-transcript"><p class="customer">I need help changing an appointment for tomorrow.</p><p class="ai">Of course. May I have the booking name and the time you would prefer?</p><p class="customer">Emily Carter. Any time after 2 PM works.</p><p class="ai">Thanks, Emily. I found two available times and can update that for you now.</p></div></main></div></div>

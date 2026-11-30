@@ -197,7 +197,7 @@ const websiteSchema = {
         if (container.querySelector(':scope > .faq-column')) return;
 
         const children = [...container.children] as HTMLElement[];
-        const heading = children.find((child) => child.matches('.section-head, .reveal'));
+        const heading = children.find((child) => child.matches('.section-head, .section-heading, .reveal'));
         const list = children.find((child) => [...child.children].some((item) => item.matches('details')));
         if (!heading || !list) return;
 
@@ -256,6 +256,7 @@ const websiteSchema = {
 
       requestAnimationFrame(() => {
         document.querySelectorAll<HTMLElement>('main .faq-grid, main .faq-layout').forEach((container) => {
+          if (container.hasAttribute('data-faq-manual-columns')) return;
           const columns = [...container.querySelectorAll<HTMLElement>(':scope > .faq-column')];
           if (columns.length !== 2) return;
 
@@ -270,7 +271,7 @@ const websiteSchema = {
           ];
           if (questions.length < 3) return;
 
-          const headingHeight = leftColumn.querySelector<HTMLElement>('.section-head, .reveal')?.offsetHeight ?? 0;
+          const headingHeight = leftColumn.querySelector<HTMLElement>('.section-head, .section-heading, .reveal')?.offsetHeight ?? 0;
           const leftQuestions = [questions[0]];
           const rightQuestions: HTMLDetailsElement[] = [];
           let leftHeight = headingHeight + questions[0].offsetHeight;

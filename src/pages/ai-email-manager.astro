@@ -36,7 +36,7 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:fa
 <Layout title={title} description={description}>
   <Header title="Ralvie AI" theme="light" />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
-  <main class="email-page pt-(--header-height)">
+  <main class="email-page">
     <section class="hero"><div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div><div class="container-page hero-grid">
       <div class="hero-copy reveal"><span class="eyebrow"><i></i> AI email manager</span><h1>Your Inbox,<br/><span>Managed by AI.</span></h1><p>Ralvie understands intent, prioritizes every email, prepares contextual drafts, summarizes long threads, surfaces leads, and keeps follow-ups moving toward the next action.</p><div class="hero-actions"><a href="https://app.frontdesk.ralvie.ai/client-trial" target="_blank" rel="noopener noreferrer" class="primary">Start your free trial <Icon name="arrow-right"/></a><a href="#demo" class="secondary"><Icon name="calendar"/> Book a demo</a></div><div class="proof"><span>AI drafts</span><span>Smart labels</span><span>Lead detection</span><span>Thread summaries</span></div></div>
       <div class="inbox-shell reveal" id="inbox-demo">
@@ -92,4 +92,5 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:fa
   .teams .section-title{max-width:none}.teams .section-title h2{white-space:nowrap}
   @media(max-width:900px){.hero-grid,.split,.faq-grid{grid-template-columns:1fr;gap:3.5rem}.inbox-shell{justify-self:center;max-width:600px;width:100%}.feature-grid{grid-template-columns:1fr 1fr}.card,.card.wide{grid-column:span 1}.steps{grid-template-columns:repeat(4,1fr);row-gap:2rem}.step>i{display:none}.team-grid{grid-template-columns:1fr 1fr}.faq-grid{gap:2rem}.teams .section-title h2{white-space:normal}}
   @media(max-width:600px){h1{font-size:3.2rem}.section{padding:5rem 0}.hero-actions{flex-direction:column}.proof{display:grid;grid-template-columns:1fr 1fr}.inbox-shell{grid-template-columns:1fr;height:auto}.inbox-shell aside{display:none}.mail-view{padding:1rem}.feature-grid,.source-grid,.team-grid,.control-grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.label-grid,.metrics,.activity{grid-template-columns:1fr 1fr}.final-cta .secondary{margin:.7rem 0 0}.comparison-list span,.comparison-list b{font-size:.68rem;padding:.75rem}}
+  .email-page{padding-top:0!important}.email-page>.hero{display:block!important;margin-top:0!important;padding-top:calc(var(--header-height) + 1.5rem)!important}
 </style>

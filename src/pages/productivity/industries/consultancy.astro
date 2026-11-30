@@ -5,8 +5,9 @@ import Footer from '../../../components/Footer.astro';
 import Icon from '../../../components/Icon.astro';
 import ProductivityFinalCta from '../../../components/ProductivityFinalCta.astro';
 import { Image } from 'astro:assets';
-import consultancyHeroImage from '../../../assets/consultancy hero section image.jpg';
+import consultancyHeroImage from '../../../assets/consultancy-hero.jpg';
 import '../../../styles/consultancy-industry.css';
+import '../../../styles/industry-preview-typography.css';
 
 const title = 'AI Productivity & Time Tracking Software for Consulting Firms | Ralvie AI';
 const description = 'Help consulting teams understand where client and project time goes with automatic activity capture, AI timesheets, consultant workload, summaries, and project visibility.';
@@ -24,7 +25,7 @@ const schema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq
 ---
 <Layout title={title} description={description} theme="light" showScene={false}>
   <Header title="Ralvie AI" theme="light"/><script type="application/ld+json" is:inline set:html={JSON.stringify(schema)}/>
-  <main class="consult-page pt-(--header-height)">
+  <main class="consult-page">
     <section class="consult-hero consult-mesh"><div class="consult-shell hero-grid"><div class="hero-copy"><span class="consult-pill">RALVIE AI PRODUCTIVITY FOR CONSULTANCIES</span><h1 class="industry-title-lines"><span>Turn Consultant Time</span><span>Into Clearer Project</span><span><em>Intelligence.</em></span></h1><p class="industry-description-lines"><span>Your consultants were hired to solve problems and deliver</span><span>outcomes—not reconstruct timesheets. Ralvie connects activity</span><span>with engagements, tasks, time records, and summaries.</span></p><div class="consult-actions"><a href="https://me.ralvie.ai/auth/signup" target="_blank" rel="noopener noreferrer" class="consult-primary">Start your free trial <Icon name="arrow-right"/></a><a href="#get-started" class="consult-secondary"><Icon name="calendar"/> Book a demo</a></div><small>Automatic tracking · AI timesheets · Client visibility · Consultant workload · AI summaries</small></div>
       <div class="consult-visual"><Image src={consultancyHeroImage} alt="Consultants collaborating on a client engagement" class="consult-image" widths={[640,960,1280]} sizes="(max-width:920px) 100vw, 53vw" loading="eager"/><div class="consult-mini"><span><Icon name="users"/></span><div><small>ACTIVE CONSULTANTS</small><strong>42</strong><em>86% allocated</em></div></div><div class="engagement-screen"><header><div><small>ENGAGEMENT HEALTH</small><strong>Transformation Program</strong></div><span>Q2⌄</span></header><div class="engagement-kpis"><div><small>Client effort</small><b>682h</b></div><div><small>Milestones</small><b>8 / 10</b></div><div><small>Forecast</small><b class="watch">+6%</b></div></div><div class="engagement-line"><span><i></i></span><footer><small>Delivery progress</small><b>80%</b></footer></div></div></div>
     </div></section>

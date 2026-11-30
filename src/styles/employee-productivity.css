@@ -174,7 +174,7 @@ em {
   grid-row: 1 / 6;
   position: relative;
   width: 100%;
-  margin: 0;
+  margin: 0 0 0 -32px;
   overflow: visible;
   border-radius: 24px;
   background: transparent;
@@ -1461,6 +1461,9 @@ html body:not(:has(.frontdesk-page)) main .insight-band .section-head.light .eye
 }
 
 @media (max-width: 900px) {
+  .hero-dashboard {
+    margin-left: 0;
+  }
   .hero-dashboard > img.employee-hero-photo {
     width: 94%;
   }

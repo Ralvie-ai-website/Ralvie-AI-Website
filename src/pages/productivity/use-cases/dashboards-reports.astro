@@ -28,15 +28,13 @@ const faqSchema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:
 
 <Layout title={title} description={description} theme="light" showScene={false}>
   <Header title="Ralvie AI" theme="light"/><script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)}/>
-  <main class="employee-page reports-page pt-(--header-height)">
+  <main class="employee-page reports-page">
     <section class="employee-hero reports-hero mesh-bg"><div class="employee-shell hero-copy">
       <span class="pill">AI dashboards & reports</span>
       <h1>See the Work. <em>Understand the Story.</em></h1>
       <p>Transform everyday activity, time, projects, tasks, and team patterns into dashboards and reports that make performance easier to understand and decisions easier to make.</p>
       <div class="hero-actions"><a href="https://me.ralvie.ai/auth/signup" target="_blank" rel="noopener noreferrer" class="primary-btn">Start your free trial <Icon name="arrow-right"/></a><a href="#get-started" class="secondary-btn"><Icon name="calendar"/> Book a demo</a></div>
       <div class="reports-hero-ui dashboard-app">
-        <header class="dashboard-app-head"><div><h3>Dashboard</h3><p>Overview of your workplace activity and insights.</p></div></header>
-        <nav class="dashboard-tabs"><b>Usage Insights</b><span>Member Activity Center</span></nav>
         <div class="dashboard-controls"><h4>Daily Metrics</h4><div><button aria-label="Previous date">‹</button><span>02/09/2026 <Icon name="calendar"/></span><button aria-label="Next date">›</button><button aria-label="Refresh">↻</button><button class="download-report"><Icon name="download"/> Download Report</button></div></div>
         <div class="daily-metrics">{[
           ['users','325/80','Active/Inactive Users'],['monitor','47','Active Sundial Users'],['document','0','Work Log Creators'],['chart-bar','0%','Today’s Usage Rate']

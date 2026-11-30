@@ -5,8 +5,9 @@ import Footer from '../../../components/Footer.astro';
 import Icon from '../../../components/Icon.astro';
 import FrontdeskFinalCta from '../../../components/FrontdeskFinalCta.astro';
 import { Image } from 'astro:assets';
-import realEstateImage from '../../../assets/real estate.jpg';
+import realEstateImage from '../../../assets/real-estate-hero.jpg';
 import '../../../styles/real-estate.css';
+import '../../../styles/industry-preview-typography.css';
 
 const title = 'AI Receptionist for Real Estate | Ralvie AI Frontdesk';
 const description = 'Capture property enquiries 24/7. Answer buyer and seller questions, qualify leads, schedule showings, route calls, handle tenant requests, and connect conversations with your CRM.';
@@ -24,7 +25,7 @@ const schema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq
 ---
 <Layout title={title} description={description} theme="light" showScene={false}>
   <Header title="Ralvie AI" theme="light"/><script type="application/ld+json" is:inline set:html={JSON.stringify(schema)}/>
-  <main class="estate-page pt-(--header-height)">
+  <main class="estate-page">
     <section class="estate-hero estate-mesh"><div class="estate-shell hero-grid"><div class="hero-copy"><span class="estate-pill"><i></i> RALVIE AI FRONTDESK FOR REAL ESTATE</span><h1 class="industry-title-lines"><span>Turn Every Property</span><span>Enquiry Into the</span><span><em>Right Next Step.</em></span></h1><p class="industry-description-lines"><span>Answer calls and digital enquiries 24/7. Qualify buyers and sellers,</span><span>schedule showings, and route conversations while keeping</span><span>lead context connected across the journey.</span></p><div class="estate-actions"><a href="https://app.frontdesk.ralvie.ai/client-trial" target="_blank" rel="noopener noreferrer" class="estate-primary">Start your free trial <Icon name="arrow-right"/></a><a href="#get-started" class="estate-secondary"><Icon name="calendar"/> Book a demo</a></div><small>24/7 lead capture · Showing scheduling · Smart agent routing · CRM workflows</small></div>
       <div class="estate-visual"><Image src={realEstateImage} alt="Real estate professional discussing a property" class="estate-image" widths={[640,960,1280]} sizes="(max-width:920px) 100vw, 52vw" loading="eager"/><div class="lead-screen"><header><div><small>NEW PROPERTY ENQUIRY</small><strong>Buyer lead</strong></div><span>High intent</span></header><div class="lead-person"><span>JO</span><div><b>Jordan Oliver</b><small>Lakeview Drive listing</small></div></div><div class="lead-fields"><p><small>BUDGET</small><b>$850k–$950k</b></p><p><small>VIEWING</small><b>Saturday AM</b></p><p><small>STATUS</small><b>Pre-approved</b></p></div><footer><span><Icon name="sparkles"/> Qualified</span><b>Assign agent →</b></footer></div><div class="showing-widget"><span><Icon name="calendar"/></span><div><small>SHOWINGS TODAY</small><strong>12 booked</strong><em>4 awaiting confirmation</em></div></div></div>
     </div></section>

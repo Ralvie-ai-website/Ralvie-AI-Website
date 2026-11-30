@@ -1,7 +1,12 @@
 .pf-page{--pf-accent:#6d5be7;--pf-accent-2:#9a74f3;--pf-soft:#eeeafd;--pf-soft-2:#f8f6ff;--pf-ink:#17192f;--pf-muted:#686d82;--pf-line:rgba(62,68,111,.13);overflow:hidden;background:#fff;color:var(--pf-ink)}
 .theme-automatic-activity-tracking{--pf-accent:#376ee8;--pf-accent-2:#40c4aa;--pf-soft:#f4f8ff;--pf-soft-2:#f7fffc}
 .theme-time-logs{--pf-accent:#6e52de;--pf-accent-2:#f0a65a;--pf-soft:#fcfaff;--pf-soft-2:#fffef9}
+.theme-time-logs .pf-hero .pf-mesh i{opacity:.3}
+.theme-time-logs .pf-hero .pf-mesh i:nth-child(3){opacity:.14}
+.theme-time-logs .pf-hero-product{width:90%;justify-self:end;margin-right:-3rem}
 .theme-screen-captures{--pf-accent:#7b56e5;--pf-accent-2:#e16ba8;--pf-soft:#f8f5ff;--pf-soft-2:#fffbfd}
+.theme-screen-captures .pf-hero .pf-mesh i{opacity:.25}
+.theme-screen-captures .pf-hero .pf-mesh i:nth-child(3){opacity:.1}
 .theme-tasks{--pf-accent:#256fd3;--pf-accent-2:#4fc3a7;--pf-soft:#f4f8ff;--pf-soft-2:#f7fffc}
 .theme-projects{--pf-accent:#6854dc;--pf-accent-2:#ef8d66;--pf-soft:#f8f5ff;--pf-soft-2:#fffbf6}
 .theme-dashboard{--pf-accent:#6654db;--pf-accent-2:#3bbab5;--pf-soft:#f8f5ff;--pf-soft-2:#f7fffc}
@@ -241,6 +246,93 @@ main.pf-page .screen-automatic-activity-tracking aside.sundial-sidebar{border-ra
 main.pf-page .screen-automatic-activity-tracking .sundial-sidebar-corner{position:absolute!important;z-index:99!important;bottom:0!important;left:0!important;display:block!important;width:var(--pf-preview-radius)!important;height:var(--pf-preview-radius)!important;border-top-right-radius:var(--pf-preview-radius)!important;background:#efedfd!important;content:'';pointer-events:none!important}
 }
 
+/* No viewport gate: these are the actual story previews rendered in every
+   product page.  The important declarations intentionally win over the
+   component defaults, including when a page is viewed in a narrower window. */
+.pf-distribution-story-screen .time-distribution-screen>header small{font-size:.56rem!important}.pf-distribution-story-screen .time-distribution-screen>header b{font-size:1.08rem!important}.pf-distribution-story-screen .time-distribution-screen>header>span{font-size:.64rem!important}.pf-distribution-story-screen .distribution-ring strong{font-size:.94rem!important}.pf-distribution-story-screen .distribution-ring small{font-size:.5rem!important}.pf-distribution-story-screen .distribution-stat small{font-size:.53rem!important}.pf-distribution-story-screen .distribution-stat b{font-size:1.1rem!important}.pf-distribution-story-screen .distribution-stat span{font-size:.52rem!important}.pf-distribution-story-screen .distribution-projects>header b{font-size:.7rem!important}.pf-distribution-story-screen .distribution-projects>header small{font-size:.52rem!important}.pf-distribution-story-screen .distribution-projects p b{font-size:.65rem!important}.pf-distribution-story-screen .distribution-projects p small{font-size:.5rem!important}.pf-distribution-story-screen .distribution-projects article>div>strong{font-size:.63rem!important}.pf-distribution-story-screen .time-distribution-screen>footer{font-size:.58rem!important}
+.pf-logged-story-screen .logged-activity-duration strong{font-size:1.5rem!important}.pf-logged-story-screen .logged-activity-duration span{font-size:.56rem!important}.pf-logged-story-screen .logged-activity-detail>b{font-size:.95rem!important}.pf-logged-story-screen .logged-activity-detail>p{font-size:.66rem!important}.pf-logged-story-screen .logged-activity-detail footer small,.pf-logged-story-screen .logged-activity-detail footer em{font-size:.53rem!important}
+.pf-tracked-story-screen .tracked-activity-screen>header b{font-size:1.04rem!important}.pf-tracked-story-screen .tracked-activity-screen>header em{font-size:.68rem!important}.pf-tracked-story-screen .tracked-activity-screen>header small{font-size:.64rem!important}.pf-tracked-story-screen .tracked-activity-time b{font-size:.65rem!important}.pf-tracked-story-screen .tracked-activity-time small{font-size:.55rem!important}.pf-tracked-story-screen .tracked-activity-entry strong{font-size:.72rem!important}.pf-tracked-story-screen .tracked-activity-entry mark{font-size:.55rem!important}.pf-tracked-story-screen .tracked-activity-entry p{font-size:.63rem!important}.pf-tracked-story-screen .tracked-activity-entry p small{font-size:.5rem!important}.pf-tracked-story-screen .tracked-activity-entry footer span{font-size:.49rem!important}
+.pf-capture-story-screen .capture-detail-screen>header b,.pf-task-story-screen .task-detail-screen>header b,.pf-dashboard-story-screen .dashboard-detail-screen>header b{font-size:1.08rem!important}.pf-capture-story-screen .capture-detail-screen>header small,.pf-task-story-screen .task-detail-screen>header small,.pf-dashboard-story-screen .dashboard-detail-screen>header small{font-size:.56rem!important}.pf-capture-story-screen .capture-gallery footer strong{font-size:.64rem!important}.pf-capture-story-screen .capture-gallery footer small{font-size:.52rem!important}.pf-task-story-screen .task-list article div>b{font-size:.68rem!important}.pf-task-story-screen .task-list article div>small,.pf-task-story-screen .task-list time{font-size:.52rem!important}.pf-dashboard-story-screen .dashboard-signal div>b{font-size:.7rem!important}.pf-dashboard-story-screen .dashboard-signal p{font-size:.54rem!important}.pf-dashboard-story-screen .dashboard-metric-row b{font-size:.96rem!important}
+
+/* Keep the Screen Captures workspace title readable over its pale mesh. */
+.theme-screen-captures .captures-view .pf-title h3{color:#20263d!important}
+.theme-projects .pf-title h3{color:#20263d!important}
+.theme-tasks .pf-title h3{color:#20263d!important}
+/* Projects previews do not show tracking/capture status in their app bar. */
+.theme-projects .pf-appbar>div{font-size:0}
+.theme-projects .pf-appbar>div>i,.theme-projects .pf-appbar>div>em{display:none}
+.theme-projects .pf-appbar .pf-app-search{font-size:.55rem}
+.theme-projects .pf-appbar .pf-app-more{font-size:.75rem}
+.theme-projects .pf-toolbar .pf-project-filter{min-width:142px;justify-content:space-between}
+.theme-projects .pf-toolbar .pf-project-filter svg{width:14px;margin-left:auto}
+.theme-tasks .pf-toolbar .pf-task-filter{min-width:142px;justify-content:space-between}
+.theme-tasks .pf-toolbar .pf-task-filter svg{width:14px;margin-left:auto}
+
+/* Create Task preview: clearer form hierarchy and the shared Ralvie CTA color. */
+.pf-task-story-screen .task-view-create>header b{font-size:1.55rem!important}
+.pf-task-story-screen .task-view-create>header small{font-size:.72rem!important}
+.pf-task-story-screen .task-view-create>header>span{font-size:.66rem!important}
+.pf-task-story-screen .task-form label{font-size:.6rem!important}
+.pf-task-story-screen .task-form label>b{font-size:.76rem!important}
+.pf-task-story-screen .task-form footer span{font-size:.6rem!important}
+.pf-task-story-screen .task-form button{padding:.6rem .9rem!important;background:var(--pf-control-gradient)!important;font-size:.64rem!important;box-shadow:0 9px 19px rgba(64,88,245,.22)!important}
+
+/* Task List and Task Context previews. */
+.pf-task-story-screen{border-color:rgba(51,108,168,.24)!important}
+.pf-task-story-screen .task-detail-screen{border-color:rgba(51,108,168,.2)!important}
+.pf-task-story-screen .task-detail-screen>header b{font-size:1.6rem!important}
+.pf-task-story-screen .task-detail-screen>header small{font-size:.72rem!important}
+.pf-task-story-screen .task-detail-screen>header>span{font-size:.68rem!important}
+.pf-task-story-screen .task-list-filters>*{font-size:.56rem!important}
+.pf-task-story-screen .task-list article div>b{font-size:.8rem!important}
+.pf-task-story-screen .task-list article div>small,.pf-task-story-screen .task-list time{font-size:.61rem!important}
+.pf-task-story-screen .task-list em{font-size:.55rem!important}
+.pf-task-story-screen .task-progress-summary small{font-size:.5rem!important}
+.pf-task-story-screen .task-progress-summary b{font-size:.92rem!important}
+.pf-task-story-screen .task-progress-activity{border-color:rgba(51,108,168,.2)!important}
+.pf-task-story-screen .task-progress-activity>b{font-size:.78rem!important}
+.pf-task-story-screen .task-progress-activity article>span{font-size:.54rem!important}
+.pf-task-story-screen .task-progress-activity p b{font-size:.7rem!important}
+.pf-task-story-screen .task-progress-activity p small{font-size:.55rem!important}
+
+/* Match the stronger preview edges on Projects and Dashboard. */
+.theme-projects .pf-story-saas-screen{border-color:rgba(92,76,170,.24)!important}
+.theme-projects .pf-story-saas-screen>.pf-screen{border-color:rgba(92,76,170,.2)!important}
+.pf-dashboard-story-screen{border-color:rgba(81,74,166,.24)!important}
+.pf-dashboard-story-screen .dashboard-detail-screen{border-color:rgba(81,74,166,.2)!important}
+
+/* Keep the three product hero meshes present but more restrained. */
+.theme-projects .pf-hero .pf-mesh i,.theme-tasks .pf-hero .pf-mesh i,.theme-dashboard .pf-hero .pf-mesh i{opacity:.3}
+.theme-projects .pf-hero .pf-mesh i:nth-child(3),.theme-tasks .pf-hero .pf-mesh i:nth-child(3),.theme-dashboard .pf-hero .pf-mesh i:nth-child(3){opacity:.1}
+
+/* Screen-capture gallery: a denser card grid with more legible content. */
+.pf-capture-story-screen .capture-preview{aspect-ratio:1.85}
+.pf-capture-story-screen .capture-detail-screen>header b{font-size:1.2rem!important}
+.pf-capture-story-screen .capture-detail-screen>header small{font-size:.62rem!important}
+.pf-capture-story-screen .capture-detail-screen>header>span,.pf-capture-story-screen .capture-filters span{font-size:.54rem!important}
+.pf-capture-story-screen .capture-preview>b{font-size:.52rem!important}
+.pf-capture-story-screen .capture-gallery footer small{font-size:.58rem!important}
+.pf-capture-story-screen .capture-gallery footer strong{font-size:.72rem!important}
+
+/* Capture Controls preview typography. */
+.pf-capture-story-screen .capture-detail-screen>header b{font-size:1.45rem!important}
+.pf-capture-story-screen .capture-detail-screen>header small{font-size:.7rem!important}
+.pf-capture-story-screen .capture-detail-screen>header>span{font-size:.62rem!important}
+.pf-capture-story-screen .capture-setting div>b{font-size:.82rem!important}
+.pf-capture-story-screen .capture-setting div>small{font-size:.62rem!important}
+.pf-capture-story-screen .capture-setting>strong{font-size:.64rem!important}
+.pf-capture-story-screen .capture-notice b{font-size:.72rem!important}
+.pf-capture-story-screen .capture-notice span{font-size:.62rem!important}
+
+/* Connected Context: reduce unused preview space and strengthen hierarchy. */
+.pf-capture-story-screen .capture-context-preview .capture-preview{aspect-ratio:3!important}
+.pf-capture-story-screen .capture-detail-screen>header b{font-size:1.6rem!important}
+.pf-capture-story-screen .capture-detail-screen>header small{font-size:.78rem!important}
+.pf-capture-story-screen .capture-detail-screen>header>span{font-size:.7rem!important}
+.pf-capture-story-screen .capture-context-preview .capture-preview>b{font-size:.62rem!important}
+.pf-capture-story-screen .capture-context-info small{font-size:.5rem!important}
+.pf-capture-story-screen .capture-context-info b{font-size:.72rem!important}
+
 /* One physical frame clips every Sundial paint layer.  The sidebar itself
    has the same left radius as the outer frame, so it cannot leave a square
    white or lavender rectangle behind either left corner. */
@@ -325,6 +417,35 @@ main.pf-page .screen-automatic-activity-tracking .sundial-sidebar-corner{positio
   clip-path:inset(0 round 0 var(--pf-preview-radius) var(--pf-preview-radius) 0)!important;
 }
 
+/* Sundial preview frame: use one native rounded surface instead of layered
+   polygon clips, so every corner stays clean and the outline remains intact. */
+main.pf-page .screen-automatic-activity-tracking,
+main.productivity-page .screen-automatic-activity-tracking{
+  box-sizing:border-box!important;
+  border:1px solid rgba(108,120,186,.38)!important;
+  border-radius:var(--pf-preview-radius)!important;
+  overflow:hidden!important;
+  clip-path:none!important;
+}
+main.pf-page .screen-automatic-activity-tracking>.sundial-content-wrapper,
+main.productivity-page .screen-automatic-activity-tracking>.sundial-content-wrapper,
+main.pf-page .screen-automatic-activity-tracking .sundial-overlay,
+main.productivity-page .screen-automatic-activity-tracking .sundial-overlay{
+  border-radius:inherit!important;
+  overflow:hidden!important;
+  clip-path:none!important;
+}
+main.pf-page .screen-automatic-activity-tracking .sundial-sidebar,
+main.productivity-page .screen-automatic-activity-tracking .sundial-sidebar{
+  border-radius:var(--pf-preview-radius) 0 0 var(--pf-preview-radius)!important;
+  clip-path:none!important;
+}
+main.pf-page .screen-automatic-activity-tracking .sundial-content,
+main.productivity-page .screen-automatic-activity-tracking .sundial-content{
+  border-radius:0 var(--pf-preview-radius) var(--pf-preview-radius) 0!important;
+  clip-path:none!important;
+}
+
 /* Project mapping: lead with the message, then show the workspace. */
 .theme-projects .pf-hero-grid{grid-template-columns:minmax(0,.83fr) minmax(620px,1.17fr)}
 .theme-projects .pf-hero-copy{order:1}
@@ -332,3 +453,51 @@ main.pf-page .screen-automatic-activity-tracking .sundial-sidebar-corner{positio
 .pf-screen :is(.sundial-logo,.pf-brand-minimal){border:0;outline:0;background:transparent;box-shadow:none}
 .pf-screen :is(.sundial-logo,.pf-brand-minimal)>img{display:block;border:0;outline:0;background:transparent;box-shadow:none;filter:none}
 .pf-screen .sundial-logo>img{width:42px;height:34px;flex:none;object-fit:contain}
+
+/* Time Logs workspace preview — full application layout for the feature section. */
+.pf-time-logs-overview{display:flex;flex-direction:column;height:100%;min-height:0;padding:1rem!important;color:#202434}.pf-time-logs-title{display:flex;align-items:flex-start;justify-content:space-between}.pf-time-logs-title h3{margin:0;font-size:1.13rem;letter-spacing:-.03em}.pf-time-logs-title p{margin:.18rem 0 0;color:#687086;font-size:.52rem}.pf-time-logs-title button{padding:.58rem .88rem!important;border-radius:6px!important;font-size:.56rem!important}.pf-time-logs-tabs{display:flex;align-items:center;width:max-content;margin:.72rem 0;padding:.18rem;border-radius:7px;background:#f0f1f5}.pf-time-logs-tabs button{padding:.4rem .62rem!important;border-radius:5px!important;color:#687086!important;background:transparent!important;box-shadow:none!important;font-size:.52rem!important}.pf-time-logs-tabs button.active{color:#1f2432!important;background:#fff!important;box-shadow:0 2px 7px rgba(48,54,89,.08)!important}.pf-time-logs-controls{display:flex;align-items:center;gap:.45rem;margin-bottom:.8rem}.pf-time-logs-controls>span{display:flex;align-items:center;gap:.35rem;min-width:0;padding:.48rem .58rem;border:1px solid rgba(89,95,130,.17);border-radius:6px;background:rgba(255,255,255,.84);color:#394055;font-size:.48rem}.pf-time-logs-controls>span:nth-child(1){min-width:142px}.pf-time-logs-controls>span:nth-child(2){min-width:166px}.pf-time-logs-controls>span:last-child{min-width:145px;color:#7d8394}.pf-time-logs-controls svg{width:11px;margin-left:auto}.pf-time-logs-columns{display:grid;grid-template-columns:1.22fr .86fr;flex:1;min-height:0;gap:.65rem}.pf-time-logs-columns>section{display:flex;flex-direction:column;min-height:0;overflow:hidden;border:1px solid rgba(82,88,125,.14);border-radius:11px;background:rgba(255,255,255,.86);box-shadow:0 8px 20px rgba(49,54,103,.07)}.pf-time-logs-columns>section>header{display:flex;align-items:center;justify-content:space-between;padding:.6rem .68rem;border-bottom:1px solid rgba(92,98,136,.11)}.pf-time-logs-columns header>div{display:flex;align-items:center;gap:.38rem}.pf-time-logs-columns header b{display:flex;align-items:center;gap:.3rem;font-size:.57rem}.pf-time-logs-columns header b svg{width:14px;color:var(--pf-accent)}.pf-time-logs-columns header em{padding:.16rem .3rem;border-radius:4px;color:var(--pf-accent);background:#f0efff;font-size:.39rem;font-style:normal;font-weight:800}.pf-logged-column>article{display:grid;grid-template-columns:86px 1fr;flex:1;gap:.65rem;padding:.65rem;border-bottom:1px solid rgba(92,98,136,.09)}.pf-logged-column>article:last-child{border-bottom:0}.pf-logged-column>article>div{padding-right:.55rem;border-right:1px solid rgba(92,98,136,.1)}.pf-logged-column strong{display:block;color:var(--pf-accent);font-size:.72rem}.pf-logged-column>article>div em{display:inline-block;margin-top:.44rem;padding:.16rem .28rem;border-radius:5px;color:#168255;background:#dcf8e9;font-size:.35rem;font-style:normal}.pf-logged-column section>b,.pf-logged-column section>small{display:block}.pf-logged-column section>b{font-size:.55rem}.pf-logged-column section>small{margin-top:.22rem;color:#737a8c;font-size:.42rem}.pf-logged-column section>small svg{width:10px;margin-right:.2rem}.pf-logged-column footer{display:flex;gap:.3rem;margin-top:.4rem}.pf-logged-column footer span{padding:.14rem .25rem;border:1px dashed #ddad47;border-radius:4px;color:#9b6509;background:#fff7da;font-size:.34rem}.pf-tracked-column>header>span{display:flex;align-items:center;gap:.28rem;padding:.28rem .38rem;border:1px solid rgba(94,100,135,.12);border-radius:5px;color:#5f6678;background:#fff;font-size:.4rem}.pf-tracked-column>header>span svg{width:9px}.pf-reference-events{display:flex;flex:1;flex-direction:column;min-height:0;padding:.12rem .58rem}.pf-reference-events article{display:grid;grid-template-columns:59px 10px minmax(0,1fr);flex:1;gap:.36rem;padding:.5rem 0}.pf-event-time{text-align:right}.pf-event-time b,.pf-event-time small{display:block}.pf-event-time b{color:#666d7e;font-size:.39rem;white-space:nowrap}.pf-event-time small{margin-top:.12rem;color:#9ba1b0;font-size:.34rem}.pf-reference-events article>i{position:relative;width:7px;height:7px;margin-top:.08rem;border-radius:50%;background:#795ee2}.pf-reference-events article>i:after{position:absolute;top:8px;bottom:-28px;left:3px;width:1px;background:#dde0e8;content:''}.pf-reference-events article:last-child>i:after{display:none}.pf-reference-events section{min-width:0;padding:.35rem .42rem;border:1px solid #e8e2fb;border-radius:5px;background:#f8f6ff}.pf-reference-events strong{display:block;overflow:hidden;color:#7156d8;font-size:.43rem;white-space:nowrap;text-overflow:ellipsis}.pf-reference-events section em{display:inline-block;margin-top:.24rem;padding:.1rem .22rem;border:1px dashed #7b8190;border-radius:3px;color:#5b6171;background:#fff;font-size:.31rem;font-style:normal}.pf-reference-events section p{margin:.28rem 0 0;color:#676e80;font-size:.36rem}.pf-reference-events section>small{display:block;margin-top:.19rem;overflow:hidden;color:#9aa0ad;font-size:.33rem;white-space:nowrap;text-overflow:ellipsis}.pf-tracked-column>footer{display:flex;align-items:center;justify-content:space-between;padding:.5rem .65rem;border-top:1px solid rgba(92,98,136,.11);font-size:.41rem}.pf-tracked-column>footer>div{display:flex;gap:.28rem}.pf-tracked-column>footer button{padding:.35rem .48rem!important;border:1px solid rgba(92,98,136,.18)!important;border-radius:5px!important;color:#6c7283!important;background:#fff!important;box-shadow:none!important;font-size:.38rem!important}.pf-tracked-column>footer button:last-child{color:#fff!important;border-color:var(--pf-accent)!important;background:var(--pf-accent)!important}.pf-appbar i.is-inactive{background:#ff5967}.pf-appbar em.is-disabled{background:#eef0f5}
+
+/* Keep the workspace readable when the page preview is scaled down. */
+.pf-motion-screen-panel .pf-motion-float-two{left:1rem}
+.pf-motion-screen-panel .pf-motion-float-one{top:26%;right:1rem}
+
+/* A clearer edge for the tracked-activity story preview. */
+.pf-tracked-story-screen{border-color:rgba(74,81,143,.24)}
+.pf-logged-story-screen,.pf-distribution-story-screen{border-color:rgba(74,81,143,.24)}
+.pf-capture-story-screen{border-color:rgba(91,79,148,.24)}
+
+/* Center process connectors and give the cards a subtly stronger edge. */
+.pf-process article{border-width:1.25px}
+.pf-process article>i{transform:translateY(-50%)}
+.pf-time-logs-overview .pf-time-logs-title h3{font-size:1.4rem}.pf-time-logs-overview .pf-time-logs-title p{font-size:.65rem}.pf-time-logs-overview .pf-time-logs-title button{font-size:.62rem!important}.pf-time-logs-overview .pf-time-logs-tabs button{font-size:.64rem!important}.pf-time-logs-overview .pf-time-logs-controls>span{font-size:.6rem}.pf-time-logs-overview .pf-time-logs-columns header b{font-size:.7rem}.pf-time-logs-overview .pf-time-logs-columns header em{font-size:.48rem}.pf-time-logs-overview .pf-logged-column strong{font-size:.88rem}.pf-time-logs-overview .pf-logged-column>article>div em{font-size:.44rem}.pf-time-logs-overview .pf-logged-column section>b{font-size:.68rem}.pf-time-logs-overview .pf-logged-column section>small{font-size:.52rem}.pf-time-logs-overview .pf-logged-column footer span{font-size:.42rem}.pf-time-logs-overview .pf-tracked-column>header>span{font-size:.5rem}.pf-time-logs-overview .pf-event-time b{font-size:.48rem}.pf-time-logs-overview .pf-event-time small{font-size:.42rem}.pf-time-logs-overview .pf-reference-events strong{font-size:.54rem}.pf-time-logs-overview .pf-reference-events section em{font-size:.4rem}.pf-time-logs-overview .pf-reference-events section p{font-size:.46rem}.pf-time-logs-overview .pf-reference-events section>small{font-size:.4rem}.pf-time-logs-overview .pf-tracked-column>footer{font-size:.5rem}.pf-time-logs-overview .pf-tracked-column>footer button{font-size:.46rem!important}
+
+.pf-time-logs-overview .pf-time-logs-title button{color:#fff!important;background:linear-gradient(135deg,var(--pf-accent),var(--pf-accent-2))!important;box-shadow:0 9px 20px color-mix(in srgb,var(--pf-accent) 28%,transparent)!important}
+
+/* The main Productivity page embeds this screen outside the themed product page. */
+.productivity-page .timesheet-workspace .screen-time-logs{--pf-accent:#6257ee;--pf-accent-2:#7958e9;--pf-soft:#f4f1ff;--pf-soft-2:#fbfaff}
+
+/* Slightly improve type legibility in the full Automatic Tracking preview. */
+.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-logo b{font-size:1.13rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-sidebar nav span{font-size:.72rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-heading small{font-size:.5rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-heading h3{font-size:1.35rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-heading p{font-size:.55rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-heading>span{font-size:.5rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-activities>header b{font-size:.69rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-activities>header small{font-size:.48rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-activities>header strong{font-size:.74rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-timeline article div b{font-size:.67rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-timeline article div small{font-size:.52rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-timeline article>strong{font-size:.63rem}
+.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-general-panel article div>b{font-size:.69rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-general-panel article div>small{font-size:.5rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-general-panel button{font-size:.52rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-general-panel .sundial-version-row div>small{font-size:.42rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-general-panel .sundial-version-row div>em{font-size:.42rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-workdays header b,.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-workhours>b{font-size:.66rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-workdays header small{font-size:.46rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-workdays>div>span{font-size:.46rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-workhours label>small{font-size:.4rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-workhours label>span{font-size:.49rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-schedule-config>footer>span{font-size:.42rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-schedule-config>footer button{font-size:.46rem}
+
+.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-heading h3{font-size:1.45rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-heading p{font-size:.59rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-activities>header b{font-size:.74rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-activities>header small{font-size:.52rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-activities>header strong{font-size:.79rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-timeline article div b{font-size:.72rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-timeline article div small{font-size:.56rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-timeline article>strong{font-size:.67rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-general-panel article div>b{font-size:.74rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-general-panel article div>small{font-size:.54rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-general-panel button{font-size:.56rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-workdays header b,.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-workhours>b{font-size:.71rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-workdays header small{font-size:.5rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-workdays>div>span{font-size:.5rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-workhours label>span{font-size:.53rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-schedule-config>footer>span{font-size:.46rem}.theme-automatic-activity-tracking .screen-automatic-activity-tracking .sundial-schedule-config>footer button{font-size:.5rem}
+
+/* Story-card typography: target the rendered card components themselves.
+   These are deliberately explicit instead of using `zoom`, which only affected
+   the larger workspace mockups and left the story previews unchanged. */
+@media(min-width:901px){
+  /* Time Logs — distribution, logged entries, and tracked timeline. */
+  .theme-time-logs .time-distribution-screen>header small{font-size:.48rem}.theme-time-logs .time-distribution-screen>header b{font-size:.92rem}.theme-time-logs .time-distribution-screen>header>span{font-size:.55rem}.theme-time-logs .distribution-ring strong{font-size:.82rem}.theme-time-logs .distribution-ring small{font-size:.44rem}.theme-time-logs .distribution-stat small{font-size:.46rem}.theme-time-logs .distribution-stat b{font-size:.98rem}.theme-time-logs .distribution-stat span{font-size:.45rem}.theme-time-logs .distribution-projects>header b{font-size:.61rem}.theme-time-logs .distribution-projects>header small{font-size:.46rem}.theme-time-logs .distribution-projects p b{font-size:.57rem}.theme-time-logs .distribution-projects p small{font-size:.43rem}.theme-time-logs .distribution-projects article>div>strong{font-size:.56rem}.theme-time-logs .time-distribution-screen>footer{font-size:.5rem}
+  .theme-time-logs .logged-activity-duration strong{font-size:1.3rem}.theme-time-logs .logged-activity-duration span{font-size:.48rem}.theme-time-logs .logged-activity-detail>b{font-size:.83rem}.theme-time-logs .logged-activity-detail>p{font-size:.58rem}.theme-time-logs .logged-activity-detail footer small,.theme-time-logs .logged-activity-detail footer em{font-size:.46rem}
+  .theme-time-logs .tracked-activity-screen>header b{font-size:.9rem}.theme-time-logs .tracked-activity-screen>header em{font-size:.6rem}.theme-time-logs .tracked-activity-screen>header small{font-size:.57rem}.theme-time-logs .tracked-activity-time b{font-size:.57rem}.theme-time-logs .tracked-activity-time small{font-size:.48rem}.theme-time-logs .tracked-activity-entry strong{font-size:.63rem}.theme-time-logs .tracked-activity-entry mark{font-size:.48rem}.theme-time-logs .tracked-activity-entry p{font-size:.55rem}.theme-time-logs .tracked-activity-entry p small{font-size:.44rem}.theme-time-logs .tracked-activity-entry footer span{font-size:.43rem}
+
+  /* Screen Captures. */
+  .theme-screen-captures .capture-detail-screen>header small{font-size:.48rem}.theme-screen-captures .capture-detail-screen>header b{font-size:.92rem}.theme-screen-captures .capture-detail-screen>header>span{font-size:.48rem}.theme-screen-captures .capture-filters span{font-size:.46rem}.theme-screen-captures .capture-preview>b{font-size:.44rem}.theme-screen-captures .capture-gallery footer small{font-size:.44rem}.theme-screen-captures .capture-gallery footer strong{font-size:.55rem}.theme-screen-captures .capture-setting div>b{font-size:.67rem}.theme-screen-captures .capture-setting div>small,.theme-screen-captures .capture-notice span{font-size:.48rem}.theme-screen-captures .capture-setting>strong{font-size:.5rem}.theme-screen-captures .capture-notice b{font-size:.58rem}.theme-screen-captures .capture-context-info small{font-size:.39rem}.theme-screen-captures .capture-context-info b{font-size:.5rem}
+
+  /* Tasks and Dashboards. */
+  .theme-tasks .task-detail-screen>header small,.theme-dashboard .dashboard-detail-screen>header small{font-size:.48rem}.theme-tasks .task-detail-screen>header b,.theme-dashboard .dashboard-detail-screen>header b{font-size:.92rem}.theme-tasks .task-detail-screen>header>span,.theme-dashboard .dashboard-detail-screen>header>span{font-size:.48rem}.theme-tasks .task-form label{font-size:.46rem}.theme-tasks .task-form label>b{font-size:.57rem}.theme-tasks .task-form footer span,.theme-tasks .task-form button{font-size:.48rem}.theme-tasks .task-list-filters>*{font-size:.46rem}.theme-tasks .task-list article div>b{font-size:.6rem}.theme-tasks .task-list article div>small,.theme-tasks .task-list time{font-size:.45rem}.theme-tasks .task-list em{font-size:.43rem}.theme-tasks .task-progress-summary small{font-size:.41rem}.theme-tasks .task-progress-summary b{font-size:.74rem}.theme-tasks .task-progress-activity>b{font-size:.6rem}.theme-tasks .task-progress-activity article>span,.theme-tasks .task-progress-activity p small{font-size:.44rem}.theme-tasks .task-progress-activity p b{font-size:.54rem}
+  .theme-dashboard .dashboard-metric-row small,.theme-dashboard .dashboard-metric-row span{font-size:.42rem}.theme-dashboard .dashboard-metric-row b{font-size:.86rem}.theme-dashboard .dashboard-chart header b{font-size:.6rem}.theme-dashboard .dashboard-chart header small,.theme-dashboard .dashboard-chart p{font-size:.45rem}.theme-dashboard .dashboard-signal div>b{font-size:.62rem}.theme-dashboard .dashboard-signal p{font-size:.47rem}.theme-dashboard .dashboard-signal>strong{font-size:.44rem}.theme-dashboard .dashboard-summary b{font-size:.63rem}.theme-dashboard .dashboard-summary p{font-size:.48rem}.theme-dashboard .dashboard-summary-list span{font-size:.42rem}.theme-dashboard .dashboard-summary-list b{font-size:.51rem}
+
+  /* Shared workspace card used by Projects plus the remaining full previews. */
+  .theme-projects .pf-story-saas-screen .pf-brand b{font-size:1rem}.theme-projects .pf-story-saas-screen .pf-nav-item{font-size:.82rem}.theme-projects .pf-story-saas-screen .pf-appbar{font-size:.66rem}.theme-projects .pf-story-saas-screen .pf-title small{font-size:.58rem}.theme-projects .pf-story-saas-screen .pf-title h3{font-size:1.38rem}.theme-projects .pf-story-saas-screen .pf-title p{font-size:.67rem}.theme-projects .pf-story-saas-screen .pf-title button{font-size:.66rem}.theme-projects .pf-story-saas-screen .pf-toolbar>span{font-size:.62rem}.theme-projects .pf-story-saas-screen .pf-table header,.theme-projects .pf-story-saas-screen .pf-table article{font-size:.59rem}.theme-projects .pf-story-saas-screen .pf-table strong{font-size:.58rem}.theme-projects .pf-story-saas-screen .pf-table mark,.theme-projects .pf-story-saas-screen .pf-table em{font-size:.5rem}
+}

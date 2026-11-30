@@ -5,4 +5,9 @@
 /* Financial Services hero card position */
 .finance-visual .finance-intake{left:-78px;top:38px}
 .finance-visual .answer-widget{bottom:42px}
+/* Keep the enquiry panel secondary to the hero imagery. */
+@media(min-width:621px){.finance-visual .finance-intake{transform:scale(.9);transform-origin:top left}}
 @media(max-width:620px){.finance-visual .finance-intake{left:-10px;top:28px}}
+
+/* Preserve the emphasis colour without italicizing the hero phrase. */
+.finance-intro h2 em{font-style:normal}

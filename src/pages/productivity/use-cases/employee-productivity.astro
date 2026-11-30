@@ -5,7 +5,7 @@ import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import Icon from '../../../components/Icon.astro';
 import ProductivityFinalCta from '../../../components/ProductivityFinalCta.astro';
-import employeeProductivityImage from '../../../assets/Employee productivity.jpg';
+import employeeProductivityImage from '../../../assets/Employee productivity.webp';
 import '../../../styles/employee-productivity.css';
 import '../../../styles/ralvie-product-ui.css';
 
@@ -127,11 +127,11 @@ const faqSchema = {
 <Layout title={title} description={description} theme="light" showScene={false}>
   <Header title="Ralvie AI" theme="light" />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
-  <main class="employee-page pt-(--header-height)">
+  <main class="employee-page">
     <section class="employee-hero mesh-bg">
       <div class="employee-shell hero-copy">
         <span class="pill">Employee productivity</span>
-        <h1>Help Employees Work Smarter—<em>Without <span>Adding More Work.</span></em></h1>
+        <h1>Help Employees Work Smarter, <em>Without <span>Adding More Work.</span></em></h1>
         <p class="hero-description">
           Ralvie AI Productivity gives employees a clearer understanding<br class="desktop-break" />
           of how time is spent, what they worked on, and how everyday<br class="desktop-break" />

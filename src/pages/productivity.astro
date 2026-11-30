@@ -137,6 +137,27 @@ const faqs = [
   ],
 ];
 
+const faqFor = (question: string) => faqs.find(([faqQuestion]) => faqQuestion === question)!;
+const leftFaqs = [
+  faqFor('What is Ralvie AI Productivity?'),
+  faqFor('What can Ralvie track?'),
+  faqFor('What are AI Timesheets?'),
+  faqFor('Does Ralvie provide productivity analytics?'),
+  faqFor('Can Ralvie integrate with our business tools?'),
+  faqFor('Can we configure work schedules?'),
+];
+const rightFaqs = [
+  faqFor('Does Ralvie automatically track activity?'),
+  faqFor('What operating systems are supported?'),
+  faqFor('Do employees need to manually start timers?'),
+  faqFor('Can Ralvie work offline?'),
+  faqFor('Can activity be mapped to projects and tasks?'),
+  faqFor('Can Ralvie generate work summaries?'),
+  faqFor('Can managers compare team activity?'),
+  faqFor('Is Ralvie only for remote teams?'),
+  faqFor('Is employee privacy configurable?'),
+];
+
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -151,7 +172,7 @@ const faqSchema = {
 <Layout title={title} description={description} theme="light" showScene={false}>
   <Header title="Ralvie AI" theme="light" />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
-  <main class="productivity-page pt-(--header-height)">
+  <main class="productivity-page">
     <section class="productivity-hero productivity-hero-reference">
       <div class="productivity-shell hero-grid">
         <div class="hero-copy">
@@ -244,9 +265,6 @@ const faqSchema = {
 
     <section class="section soft-mesh workspace-section automatic-workspace" id="automatic-tracking">
       <div class="productivity-shell split-grid">
-        <div class="media-card lilac workspace-preview">
-          <ProductivityFeatureScreen type="automatic-activity-tracking" automaticView="activities" showAppStatus={false} />
-        </div>
         <div class="section-copy">
           <span class="eyebrow">Automatic activity intelligence</span><h2>
             See how work happens—<em>without manual timers.</em>
@@ -260,11 +278,17 @@ const faqSchema = {
             and works across Windows and macOS.
           </p>
         </div>
+        <div class="media-card lilac workspace-preview">
+          <ProductivityFeatureScreen type="automatic-activity-tracking" automaticView="activities" showAppStatus={false} />
+        </div>
       </div>
     </section>
 
     <section class="section workspace-section timesheet-workspace" id="ai-timesheets">
       <div class="productivity-shell split-grid reverse-mobile">
+        <div class="media-card cyan workspace-preview">
+          <ProductivityFeatureScreen type="time-logs" showAppStatus={false} />
+        </div>
         <div class="section-copy">
           <span class="eyebrow">AI timesheets</span><h2>
             Accurate time records, <em>built from real work.</em>
@@ -278,17 +302,11 @@ const faqSchema = {
             ><span>Export-ready reporting</span>
           </div>
         </div>
-        <div class="media-card cyan workspace-preview">
-          <ProductivityFeatureScreen type="time-logs" showAppStatus={false} />
-        </div>
       </div>
     </section>
 
     <section class="section workspace-section task-workspace" id="task-management">
       <div class="productivity-shell split-grid">
-        <div class="media-card lilac workspace-preview">
-          <ProductivityFeatureScreen type="tasks" showAppStatus={false} />
-        </div>
         <div class="section-copy">
           <span class="eyebrow">AI task management</span><h2>
             Turn every next step into <em>work that moves forward.</em>
@@ -298,6 +316,9 @@ const faqSchema = {
             actionable record—so teams can see what needs attention, understand the effort behind
             each status, and keep progress moving without chasing updates across tools.
           </p>
+        </div>
+        <div class="media-card lilac workspace-preview">
+          <ProductivityFeatureScreen type="tasks" showAppStatus={false} />
         </div>
       </div>
     </section>
@@ -465,7 +486,7 @@ const faqSchema = {
     </section>
 
     <section class="section faq-section">
-      <div class="productivity-shell faq-layout">
+      <div class="productivity-shell faq-layout" data-faq-manual-columns>
         <div class="faq-column">
           <div class="section-heading">
             <span class="eyebrow">Frequently asked questions</span><h2>
@@ -475,7 +496,7 @@ const faqSchema = {
             </p>
           </div><div class="faq-list">
             {
-              faqs.slice(0, 6).map(([q, a], i) => (
+              leftFaqs.map(([q, a], i) => (
                 <details open={i === 0}>
                   <><summary>{q}<span>+</span></summary><p>{a}</p></>
                 </details>
@@ -484,7 +505,7 @@ const faqSchema = {
           </div>
         </div><div class="faq-column"><div class="faq-list">
           {
-            faqs.slice(6).map(([q, a]) => (
+            rightFaqs.map(([q, a]) => (
               <details>
                 <><summary>{q}<span>+</span></summary><p>{a}</p></>
               </details>
@@ -497,4 +518,23 @@ const faqSchema = {
     <ProductivityFinalCta />
   </main>
   <Footer theme="light" />
+  <script>
+    const workflowCards = Array.from(document.querySelectorAll('#how-it-works .step-card'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (workflowCards.length) {
+      let activeStep = 1;
+      const setActiveStep = (index) => {
+        workflowCards.forEach((card, cardIndex) => card.classList.toggle('is-active', cardIndex === index));
+      };
+
+      setActiveStep(activeStep);
+      if (!reducedMotion) {
+        window.setInterval(() => {
+          activeStep = (activeStep + 1) % workflowCards.length;
+          setActiveStep(activeStep);
+        }, 3000);
+      }
+    }
+  </script>
 </Layout>
