@@ -11,17 +11,20 @@ interface Props {
   noindex?: boolean;
 }
 
-const site = 'https://ralvie.ai';
+const site = 'https://www.ralvie.ai';
 const {
   title = 'Ralvie AI | AI Productivity and Customer Communication',
   description = 'Ralvie AI helps teams improve productivity and automate customer conversations across calls, chat, email, SMS, web voice, and forms.',
-  image = '/favicon.svg',
+  image = '/og-image.png',
   theme = 'dark',
   showScene = true,
   noindex = false,
 } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, site).href;
 const socialImage = new URL(image, site).href;
+const seoDescription = description.length > 160
+  ? `${description.slice(0, Math.max(0, description.lastIndexOf(' ', 157))).trim()}…`
+  : description;
 const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -36,6 +39,12 @@ const organizationSchema = {
     postalCode: 'L4B 4V1',
     addressCountry: 'CA',
   },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    email: 'legal@ralvie.ai',
+    contactType: 'customer support',
+    availableLanguage: 'English',
+  },
 };
 const websiteSchema = {
   '@context': 'https://schema.org',
@@ -43,6 +52,51 @@ const websiteSchema = {
   name: 'Ralvie AI',
   url: site,
 };
+const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+    ...pathSegments.map((segment, index) => ({
+      '@type': 'ListItem',
+      position: index + 2,
+      name: decodeURIComponent(segment).replace(/-/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase()),
+      item: `${site}/${pathSegments.slice(0, index + 1).join('/')}/`,
+    })),
+  ],
+};
+const isFrontdeskService = Astro.url.pathname === '/frontdesk/' || Astro.url.pathname.startsWith('/ai-') || Astro.url.pathname.startsWith('/frontdesk/');
+const isProductivityApp = Astro.url.pathname === '/productivity/' || Astro.url.pathname.startsWith('/productivity/');
+const isPricingPage = Astro.url.pathname === '/pricing/';
+const productSchema = isPricingPage ? {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Ralvie AI',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  url: canonicalUrl,
+  description: seoDescription,
+  provider: { '@type': 'Organization', name: 'Ralvie AI', url: site },
+} : isProductivityApp ? {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Ralvie AI Productivity',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  url: canonicalUrl,
+  description: seoDescription,
+  provider: { '@type': 'Organization', name: 'Ralvie AI', url: site },
+} : isFrontdeskService ? {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: title,
+  serviceType: 'AI customer communication software',
+  url: canonicalUrl,
+  description: seoDescription,
+  provider: { '@type': 'Organization', name: 'Ralvie AI', url: site },
+  areaServed: 'CA',
+} : null;
 ---
 
 <!doctype html>
@@ -50,19 +104,22 @@ const websiteSchema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
+    <meta name="description" content={seoDescription} />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en-CA" href={canonicalUrl} />
+    <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ralvie AI" />
     <meta property="og:locale" content="en_CA" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={seoDescription} />
     <meta property="og:image" content={socialImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={seoDescription} />
     <meta name="twitter:image" content={socialImage} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=ralvie" />
     <link rel="apple-touch-icon" href="/favicon.svg?v=ralvie" />
@@ -88,10 +145,12 @@ const websiteSchema = {
     <title>{title}</title>
     <script type="application/ld+json" is:inline set:html={JSON.stringify(organizationSchema)} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(websiteSchema)} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)} />
+    {productSchema && <script type="application/ld+json" is:inline set:html={JSON.stringify(productSchema)} />}
   </head>
 
   <body class:list={["min-h-screen text-on-background", theme === 'light' && 'theme-light']}>
-    {showScene && <div class="atmosphere-bg pointer-events-none fixed inset-0 -z-10"><HeroScene client:load /></div>}
+    {showScene && <div class="atmosphere-bg pointer-events-none fixed inset-0 -z-10"><HeroScene client:idle /></div>}
 
     <slot />
     <script>

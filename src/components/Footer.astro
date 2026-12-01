@@ -2,8 +2,7 @@
 import { Image } from 'astro:assets';
 import ralvieLogoWhite from '../assets/Ralvie-logo-white.svg';
 import canadaFlag from '../assets/Canada flag.svg';
-import footerVideo from '../assets/Footer Video_01.mp4';
-import autumnLeaf from '../assets/autumn leaf.svg';
+import footerVideo from '../assets/Toronto Video_01.mp4';
 
 interface Props {
   theme?: 'dark' | 'light';
@@ -59,6 +58,7 @@ const getStarted = [
   { label: 'Blog', href: '/blog', external: false },
 ];
 const company = [
+  { label: 'About Ralvie AI', href: '/about/', external: false },
   { label: 'Privacy Policy', href: '/privacy-policy/', external: false },
   { label: 'Terms & Conditions', href: '/terms-and-conditions/', external: false },
 ];
@@ -106,7 +106,7 @@ const hrefFor = (link: string) =>
 ---
 
 <footer class:list={['footer', `footer--${theme}`]}>
-  <video class="footer__video" autoplay muted loop playsinline aria-hidden="true">
+  <video class="footer__video" muted loop playsinline preload="none" aria-hidden="true" data-footer-video>
     <source src={footerVideo} type="video/mp4" />
   </video>
   <div class="container-page footer__directory">
@@ -187,7 +187,7 @@ const hrefFor = (link: string) =>
         {company.map((item, index) => <><a href={item.href}>{item.label}</a>{index === 0 && <span aria-hidden="true">•</span>}</>)}
       </nav>
       <div class="footer__canada">
-        <Image src={autumnLeaf} alt="" class="footer__maple" aria-hidden="true" /><span class="footer__rule"
+        <span class="footer__maple" aria-hidden="true">🍁</span><span class="footer__rule"
         ></span><div>
           <strong
             >Proudly built in Canada <Image
@@ -203,6 +203,17 @@ const hrefFor = (link: string) =>
   </div>
 </footer>
 
+<script>
+  const video = document.querySelector<HTMLVideoElement>('[data-footer-video]');
+  if (video && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) video.play().catch(() => undefined);
+      else video.pause();
+    }, { threshold: 0.05 });
+    observer.observe(video);
+  }
+</script>
+
 <style>
   :global(body) {
     isolation: isolate;
@@ -213,7 +224,7 @@ const hrefFor = (link: string) =>
   }
   .footer {
     --bg: #0d143c;
-    --title: #f0effa;
+    --title: #fff;
     --copy: #fff;
     --heading: #fff;
     --line: rgba(123, 121, 157, 0.12);
@@ -231,7 +242,7 @@ const hrefFor = (link: string) =>
     position: absolute;
     z-index: 1;
     inset: 0;
-    background: rgba(1, 6, 29, 0.75);
+    background: rgba(1, 6, 29, 0.4);
     content: '';
     pointer-events: none;
   }
@@ -246,7 +257,7 @@ const hrefFor = (link: string) =>
   }
   .footer--light {
     --bg: #0d143c;
-    --title: #f7f8ff;
+    --title: #fff;
     --copy: #fff;
     --heading: #fff;
     --line: rgba(210, 215, 255, 0.2);
@@ -268,12 +279,13 @@ const hrefFor = (link: string) =>
   }
   .footer__brand p {
     margin-top: 15px;
+    color: #fff;
     font-size: 13.2px;
     line-height: 1.45;
   }
   .footer h2 {
     color: var(--heading);
-    font-size: 11.55px;
+    font-size: 12.5px;
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -281,13 +293,14 @@ const hrefFor = (link: string) =>
   }
   .footer h3 {
     color: var(--title);
-    font-size: 13.2px;
+    font-size: 14px;
     font-weight: 700;
     line-height: 1.25;
+    text-transform: uppercase;
   }
   .footer h4 {
     color: var(--heading);
-    font-size: 11.55px;
+    font-size: 12.5px;
     font-weight: 800;
     line-height: 1.2;
     text-transform: uppercase;
@@ -299,7 +312,7 @@ const hrefFor = (link: string) =>
     margin-top: 0;
   }
   .footer__group + .footer__group {
-    margin-top: 22px;
+    margin-top: 46px;
   }
   .footer__group--secondary {
     margin-top: 29px !important;
@@ -313,7 +326,7 @@ const hrefFor = (link: string) =>
     margin-top: 20px !important;
   }
   .footer__paired-groups > .footer__group + .footer__group {
-    margin-top: 28px !important;
+    margin-top: 46px !important;
   }
   .footer__paired-groups li a {
     white-space: nowrap;
@@ -339,14 +352,15 @@ const hrefFor = (link: string) =>
     color: var(--title);
   }
   .footer ul li a {
-    color: rgba(225, 232, 250, 0.64);
+    color: #fff;
+    font-weight: 400;
   }
   .footer ul li a:hover {
-    color: #dce5ff;
+    color: #aebcff;
     text-shadow: 0 2px 5px rgba(0, 0, 0, 0.28), 0 0 14px rgba(75, 112, 241, 0.32);
   }
   .footer li {
-    font-size: 13.2px;
+    font-size: 12.5px;
     line-height: 1.4;
   }
   .footer__external {
@@ -379,9 +393,11 @@ const hrefFor = (link: string) =>
     gap: 14px;
   }
   .footer__maple {
+    display: grid;
     width: 33px;
     height: 33px;
-    object-fit: contain;
+    place-items: center;
+    font-size: 25px;
   }
   .footer__rule {
     width: 1px;
@@ -396,6 +412,7 @@ const hrefFor = (link: string) =>
   }
   .footer__canada p,
   .footer__copyright {
+    color: #fff;
     font-size: 10.725px;
     line-height: 1.3;
   }
@@ -431,8 +448,10 @@ const hrefFor = (link: string) =>
   }
   .footer__legal a {
     color: inherit;
+    font-weight: 400;
   }
   .footer__legal a:hover {
+    color: #aebcff;
     text-decoration: underline;
     text-underline-offset: .2em;
   }

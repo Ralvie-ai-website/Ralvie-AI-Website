@@ -36,7 +36,7 @@ import WorkforceProductivityCta from '../../components/WorkforceProductivityCta.
 
 <script>
   const API = 'https://blog-cms.ralviewebsite.workers.dev/api/public';
-  const slug = new URLSearchParams(window.location.search).get('slug');
+const slug = location.pathname.match(/^\/blog\/([^/]+)\/?$/)?.[1] ?? new URLSearchParams(window.location.search).get('slug');
   const title = document.querySelector('[data-post-title]');
   const featureTitle = document.querySelector('[data-post-feature-title]');
   const excerpt = document.querySelector('[data-post-excerpt]');

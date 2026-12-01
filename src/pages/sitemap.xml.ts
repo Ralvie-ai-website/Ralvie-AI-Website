@@ -18,7 +18,6 @@ const pages = [
   '/frontdesk/industries/healthcare-clinics/',
   '/frontdesk/industries/hotels-hospitality/',
   '/frontdesk/industries/real-estate/',
-  '/frontdesk/use-cases/24-7-customer-support/',
   '/frontdesk/use-cases/crm-lead-management/',
   '/frontdesk/use-cases/customer-support/',
   '/frontdesk/use-cases/human-like-ai-call-chat-handling/',
@@ -44,11 +43,20 @@ const pages = [
   '/productivity/use-cases/task-management/',
   '/productivity/use-cases/time-tracking/',
   '/terms-and-conditions/',
+  '/blog/how-ai-receptionists-are-transforming-business-communication-in-2026/',
+  '/blog/how-workforce-analytics-helps-businesses-make-better-decisions/',
+  '/blog/project-task-management/',
+  '/blog/why-automated-time-tracking-is-better-than-manual-timesheets/',
+  '/blog/7-practical-ways-to-improve-employee-productivity/',
+  '/blog/how-customer-support-automation-improves-response-times/',
+  '/blog/how-ai-appointment-booking-helps-businesses-capture-more-leads/',
+  '/blog/ai-chatbots-vs-voicebots-which-does-your-business-need/',
+  '/blog/how-ai-receptionists-are-transforming-business-communication/',
 ];
 
 export const GET: APIRoute = () => {
   const urls = pages
-    .map((path) => `  <url><loc>https://ralvie.ai${path}</loc></url>`)
+    .map((path) => `  <url><loc>https://www.ralvie.ai${path}</loc><lastmod>2026-12-01</lastmod></url>`)
     .join('\n');
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`;
 

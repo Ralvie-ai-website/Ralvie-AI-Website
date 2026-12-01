@@ -84,7 +84,7 @@ const description = 'Practical ideas for building more responsive customer exper
   const categories = document.querySelector('[data-blog-categories]');
   const categoryName = (post) => typeof post?.category === 'object' ? String(post.category.name ?? 'Insights') : String(post?.category ?? 'Insights');
   const readingTime = (post) => String(post?.reading_time ?? post?.read_time ?? '');
-  const postUrl = (slug) => `/blog/post?slug=${encodeURIComponent(slug)}`;
+  const postUrl = (slug) => `/blog/${encodeURIComponent(slug)}/`;
 
   function populateFeatured(post) {
     if (!(featured instanceof HTMLElement)) return;

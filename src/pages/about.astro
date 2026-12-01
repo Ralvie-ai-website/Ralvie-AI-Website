@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const title = 'About Ralvie AI | Productivity and Customer Communication';
+const description = 'Learn about Ralvie AI, the team building connected productivity and customer communication software.';
+---
+
+<Layout title={title} description={description} theme="light">
+  <Header title="Ralvie AI" theme="light" />
+  <main class="about-page">
+    <section class="about-hero"><div class="container-page"><span>About Ralvie AI</span><h1>More context for better work and better customer conversations.</h1><p>Ralvie AI builds practical software that helps organizations understand work, support people, and respond when customers need them.</p></div></section>
+    <section class="about-content container-page"><article><h2>Two connected products</h2><p>Ralvie AI Productivity helps teams connect workplace activity, projects, tasks, and time into useful operational context. Ralvie AI Frontdesk helps businesses answer, understand, and act across calls, chat, email, SMS, web voice, and forms.</p></article><article><h2>Built for responsible use</h2><p>We design for clear business purpose, configured access, and human judgment. Technology should reduce administrative friction while keeping people and customers informed and respected.</p></article><article><h2>Based in Canada</h2><p>Ralvie AI Inc. is proudly built in Richmond Hill, Ontario, Canada. Talk with our team to explore the right starting point for your organization.</p><a href="/contact/">Contact us</a></article></section>
+  </main>
+  <Footer theme="light" />
+</Layout>
+
+<style>
+  .about-page{background:#fbfcff;color:#17204a}.about-hero{padding:calc(var(--header-height) + 7rem) 0 7rem;background:radial-gradient(circle at 10% 15%,rgba(83,103,235,.16),transparent 31%),radial-gradient(circle at 86% 20%,rgba(65,189,206,.15),transparent 34%),#f7f9ff}.about-hero span{font:700 .8rem/1 var(--font-label);letter-spacing:.12em;text-transform:uppercase;color:#5868d9}.about-hero h1{max-width:900px;margin:1.3rem 0;font-size:clamp(3rem,6vw,5.6rem);line-height:1;letter-spacing:-.06em}.about-hero p{max-width:700px;color:#626d87;font-size:1.15rem;line-height:1.7}.about-content{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;padding:7rem 0}.about-content article{padding:2rem;border:1px solid #dfe5ee;border-radius:1.35rem;background:#fff;box-shadow:0 18px 45px rgba(33,47,95,.06)}.about-content h2{font-size:1.5rem}.about-content p{margin-top:1rem;color:#66718a;line-height:1.7}.about-content a{display:inline-block;margin-top:1.25rem;color:#4d63d9;font-weight:700}@media(max-width:800px){.about-content{grid-template-columns:1fr;padding:4rem 0}.about-hero{padding-top:calc(var(--header-height) + 4rem)}}
+</style>

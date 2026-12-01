@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Page Not Found | Ralvie AI" description="The page you requested could not be found." theme="light" noindex={true}>
+  <Header title="Ralvie AI" theme="light" />
+  <main class="not-found"><section class="container-page"><span>404</span><h1>That page is not here.</h1><p>It may have moved, or the address may be incorrect.</p><a href="/">Return home</a></section></main>
+  <Footer theme="light" />
+</Layout>
+
+<style>
+  .not-found{display:grid;min-height:70vh;place-items:center;padding:calc(var(--header-height) + 5rem) 0 5rem;text-align:center;background:radial-gradient(circle at 50% 35%,rgba(107,91,234,.16),transparent 35%),#fbfcff}.not-found span{font-size:1rem;font-weight:800;color:#625ee4;letter-spacing:.14em}.not-found h1{margin:1rem 0;font-size:clamp(3.5rem,9vw,7rem);letter-spacing:-.07em;color:#17204a}.not-found p{color:#65708a;font-size:1.1rem}.not-found a{display:inline-flex;margin-top:2rem;padding:.9rem 1.3rem;border-radius:.8rem;background:linear-gradient(110deg,#4968e7,#765de7);color:#fff;font-weight:700}
+</style>
