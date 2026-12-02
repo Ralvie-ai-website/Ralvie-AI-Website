@@ -525,12 +525,15 @@ main[class~="pt-(--header-height)"] {
 }
 
 /* Scrollbar */
+html {
+  scrollbar-color: var(--color-primary) #fff;
+}
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-surface-container-lowest);
+  background: #fff;
 }
 ::-webkit-scrollbar-thumb {
   background: var(--color-primary);

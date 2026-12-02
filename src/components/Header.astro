@@ -542,7 +542,7 @@ const solutionItemIcon = (item: string, category: string) => {
     font-family: var(--font-label);
     font-size: 0.9375rem;
     font-weight: 500;
-    color: var(--color-on-surface-variant);
+    color: #3f4a6c;
     transition:
       background-color 0.2s ease,
       color 0.2s ease;
@@ -1320,6 +1320,8 @@ const solutionItemIcon = (item: string, category: string) => {
   #site-header .dropdown-panel.resources-menu {
     padding: 1.25rem 0.9rem;
     background: #fff;
+    /* Align the compact menus with the fixed Products and Solutions panels. */
+    top: calc(100% + 1.75rem);
   }
   #site-header .resources-menu .mega-item + .mega-item {
     margin-top: 1.25rem;

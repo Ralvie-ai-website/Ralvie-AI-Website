@@ -126,20 +126,20 @@ const slug = location.pathname.match(/^\/blog\/([^/]+)\/?$/)?.[1] ?? new URLSear
 <style is:global>
   main.post-page.post-page { padding-top: calc(var(--header-height) + 2rem) !important; padding-bottom: 0 !important; }
   .post-page .post-layout { grid-template-columns: 240px minmax(0, 1fr) 170px !important; gap: 5rem !important; padding-top: 4rem !important; }
-  .post-page .post-toc { font-size: .95rem !important; }
+  .post-page .post-toc { font-size: .78rem !important; }
   .post-page .post-toc p { font-size: .78rem !important; }
-  .post-page .post-toc ol { gap: .85rem !important; }
+  .post-page .post-toc ol { gap: .66rem !important; }
   .post-page .post-toc,
   .post-page .post-cta { position: sticky; top: calc(var(--header-height) + 1.25rem); align-self: start; }
   main.post-page .post-toc a:hover,
   main.post-page .post-toc a:focus-visible { color: #7166ee !important; }
   main.post-page .post-toc a.is-active { color: #7166ee !important; }
-  .post-page .post-content { color: #4f5361; font-size: 1.08rem; line-height: 1.8; }
+  .post-page .post-content { color: #4f5361; font-size: .98rem; line-height: 1.72; }
   .post-page .post-content > :first-child { margin-top: 0; }
   main.post-page .post-content p { margin: 0 0 1.5rem; }
-  main.post-page .post-content h2 { margin: 3.8rem 0 1.25rem; padding-bottom: .85rem; border-bottom: 1px solid #e6e9f4; color: #17203c; font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 500; line-height: 1.13; letter-spacing: -.045em; }
-  main.post-page .post-content h3 { margin: 2.4rem 0 .85rem; color: #242d4c; font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 1.25; }
-  .post-page .post-content h4 { margin: 1.8rem 0 .6rem; color: #303a5a; font-size: 1.1rem; }
+  main.post-page .post-content h2 { margin: 3.8rem 0 1.25rem; padding-bottom: .85rem; border-bottom: 1px solid #e6e9f4; color: #17203c; font-size: clamp(1.75rem, 2.5vw, 2.4rem); font-weight: 500; line-height: 1.13; letter-spacing: -.045em; scroll-margin-top: calc(var(--header-height) + 1.5rem); }
+  main.post-page .post-content h3 { margin: 2.4rem 0 .85rem; color: #242d4c; font-size: clamp(1.18rem, 1.65vw, 1.5rem); line-height: 1.25; }
+  .post-page .post-content h4 { margin: 1.8rem 0 .6rem; color: #303a5a; font-size: 1rem; }
   .post-page .post-content strong { color: #202941; font-weight: 700; }
   .post-page .post-content ul, .post-page .post-content ol { display: grid; gap: .7rem; margin: 0 0 1.75rem; padding-left: 1.35rem; }
   .post-page .post-content li { padding-left: .2rem; }
@@ -167,6 +167,33 @@ const slug = location.pathname.match(/^\/blog\/([^/]+)\/?$/)?.[1] ?? new URLSear
   .post-page .workforce-cta small { margin-top: 22px !important; }
   @media (max-width: 900px) { .post-page .post-toc,
     .post-page .post-cta { position: static; } }
+</style>
+
+<style is:global>
+  /* Keep the Table of Contents and the article CTA visually paired. */
+  .post-page .post-toc,
+  .post-page .post-cta {
+    border: 1px solid #d8dce8 !important;
+    background: #fbfbfd !important;
+  }
+  .post-page .post-toc {
+    padding: 1.1rem;
+    border-radius: 8px;
+  }
+</style>
+
+<style is:global>
+  /* Match the Table of Contents surface to the article CTA card. */
+  .post-page .post-toc,
+  .post-page .post-cta {
+    border-color: #d8dce8;
+    background: #fbfbfd;
+  }
+  .post-page .post-toc {
+    padding: 1.1rem;
+    border: 1px solid #d8dce8;
+    border-radius: 8px;
+  }
 </style>
 
 <style is:global>
