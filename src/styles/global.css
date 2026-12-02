@@ -1630,7 +1630,7 @@ html body main :is(.productivity-shared-cta,.frontdesk-shared-cta,section.final-
 html body main :is(.productivity-shared-cta,.frontdesk-shared-cta,section.final-cta) :is(.cta-actions,.workforce-cta__actions)>a svg{width:21px!important;height:21px!important}
 
 /* Use the homepage CTA's navy gradient and ambient color wash site-wide. */
-html body main :is(.productivity-shared-cta,.frontdesk-shared-cta,section.final-cta){background:radial-gradient(circle at 50% 52%,rgba(74,117,184,.25),transparent 42%),linear-gradient(115deg,rgba(116,84,178,.2),transparent 34%),linear-gradient(135deg,#171d4c 0%,#182453 50%,#151b47 100%)!important}
+html body main :is(.productivity-shared-cta,.frontdesk-shared-cta,section.final-cta){background:radial-gradient(circle at 50% 52%,rgba(74,117,184,.25),transparent 42%),linear-gradient(115deg,rgba(116,84,178,.2),transparent 34%),linear-gradient(135deg,#0e1235 0%,#10183c 50%,#0c1030 100%)!important}
 html body main :is(.productivity-shared-cta,.frontdesk-shared-cta) :is(.cta-glow,.cta-orb),html body main section.final-cta:not(:has(.workforce-cta))>.mesh,html body main section.final-cta:not(:has(.workforce-cta))>.cta-orb{display:none!important}
 
 @media(max-width:900px){html body main.crm-page .story-grid{grid-template-columns:1fr!important;gap:3rem!important}}

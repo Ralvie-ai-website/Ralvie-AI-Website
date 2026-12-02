@@ -261,12 +261,10 @@ const solutionItemIcon = (item: string, category: string) => {
                 <button type="button" data-solution-tab="useCases" class="mega-tab solution-tab is-active">
                   <span class="icon-frame mega-tab-icon"><Icon name="squares" class="h-5 w-5" /></span>
                   <span class="text-body-md font-semibold text-on-surface">Use cases</span>
-                  <Icon name="arrow-right" class="solution-tab-arrow h-4 w-4" />
                 </button>
                 <button type="button" data-solution-tab="industries" class="mega-tab solution-tab">
                   <span class="icon-frame mega-tab-icon"><Icon name="folder" class="h-5 w-5" /></span>
                   <span class="text-body-md font-semibold text-on-surface">Industries</span>
-                  <Icon name="arrow-right" class="solution-tab-arrow h-4 w-4" />
                 </button>
               </div>
 
@@ -314,8 +312,22 @@ const solutionItemIcon = (item: string, category: string) => {
       </div>
 
       <a href="/pricing" class="nav-trigger">Pricing</a>
-      <a href="/contact" class="nav-trigger">Contact us</a>
-      <a href="/blog" class="nav-trigger">Blog</a>
+      <div class="relative" data-dropdown>
+        <button type="button" data-dropdown-trigger aria-expanded="false" class="nav-trigger">
+          Resources
+          <Icon name="chevron-down" class="h-4 w-4 transition-transform" />
+        </button>
+        <div data-dropdown-panel class="dropdown-panel mega-menu resources-menu hidden right-0 left-auto w-64">
+          <a href="/blog" class="mega-item">
+            <span class="mega-item-icon"><Icon name="book" class="h-4 w-4" /></span>
+            <span class="text-body-md text-on-surface">Blog</span>
+          </a>
+          <a href="/contact" class="mega-item">
+            <span class="mega-item-icon"><Icon name="mail" class="h-4 w-4" /></span>
+            <span class="text-body-md text-on-surface">Contact us</span>
+          </a>
+        </div>
+      </div>
     </div>
 
     <div class="hidden items-center gap-4 lg:flex">
@@ -324,7 +336,7 @@ const solutionItemIcon = (item: string, category: string) => {
           Sign in
           <Icon name="chevron-down" class="h-4 w-4 transition-transform" />
         </button>
-        <div data-dropdown-panel class="dropdown-panel mega-menu hidden right-0 left-auto w-64">
+        <div data-dropdown-panel class="dropdown-panel mega-menu resources-menu hidden right-0 left-auto w-64">
           <p class="text-label-sm mega-menu-label text-on-surface-variant/70">Sign in to</p>
           {
             signInOptions.map((item) => (
@@ -373,8 +385,16 @@ const solutionItemIcon = (item: string, category: string) => {
       </details>
     ))}
     <a href="/pricing">Pricing</a>
-    <a href="/contact">Contact us</a>
-    <a href="/blog">Blog</a>
+    <details class="mobile-menu-group">
+      <summary>
+        <span>Resources</span>
+        <Icon name="chevron-down" class="h-4 w-4" />
+      </summary>
+      <div class="mobile-menu-list">
+        <a href="/blog">Blog</a>
+        <a href="/contact">Contact us</a>
+      </div>
+    </details>
     <a href="/book-demo" class="mobile-menu-demo">Book a demo</a>
   </div>
 </header>
@@ -717,16 +737,6 @@ const solutionItemIcon = (item: string, category: string) => {
   .solution-tab.is-active {
     border-color: rgba(120, 131, 238, 0.52);
   }
-  .solution-tab-arrow {
-    margin-left: auto;
-    opacity: 0.45;
-    transition: transform 0.2s ease, opacity 0.2s ease;
-  }
-  .solution-tab:hover .solution-tab-arrow,
-  .solution-tab.is-active .solution-tab-arrow {
-    opacity: 1;
-    transform: translateX(2px);
-  }
   .solution-tab.is-active {
     background-color: var(--color-surface-container-high);
   }
@@ -734,7 +744,6 @@ const solutionItemIcon = (item: string, category: string) => {
     background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
     color: var(--color-on-primary);
   }
-  .product-tab:hover .mega-tab-icon,
   .solution-tab:hover .mega-tab-icon {
     background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
     color: var(--color-on-primary);
@@ -1049,8 +1058,6 @@ const solutionItemIcon = (item: string, category: string) => {
     background: linear-gradient(135deg, rgba(80, 112, 246, 0.9), rgba(124, 105, 239, 0.86));
     color: #fff;
   }
-  #site-header .product-tab:hover .mega-tab-icon,
-  #site-header .product-tab.is-active .mega-tab-icon,
   #site-header .solution-tab:hover .mega-tab-icon,
   #site-header .solution-tab.is-active .mega-tab-icon {
     border-color: rgba(188, 202, 255, 0.34) !important;
@@ -1112,6 +1119,210 @@ const solutionItemIcon = (item: string, category: string) => {
   }
   #site-header:not(.header-light) .mega-talk-copy strong {
     color: #aebaff;
+  }
+
+  /* Hovered or active menu tab: the tile takes the gradient and the icon box turns to glass. */
+  #site-header .mega-tab:is(.product-tab, .solution-tab):hover,
+  #site-header .mega-tab:is(.product-tab, .solution-tab).is-active {
+    border-color: transparent;
+    background: linear-gradient(135deg, #5070f6, #7c69ef);
+  }
+  #site-header :is(.product-tab, .solution-tab):hover span,
+  #site-header :is(.product-tab, .solution-tab).is-active span {
+    color: #fff;
+  }
+  #site-header :is(.product-tab, .solution-tab):hover .mega-tab-icon,
+  #site-header :is(.product-tab, .solution-tab).is-active .mega-tab-icon {
+    border-color: rgba(255, 255, 255, 0.4) !important;
+    background: rgba(255, 255, 255, 0.18) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      0 8px 20px rgba(30, 36, 110, 0.18) !important;
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    color: #fff !important;
+  }
+
+  /* Products pane: the whole card uses the active tab gradient, in a light tint, with glass tiles on top. */
+  #site-header .mega-products-main .mega-product-pane {
+    border-color: transparent !important;
+    background: linear-gradient(135deg, #dce4ff, #e8e1ff) !important;
+    box-shadow: none !important;
+  }
+  #site-header .mega-products-main .mega-product-pane :is(h3, p, .mega-item span:last-child) {
+    color: #20274e !important;
+  }
+  #site-header .mega-products-main .mega-product-pane :is(.mega-head, .mega-item:hover) {
+    border-color: #fff !important;
+    background: rgba(255, 255, 255, 0.78) !important;
+    box-shadow: inset 0 1px 0 #fff !important;
+  }
+  #site-header .mega-products-main .mega-product-pane :is(.mega-item-icon, .mega-cta) {
+    border: 1px solid #fff !important;
+    background: rgba(255, 255, 255, 0.88) !important;
+    color: #20274e !important;
+  }
+  #site-header .mega-products-main .mega-product-pane .mega-head:hover .mega-cta,
+  #site-header .mega-products-main .mega-product-pane .mega-item:hover .mega-item-icon {
+    border-color: transparent !important;
+    background: linear-gradient(135deg, #5070f6, #7c69ef) !important;
+    color: #fff !important;
+  }
+  /* Resting menu tab icon: the same light gradient as the Products pane. */
+  #site-header :is(.product-tab, .solution-tab):not(.is-active):not(:hover) .mega-tab-icon {
+    border-color: transparent;
+    background: linear-gradient(135deg, #dce4ff, #e8e1ff);
+    color: #20274e;
+  }
+
+  /* Solutions pane: matches the Products pane. */
+  #site-header .mega-solution-pane {
+    border-color: transparent !important;
+    background: linear-gradient(135deg, #dce4ff, #e8e1ff) !important;
+    box-shadow: none !important;
+  }
+  #site-header .mega-solution-pane .solution-item-icon {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.88);
+    color: #20274e;
+  }
+  #site-header .mega-solution-pane .solution-list a:hover .solution-item-icon {
+    border-color: transparent;
+    background: linear-gradient(135deg, #5070f6, #7c69ef);
+    color: #fff;
+  }
+  /* Feature link hover: same gradient outline as the section chips. */
+  #site-header .mega-products-main .mega-product-pane .mega-item {
+    border: 1.5px solid transparent;
+  }
+  #site-header .mega-products-main .mega-product-pane .mega-item:hover {
+    border: 1.5px solid transparent !important;
+    background:
+      linear-gradient(#f9faff, #f9faff) padding-box,
+      linear-gradient(100deg, #e2d4ff 0%, #a9c2ff 52%, #e6d4ff 100%) border-box !important;
+  }
+  /* Same border width at rest and on hover, so the title card does not change size. */
+  #site-header .mega-products-main .mega-product-pane .mega-head {
+    border: 1.5px solid #fff !important;
+  }
+  /* Title card hover: the same gradient outline. */
+  #site-header .mega-products-main .mega-product-pane .mega-head:hover {
+    border: 1.5px solid transparent !important;
+    background:
+      linear-gradient(#f9faff, #f9faff) padding-box,
+      linear-gradient(100deg, #b9a2ff 0%, #86a8ff 52%, #c0a2ff 100%) border-box !important;
+    box-shadow: 0 14px 30px rgba(55, 57, 137, 0.15) !important;
+    transform: none;
+  }
+  /* Solutions links hover: the same gradient outline. */
+  #site-header .mega-solution-pane .solution-list a {
+    border-width: 1.5px;
+  }
+  #site-header .mega-solution-pane .solution-list a:hover {
+    border-color: transparent !important;
+    background:
+      linear-gradient(#f9faff, #f9faff) padding-box,
+      linear-gradient(100deg, #e2d4ff 0%, #a9c2ff 52%, #e6d4ff 100%) border-box !important;
+  }
+  /* Feature links: same hover slide and drop shadow as the Solutions links. */
+  #site-header .mega-products-main .mega-product-pane .mega-item {
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  #site-header .mega-products-main .mega-product-pane .mega-item:hover {
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 14px 30px rgba(55, 57, 137, 0.15),
+      0 8px 22px rgba(71, 77, 143, 0.08) !important;
+    transform: translateX(3px);
+  }
+  /* Resting feature and solution icons: gradient outline. */
+  #site-header .mega-products-main .mega-product-pane .mega-item:not(:hover) .mega-item-icon,
+  #site-header .mega-solution-pane .solution-list a:not(:hover) .solution-item-icon {
+    border: 1.5px solid transparent !important;
+    background:
+      linear-gradient(#fbfbff, #fbfbff) padding-box,
+      linear-gradient(100deg, #cbb8ff 0%, #93b2ff 52%, #d2b9ff 100%) border-box !important;
+  }
+  /* Open menu trigger: the same gradient outline. Drawn as a masked ring so it adds no size. */
+  #site-header [data-dropdown-trigger] {
+    position: relative;
+  }
+  #site-header [data-dropdown-trigger][aria-expanded='true']::after {
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(100deg, #cbb8ff 0%, #93b2ff 52%, #d2b9ff 100%);
+    content: '';
+    pointer-events: none;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  /* Mega menu text uses the same weight as the header links. */
+  #site-header .dropdown-panel :is(.mega-tab span, .mega-head h3, .mega-item span, .solution-list a, .solution-list a span, .solution-platform-title) {
+    font-weight: 500 !important;
+  }
+  /* Solutions link text: same color as the Products menu links. */
+  #site-header .mega-solution-pane :is(.solution-list a, .solution-list a:hover) {
+    color: #20274e !important;
+  }
+  /* Title card descriptions: a lighter shade than the title. */
+  #site-header .mega-products-main .mega-product-pane .mega-head p {
+    color: #59617d !important;
+  }
+  /* Title card headings: larger than the rest of the menu. */
+  #site-header .mega-products-main .mega-product-pane .mega-head h3 {
+    font-size: 1.2rem !important;
+  }
+  /* Title card arrow circle: soft drop shadow. */
+  #site-header .mega-products-main .mega-product-pane .mega-head .mega-cta,
+  #site-header .mega-products-main .mega-product-pane .mega-head:hover .mega-cta {
+    box-shadow: 0 3px 8px rgba(55, 57, 137, 0.22) !important;
+  }
+
+  /* Resources and Sign in menus: same styling and hover behaviour as the Solutions links. */
+  #site-header .resources-menu .mega-item {
+    padding-block: 0.3rem;
+    border: 1.5px solid transparent;
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  #site-header .resources-menu .mega-item span:last-child {
+    color: #20274e !important;
+    font-weight: 500;
+  }
+  #site-header .resources-menu .mega-item-icon {
+    height: 1.9rem;
+    width: 1.9rem;
+    border: 1.5px solid #bdc8ff !important;
+    background: #fbfbff !important;
+    color: #35436e !important;
+  }
+  #site-header .resources-menu .mega-item:hover {
+    border-color: transparent !important;
+    background:
+      linear-gradient(#eef0ff, #eef0ff) padding-box,
+      linear-gradient(100deg, #cbb8ff 0%, #93b2ff 52%, #d2b9ff 100%) border-box !important;
+    box-shadow: none !important;
+    transform: translateX(3px);
+  }
+  #site-header .resources-menu .mega-item:hover .mega-item-icon {
+    border-color: transparent !important;
+    background: linear-gradient(135deg, #5070f6, #7c69ef) !important;
+    color: #fff !important;
+  }
+  /* Resources menu: flat surfaces (no glass) and more room between the links. */
+  #site-header .dropdown-panel.resources-menu,
+  #site-header .resources-menu .mega-item:hover {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  #site-header .dropdown-panel.resources-menu {
+    padding: 1.25rem 0.9rem;
+    background: #fff;
+  }
+  #site-header .resources-menu .mega-item + .mega-item {
+    margin-top: 1.25rem;
   }
 </style>
 
@@ -1183,26 +1394,35 @@ const solutionItemIcon = (item: string, category: string) => {
   const productPanels = document.querySelectorAll<HTMLElement>('[data-product-panel]');
 
   productTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
+    const selectTab = () => {
       const key = tab.getAttribute('data-product-tab');
       productTabs.forEach((t) => t.classList.toggle('is-active', t === tab));
       productPanels.forEach((p) =>
         p.classList.toggle('hidden', p.getAttribute('data-product-panel') !== key)
       );
-    });
+    };
+
+    // Hovering selects a product just like clicking; click and focus cover touch and keyboard.
+    tab.addEventListener('mouseenter', selectTab);
+    tab.addEventListener('focus', selectTab);
+    tab.addEventListener('click', selectTab);
   });
 
   const solutionTabs = document.querySelectorAll<HTMLElement>('[data-solution-tab]');
   const solutionPanels = document.querySelectorAll<HTMLElement>('[data-solution-panel]');
 
   solutionTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
+    const selectTab = () => {
       const key = tab.getAttribute('data-solution-tab');
       solutionTabs.forEach((item) => item.classList.toggle('is-active', item === tab));
       solutionPanels.forEach((panel) =>
         panel.classList.toggle('hidden', panel.getAttribute('data-solution-panel') !== key)
       );
-    });
+    };
+
+    tab.addEventListener('mouseenter', selectTab);
+    tab.addEventListener('focus', selectTab);
+    tab.addEventListener('click', selectTab);
   });
 
   const header = document.getElementById('site-header');

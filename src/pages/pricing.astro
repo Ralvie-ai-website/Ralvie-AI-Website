@@ -384,4 +384,23 @@ import Icon from '../components/Icon.astro';
     .pricing-page .plans-toolbar .billing-controls { justify-self: center; }
     .pricing-page .plan-card { height: auto; min-height: 0; }
   }
+  /* Match the Blog hero heading scale and retain enough descent space for
+     the accented second line. */
+  .pricing-page .pricing-hero {
+    overflow: visible;
+    padding-bottom: 3rem;
+  }
+  .pricing-page .hero-copy h1 {
+    font-size: clamp(2.75rem, 5vw, 4.8rem) !important;
+    line-height: 1.02 !important;
+    padding-bottom: .24em !important;
+  }
+  .pricing-page .hero-copy h1 span {
+    padding-bottom: .1em;
+  }
+  @media (max-width: 760px) {
+    .pricing-page .hero-copy h1 {
+      font-size: clamp(2.75rem, 11vw, 4rem) !important;
+    }
+  }
 </style>

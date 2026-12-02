@@ -1,0 +1,20 @@
+---
+import BlogPost from './post.astro';
+
+export function getStaticPaths() {
+  const posts = [
+    'how-ai-receptionists-are-transforming-business-communication-in-2026',
+    'how-workforce-analytics-helps-businesses-make-better-decisions',
+    'project-task-management',
+    'why-automated-time-tracking-is-better-than-manual-timesheets',
+    '7-practical-ways-to-improve-employee-productivity',
+    'how-customer-support-automation-improves-response-times',
+    'how-ai-appointment-booking-helps-businesses-capture-more-leads',
+    'ai-chatbots-vs-voicebots-which-does-your-business-need',
+    'how-ai-receptionists-are-transforming-business-communication',
+  ];
+  return posts.map((slug) => ({ params: { slug } }));
+}
+---
+
+<BlogPost />
