@@ -1,0 +1,248 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import OtherFrontdeskFeatures from '../../components/OtherFrontdeskFeatures.astro';
+import '../../styles/ai-calendar.css';
+
+const title = 'AI Appointment Scheduling & Calendar Automation | Ralvie AI';
+const description = 'Automate appointment booking, manage services, synchronize calendars, and let customers schedule appointments 24/7 with Ralvie AI Frontdesk.';
+
+const conversations = [
+  { label: 'Business consultation', icon: 'briefcase', customer: "Hi, I'd like to schedule a consultation for next week.", reply: 'Certainly! We have availability on Monday at 10 AM or Tuesday at 2 PM. Which works better for you?', answer: 'Tuesday at 2 PM works for me.', confirmation: 'Perfect! Your consultation is booked for Tuesday at 2 PM.', service: 'Business Consultation', date: 'Tuesday, December 8', time: '2:00 PM', duration: '30 min' },
+  { label: 'Maintenance service', icon: 'wrench', customer: "I'd like to schedule a maintenance service this week.", reply: 'Of course! We have an available appointment on Thursday at 11 AM. Would that work for you?', answer: 'Yes, please book it.', confirmation: 'Your maintenance appointment has been scheduled.', service: 'Maintenance Service', date: 'Thursday, December 10', time: '11:00 AM', duration: '60 min' },
+  { label: 'Product demonstration', icon: 'monitor', customer: 'Can I schedule a product demonstration with your team?', reply: 'Absolutely! We have an opening on Wednesday at 3 PM. May I reserve that time for you?', answer: 'Yes, that would be great.', confirmation: 'Your product demonstration is booked.', service: 'Product Demonstration', date: 'Wednesday, December 9', time: '3:00 PM', duration: '30 min' },
+];
+
+const workflow = [
+  ['squares', '01', 'Configure your services', 'Define bookable services, durations, business hours, and scheduling preferences.'],
+  ['chat', '02', 'Capture customer intent', 'Your AI receptionist understands booking requests and collects customer details.'],
+  ['clock', '03', 'Find and book available times', 'Ralvie checks availability, offers suitable slots, and confirms the appointment.'],
+  ['refresh', '04', 'Sync and stay organized', 'Appointments appear in your calendar and synchronize with connected Google Calendar.'],
+];
+
+const features = [
+  ['phone', 'AI-powered phone booking', 'Let your AI receptionist schedule appointments directly during customer calls.'],
+  ['globe', 'Online booking pages', 'Give customers a dedicated page to schedule appointments anytime.'],
+  ['calendar', 'Google Calendar synchronization', 'Sync booked appointments and consider existing calendar events.'],
+  ['squares', 'Custom service management', 'Create bookable services with configurable appointment details and durations.'],
+  ['clock', 'Business availability', 'Set working days and hours that align with your schedule.'],
+  ['calendar', 'Calendar time blocking', 'Reserve time for meetings, breaks, holidays, and commitments.'],
+  ['link', 'Public booking links', 'Share a business booking page through every customer channel.'],
+  ['user', 'Personal booking links', 'Create a dedicated link for individual consultations and meetings.'],
+  ['monitor', 'Website booking integration', 'Embed your booking experience directly into your website.'],
+  ['globe', 'Business time zone settings', 'Keep scheduling consistent with your operating hours and location.'],
+  ['chart-bar', 'Flexible calendar views', 'Switch between daily, weekly, and monthly views with ease.'],
+  ['plus', 'Manual appointment creation', 'Add walk-in customers, offline requests, or internal meetings.'],
+  ['users', 'Customer information capture', 'Collect names, phone numbers, and email addresses while booking.'],
+  ['phone', 'Appointment location settings', 'Configure phone-based or service-specific location details.'],
+  ['bolt', 'Booking webhooks', 'Send appointment information to external systems and workflows.'],
+];
+
+const bookingWays = [
+  ['phone', 'AI phone booking', 'Customers call your business and your AI guides them through booking.', 'Speak. Select. Schedule.'],
+  ['globe', 'Online booking page', 'Customers browse available services and choose a convenient time.', 'Browse. Choose. Book.'],
+  ['link', 'Personal booking link', 'Share a direct scheduling link for individual consultations and meetings.', 'Share. Connect. Meet.'],
+  ['monitor', 'Embedded website booking', 'Turn website visitors into scheduled customers without sending them away.', 'Visit. Schedule. Engage.'],
+];
+
+const benefits = [
+  ['target', 'Capture more booking opportunities', 'Let customers schedule appointments even outside regular business hours.'],
+  ['bolt', 'Reduce administrative work', 'Minimize repetitive calls, calendar updates, and appointment coordination.'],
+  ['shield-check', 'Reduce scheduling conflicts', 'Use blocked time, connected calendars, and configured availability.'],
+  ['heart', 'Improve customer convenience', 'Offer flexible phone and online booking without unnecessary back-and-forth.'],
+  ['chart-bar', 'Maintain operational visibility', 'Keep appointments, customer information, and services organized together.'],
+  ['calendar', 'Convert more customer inquiries', 'Give interested customers a clear next step during the conversation.'],
+];
+
+const industries = [
+  ['heart', 'Healthcare & clinics', 'Patient appointments, consultations, and follow-up visits.'],
+  ['building', 'Hotels & resorts', 'Spa appointments, wellness sessions, and guest experiences.'],
+  ['home', 'Real estate', 'Property viewings, agent meetings, and client consultations.'],
+  ['sparkles', 'Salons & wellness', 'Treatments, personal care, and wellness sessions.'],
+  ['wrench', 'Home & field services', 'Repair appointments, maintenance visits, and estimates.'],
+  ['car', 'Automotive services', 'Vehicle inspections, maintenance, and service visits.'],
+  ['briefcase', 'Professional services', 'Legal, financial, and client consultation scheduling.'],
+  ['monitor', 'Technology & SaaS', 'Product demos, onboarding sessions, and sales consultations.'],
+  ['academic-cap', 'Education & training', 'Admissions inquiries, counseling, and training sessions.'],
+];
+
+const faqs = [
+  ['What is Ralvie AI Calendar?', 'Ralvie AI Calendar is an intelligent appointment scheduling solution within Ralvie AI Frontdesk that helps businesses automate bookings, manage availability, configure services, and organize appointments.'],
+  ['Can Ralvie AI book appointments during phone calls?', 'Yes. Your AI receptionist can collect customer information, check configured availability, and schedule appointments directly during customer conversations.'],
+  ['Can customers book appointments outside business hours?', 'Yes. Your AI receptionist and online booking pages can accept appointment bookings around the clock, while appointment times follow your configured availability.'],
+  ['Does Ralvie AI integrate with Google Calendar?', 'Yes. Booked appointments can sync to Google Calendar, and existing events can be considered when scheduling.'],
+  ['Can I create multiple appointment types?', 'Yes. Configure multiple services with different details and durations for your business requirements.'],
+  ['How does Ralvie AI help prevent double-bookings?', 'Ralvie AI uses configured availability, blocked time, and connected calendar events to help reduce scheduling conflicts.'],
+  ['Can I create and share my own booking link?', 'Yes. Public and personal booking links can be shared through email, websites, social media, and customer communications.'],
+  ['Can I embed appointment booking on my website?', 'Yes. Embed the booking experience directly into your website so visitors can schedule without leaving it.'],
+  ['Can I manually create appointments?', 'Yes. Create appointments in the calendar, select a service, add attendee information, and configure details.'],
+  ['Can I customize my business availability?', 'Yes. Configure working hours, available days, time zones, and unavailable periods according to your needs.'],
+  ['Can I connect appointment bookings to my business systems?', 'Yes. Configurable webhook endpoints can send booking information to external applications and workflows.'],
+  ['Can I view appointments in different calendar formats?', 'Yes. Ralvie AI Calendar supports daily, weekly, and monthly views.'],
+];
+
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+
+<Layout title={title} description={description}>
+  <Header title="Ralvie AI" theme="light" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+  <main class="calendar-page">
+    <section class="calendar-hero">
+      <div class="hero-glow one"></div><div class="hero-glow two"></div>
+      <div class="calendar-shell hero-grid">
+        <div class="hero-copy"><span class="eyebrow"><Icon name="sparkles" />AI-powered appointment scheduling</span><h1>Your AI Books. Your Calendar Updates. <em>Move Forward.</em></h1><p>Turn customer conversations into confirmed appointments with Ralvie AI Calendar. Automate phone bookings, offer online scheduling, manage your availability, and keep every appointment connected to your calendar.</p><div class="actions"><a class="primary" href="https://app.frontdesk.ralvie.ai/client-trial" target="_blank" rel="noopener noreferrer">Start free trial <Icon name="arrow-right" /></a><a class="secondary" href="/book-demo"><Icon name="calendar" />Book a demo</a></div><small>Less scheduling. More customer engagement.</small></div>
+        <div class="calendar-preview" aria-label="Calendar appointment booking preview"><header><div><span class="preview-mark"><Icon name="calendar" /></span><div><small>RALVIE AI CALENDAR</small><b>December 2026</b></div></div><span class="live"><i></i>Live sync</span></header><div class="calendar-days">{['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(day => <b>{day}</b>)}{['7','8','9','10','11','12','13'].map((day, index) => <div class:list={['day', index === 1 && 'selected']}><small>{day}</small>{index === 1 && <><span class="event consultation">Consultation <i>2:00 PM</i></span><span class="event reminder">New enquiry <i>4:30 PM</i></span></>}{index === 2 && <span class="event demo">Product demo <i>3:00 PM</i></span>}{index === 3 && <><span class="event service">Service <i>11:00 AM</i></span><span class="event follow-up">Follow-up <i>2:00 PM</i></span><span class="event demo">Product demo <i>4:30 PM</i></span></>}{index === 4 && <><span class="event follow-up">Follow-up <i>10:30 AM</i></span><span class="event reminder">Team review <i>1:00 PM</i></span></>}</div>)}</div><footer><div><Icon name="check" /><span><b>Appointment booked</b><small>Confirmation sent automatically</small></span></div><button>View calendar <Icon name="arrow-right" /></button></footer></div>
+      </div>
+    </section>
+
+    <section class="section problem"><div class="calendar-shell narrow center"><span class="eyebrow">Simplify the way you schedule</span><h2>Booking an Appointment Shouldn’t Take <em>Multiple Conversations.</em></h2><p class="lead">Missed calls, scheduling conflicts, endless follow-ups, and manual calendar updates make appointment management more complicated than it needs to be. Ralvie AI Calendar connects your AI receptionist, customer bookings, business availability, and calendar in one intelligent workspace, so customers book when it’s convenient and your team can focus on service.</p><strong>Your customers choose a time. Your AI handles the scheduling.</strong></div></section>
+
+    <section class="section conversations"><div class="calendar-shell"><div class="section-head"><span class="eyebrow">Experience AI scheduling</span><h2>A Simple Conversation. <em>A Confirmed Appointment.</em></h2><p>Ralvie AI transforms everyday customer conversations into scheduled appointments without manual intervention.</p></div><div class="conversation-grid">{conversations.map((item, index) => <article class:list={['booking-conversation', index === 0 && 'featured']}><header><span><Icon name={item.icon} /></span><div><small>EXAMPLE {index + 1}</small><h3>{item.label}</h3></div></header><p class="message customer"><small>Customer</small>{item.customer}</p><p class="message ai"><small>AI receptionist</small>{item.reply}</p><p class="message customer short"><small>Customer</small>{item.answer}</p><p class="message ai"><small>AI receptionist</small>{item.confirmation}</p><div class="appointment"><header><Icon name="calendar" /><b>Appointment created</b><span>Booked</span></header><dl><div><dt>Service</dt><dd>{item.service}</dd></div><div><dt>Date</dt><dd>{item.date}</dd></div><div><dt>Time</dt><dd>{item.time}</dd></div><div><dt>Duration</dt><dd>{item.duration}</dd></div></dl></div></article>)}</div></div></section>
+
+    <section class="section workflow"><div class="calendar-shell"><div class="section-head center"><span class="eyebrow">Intelligent scheduling workflow</span><h2>From Customer Inquiry <em>to Calendar Event.</em></h2><p>Set preferences once and let Ralvie AI handle everyday appointment bookings.</p></div><div class="workflow-grid">{workflow.map(([icon, number, name, copy]) => <article><span class="workflow-icon"><Icon name={icon} /></span><small>{number}</small><h3>{name}</h3><p>{copy}</p></article>)}</div></div></section>
+
+    <section class="section features"><div class="calendar-shell"><div class="section-head"><span class="eyebrow">Everything you need to simplify scheduling</span><h2>Intelligent Scheduling. <em>Complete Calendar Control.</em></h2><p>Manage appointments, services, availability, and integrations through one connected scheduling platform.</p></div><div class="feature-grid">{features.map(([icon, name, copy]) => <article><span><Icon name={icon} /></span><h3>{name}</h3><p>{copy}</p></article>)}</div></div></section>
+
+    <section class="section booking-ways"><div class="calendar-shell"><div class="section-head center"><span class="eyebrow">Flexible booking experiences</span><h2>Let Customers <em>Book Their Way.</em></h2><p>Make scheduling convenient for every customer, whether they prefer speaking to someone or booking online.</p></div><div class="booking-way-grid">{bookingWays.map(([icon, name, copy, tagline]) => <article><span><Icon name={icon} /></span><h3>{name}</h3><p>{copy}</p><b>{tagline}</b></article>)}</div></div></section>
+
+    <section class="section management"><div class="calendar-shell split"><div class="management-board"><header><div><small>YOUR CALENDAR</small><h3>December 2026</h3></div><span>Month <Icon name="chevron-down" /></span></header><div class="board-toolbar"><b>Today</b><span><Icon name="clock" />Business hours: 9–5</span></div><div class="board-days">{['Mon 7','Tue 8','Wed 9','Thu 10','Fri 11'].map((day, index) => <article><b>{day}</b><i></i>{index === 1 && <span class="appointment-chip blue">Consultation<br/><small>2:00 PM</small></span>}{index === 3 && <span class="appointment-chip teal">Maintenance<br/><small>11:00 AM</small></span>}</article>)}</div><footer><span><i class="blue-dot"></i>Appointments</span><span><i class="teal-dot"></i>Available time</span><button><Icon name="plus" />Block time</button></footer></div><div><span class="eyebrow">Your entire schedule, connected</span><h2>Stay Organized Without <em>Constant Calendar Management.</em></h2><p class="lead">Get a complete overview of upcoming appointments, available time slots, and scheduled commitments through a centralized calendar.</p><ul class="checks"><li><Icon name="calendar" /><span><b>Day, week, and month views</b>Find the perspective you need to manage every commitment.</span></li><li><Icon name="document" /><span><b>Appointment details</b>Access service, customer, duration, and location information in one place.</span></li><li><Icon name="clock" /><span><b>Time blocking</b>Protect unavailable periods directly from your calendar.</span></li></ul></div></div></section>
+
+    <section class="section availability"><div class="calendar-shell split"><div><span class="eyebrow">Your business. Your scheduling rules.</span><h2>You Set the Availability. <em>AI Works Around It.</em></h2><p class="lead">Every business operates differently. Customize your scheduling experience to reflect how your business delivers services.</p><div class="rule-list">{[['squares','Create multiple services'],['clock','Define appointment durations'],['calendar','Configure working hours'],['shield-check','Manage unavailable time'],['globe','Set your business time zone'],['refresh','Connect your existing calendar']].map(([icon, label]) => <span><Icon name={icon} />{label}</span>)}</div></div><div class="availability-card"><header><div><small>AVAILABILITY RULES</small><h3>Business hours</h3></div><button><Icon name="plus" />Add time</button></header>{[['Monday','9:00 AM – 5:00 PM'],['Tuesday','9:00 AM – 5:00 PM'],['Wednesday','9:00 AM – 5:00 PM'],['Thursday','9:00 AM – 5:00 PM'],['Friday','9:00 AM – 4:00 PM']].map(([day, hours], index) => <div class:list={[index === 4 && 'short-day']}><b>{day}</b><span>{hours}</span><Icon name="clock" /></div>)}<footer><Icon name="globe" />Asia/Calcutta <span>Business time zone</span></footer></div></div></section>
+
+    <section class="section integrations"><div class="calendar-shell"><div class="section-head center"><span class="eyebrow">Connect scheduling with your business workflows</span><h2>An Appointment Is <em>Just the Beginning.</em></h2><p>Connect appointment scheduling with the systems your business already uses, extending automation beyond your calendar.</p></div><div class="integration-grid">{[['calendar','Google Calendar','Synchronize booked appointments and account for existing events.'],['link','Custom webhook integrations','Send booking information to configured external endpoints.'],['database','CRM & business applications','Update records, initiate requests, and trigger custom workflows.'],['monitor','Website integration','Embed booking directly into your customer journey.']].map(([icon, name, copy]) => <article><span><Icon name={icon} /></span><h3>{name}</h3><p>{copy}</p><b>Connected <Icon name="check" /></b></article>)}</div></div></section>
+
+    <section class="section benefits"><div class="calendar-shell"><div class="section-head"><span class="eyebrow">Less scheduling work. More business opportunities.</span><h2>Make Every Appointment <em>Count.</em></h2></div><div class="benefit-grid">{benefits.map(([icon, name, copy]) => <article><span><Icon name={icon} /></span><div><h3>{name}</h3><p>{copy}</p></div></article>)}</div></div></section>
+
+    <section class="section comparison"><div class="calendar-shell"><div class="section-head"><span class="eyebrow">A smarter approach to appointment management</span><h2>More Than a <em>Digital Calendar.</em></h2><p>Traditional tools help customers find a time. Ralvie AI actively helps them schedule through natural conversations.</p></div><div class="compare-table"><div class="compare-head"><b>Traditional scheduling</b><b>Ralvie AI Calendar</b></div>{[['Staff manually handle booking calls','AI-powered appointment booking'],['Phone bookings depend on business hours','24/7 AI phone scheduling'],['Customers are redirected to booking links','Direct booking during conversations'],['Manual calendar coordination','Google Calendar synchronization'],['Repeated information collection','Structured attendee information capture'],['Separate communication and scheduling tools','Connected AI receptionist and calendar'],['Manual transfer of booking information','Configurable booking webhooks'],['Limited booking touchpoints','Phone, online links, and website booking']].map(([oldWay, newWay]) => <div><span><Icon name="x-mark" />{oldWay}</span><b><Icon name="check" />{newWay}</b></div>)}</div></div></section>
+
+    <OtherFrontdeskFeatures current="calendar" />
+
+    <section class="section ecosystem"><div class="calendar-shell split"><div class="ecosystem-copy"><span class="eyebrow">One platform. A seamless customer journey.</span><h2>Scheduling That Works <em>Beyond Your Calendar.</em></h2><p class="lead">Ralvie AI Calendar connects with the customer engagement platform around it—from the first conversation to the next appointment.</p><p class="ecosystem-note">Everything works together.</p></div><div class="ecosystem-orbit" aria-label="Connected Ralvie AI Frontdesk ecosystem"><span class="orbit-ring ring-one"></span><span class="orbit-ring ring-two"></span><article class="orbit-core"><Icon name="calendar" /><b>AI<br/>Calendar</b><small>Scheduling hub</small></article><article class="orbit-node node-phone"><Icon name="phone" /><span>AI Phone<br/>Receptionist</span></article><article class="orbit-node node-chat"><Icon name="chat" /><span>Website<br/>Chatbot</span></article><article class="orbit-node node-forms"><Icon name="form" /><span>Website<br/>Forms</span></article><article class="orbit-node node-crm"><Icon name="database" /><span>AI CRM &<br/>Automations</span></article></div></div></section>
+
+    <section class="section faq"><div class="calendar-shell faq-grid"><div class="faq-column left"><div><span class="eyebrow">Everything you need to know</span><h2>Frequently Asked Questions <em>About AI Calendar.</em></h2><p class="lead">Everything you need to know about appointment scheduling with Ralvie AI.</p><a class="text-link" href="/book-demo">Talk to our team <Icon name="arrow-right" /></a></div><div class="faq-list">{faqs.slice(0, 2).map(([question, answer], index) => <details open={index === 0}><summary>{question}<span>+</span></summary><p>{answer}</p></details>)}</div></div><div class="faq-column"><div class="faq-list">{faqs.slice(2).map(([question, answer]) => <details><summary>{question}<span>+</span></summary><p>{answer}</p></details>)}</div></div></div></section>
+
+    <section class="final"><div class="final-orb one"></div><div class="final-orb two"></div><div class="calendar-shell"><span class="eyebrow">Make every conversation an opportunity</span><h2>Let AI Fill Your Calendar While You <em>Focus on Your Business.</em></h2><p>Automate appointment scheduling, simplify customer bookings, and manage your entire schedule with Ralvie AI Frontdesk.</p><div class="actions"><a class="primary" href="https://app.frontdesk.ralvie.ai/client-trial" target="_blank" rel="noopener noreferrer">Start free trial <Icon name="arrow-right" /></a><a class="secondary" href="/book-demo"><Icon name="calendar" />Book a demo</a></div><small>Book smarter. Stay organized. Grow effortlessly.</small></div></section>
+  </main>
+  <Footer theme="light" />
+</Layout>
+
+<style>
+  /* Match the shared width and gutters used by the AI Phone Receptionist page. */
+  .calendar-shell {
+    width: min(100%, var(--container-page));
+    max-width: var(--container-page);
+    margin-inline: auto;
+    padding-inline: var(--spacing-margin-mobile);
+  }
+  @media (min-width: 1024px) {
+    .calendar-shell { padding-inline: var(--spacing-gutter); }
+  }
+  .calendar-shell.narrow {
+    max-width: 960px;
+    text-align: center;
+  }
+  .calendar-hero { padding-top: calc(var(--header-height) + 2.5rem); }
+  @media (max-width: 980px) {
+    .calendar-hero { padding-top: calc(var(--header-height) + 2rem); }
+  }
+  .calendar-days { grid-template-columns: repeat(7, 1fr); }
+  .day { min-height: 175px; }
+  .demo { background: #e5dcff; color: #6041aa; }
+  .follow-up { background: #d9f0ee; color: #176f6a; }
+  .reminder { background: #fff0d8; color: #9b5d13; }
+  .event + .event { margin-top: .35rem; }
+  /* Premium glass treatment for the AI scheduling conversation examples. */
+  .conversation-grid .booking-conversation {
+    position: relative;
+    overflow: hidden;
+    border-color: rgba(255, 255, 255, .88);
+    box-shadow: 0 22px 55px rgba(43, 55, 123, .12), inset 0 1px rgba(255, 255, 255, .92);
+    backdrop-filter: blur(22px) saturate(1.15);
+  }
+  .conversation-grid .booking-conversation .appointment { background: rgba(255, 255, 255, .68); backdrop-filter: blur(12px); }
+  .conversation-grid .booking-conversation .message.customer {
+    border: 1px solid rgba(255, 255, 255, .72);
+    background: rgba(245, 247, 255, .72);
+    box-shadow: 0 2px 8px rgba(69, 82, 143, .035);
+  }
+  .conversation-grid .booking-conversation .message.ai {
+    border: 1px solid rgba(255, 255, 255, .55);
+    background: linear-gradient(135deg, rgba(220, 228, 255, .92), rgba(231, 224, 255, .82));
+    box-shadow: 0 2px 9px rgba(78, 91, 175, .05);
+  }
+  .conversation-grid .booking-conversation:nth-child(2) .message.customer { background: rgba(235, 250, 248, .76); }
+  .conversation-grid .booking-conversation:nth-child(2) .message.ai { background: linear-gradient(135deg, rgba(207, 242, 236, .9), rgba(216, 230, 255, .86)); }
+  .conversation-grid .booking-conversation:nth-child(3) .message.customer { background: rgba(255, 246, 237, .78); }
+  .conversation-grid .booking-conversation:nth-child(3) .message.ai { background: linear-gradient(135deg, rgba(255, 229, 211, .90), rgba(233, 222, 255, .84)); }
+
+  /* Mirror the Smart Tickets workflow treatment. */
+  .calendar-page .workflow {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 8% 16%, rgba(100, 131, 255, .34), transparent 30%),
+      radial-gradient(circle at 91% 86%, rgba(166, 89, 238, .28), transparent 34%),
+      linear-gradient(135deg, #101941, #18245a 54%, #111944);
+  }
+  .calendar-page .workflow::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-image: linear-gradient(rgba(181, 195, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(181, 195, 255, .05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    content: '';
+    mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  }
+  .calendar-page .workflow-grid { gap: .9rem; border: 0; border-radius: 0; overflow: visible; background: transparent; }
+  .calendar-page .workflow-grid article {
+    min-height: 276px;
+    overflow: hidden;
+    border: 1px solid rgba(181, 195, 255, .22);
+    border-radius: 20px;
+    background: linear-gradient(145deg, rgba(43, 58, 123, .78), rgba(20, 30, 75, .86));
+    box-shadow: inset 0 1px rgba(255, 255, 255, .12), 0 20px 42px rgba(3, 8, 35, .22);
+    backdrop-filter: blur(18px);
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .calendar-page .workflow-grid article:hover { transform: translateY(-6px); border-color: rgba(194, 207, 255, .58); box-shadow: inset 0 1px rgba(255, 255, 255, .2), 0 28px 52px rgba(3, 8, 35, .32); }
+  .calendar-page .workflow-icon {
+    position: relative;
+    z-index: 1;
+    border-color: rgba(195, 207, 255, .46);
+    background: linear-gradient(145deg, rgba(150, 173, 255, .34), rgba(116, 89, 225, .28));
+    box-shadow: inset 0 1px rgba(255, 255, 255, .22), 0 12px 25px rgba(5, 10, 43, .24);
+  }
+  .calendar-page .workflow-grid small { position: relative; z-index: 1; color: #aebdff; }
+  .calendar-page .workflow-grid h3 { position: relative; z-index: 1; color: #f3f5ff; }
+  .calendar-page .workflow-grid p { position: relative; z-index: 1; color: #c0caeb; }
+  .calendar-page .workflow h2 em { background: linear-gradient(100deg, #526ff2, #8a62e8 60%, #36a6d4); background-clip: text; color: transparent; }
+
+  /* Mirror the Smart Tickets ecosystem treatment. */
+  .calendar-page .ecosystem { position: relative; overflow: hidden; color: var(--ink); background: #fff; }
+  .calendar-page .ecosystem > .calendar-shell { position: relative; z-index: 1; }
+  .calendar-page .ecosystem .eyebrow { border-color: #cad5ff; background: #ffffffa8; color: #5368d8; }
+  .calendar-page .ecosystem .ecosystem-copy { max-width: 610px; text-align: left; }
+  .calendar-page .ecosystem .ecosystem-copy h2 { margin: 1.2rem 0; color: var(--ink); }
+  .calendar-page .ecosystem .ecosystem-copy .lead { color: #63708e; }
+  .calendar-page .ecosystem-note { margin-top: 1.5rem; color: #4f61be; font-size: .88rem; font-weight: 750; }
+  .calendar-page .ecosystem-orbit { position: relative; width: min(100%, 500px); aspect-ratio: 1; justify-self: end; border-radius: 50%; background: transparent; }
+  .calendar-page .orbit-ring { position: absolute; border: 1px solid rgba(103, 123, 224, .38); border-radius: 50%; box-shadow: none; filter: none; }
+  .calendar-page .ring-one { inset: 11%; }
+  .calendar-page .ring-two { inset: 28%; border-style: dashed; }
+  .calendar-page .orbit-core { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 145px; height: 145px; border: 1px solid rgba(255, 255, 255, .9); border-radius: 50%; background: linear-gradient(145deg, #526fea, #8b62e5); box-shadow: 0 22px 48px rgba(78, 88, 198, .32), inset 0 1px rgba(255, 255, 255, .28); color: #fff; text-align: center; transform: translate(-50%, -50%); }
+  .calendar-page .orbit-core svg { width: 25px; }
+  .calendar-page .orbit-core b { margin-top: .25rem; font-size: .92rem; line-height: 1.15; }
+  .calendar-page .orbit-core small { opacity: .72; font-size: .55rem; letter-spacing: .08em; text-transform: uppercase; }
+  .calendar-page .orbit-node { position: absolute; display: flex; align-items: center; gap: .45rem; padding: .55rem .7rem; border: 1px solid rgba(177, 191, 245, .72); border-radius: 12px; background: rgba(255, 255, 255, .9); box-shadow: 0 12px 26px rgba(74, 85, 164, .12), inset 0 1px #fff; color: #3e4c7c; font-size: .59rem; font-weight: 750; line-height: 1.25; }
+  .calendar-page .orbit-node svg { width: 17px; color: #5b71e7; }
+  .calendar-page .node-phone { top: 5%; left: 50%; transform: translateX(-50%); }
+  .calendar-page .node-chat { top: 50%; right: -2%; transform: translateY(-50%); }
+  .calendar-page .node-forms { bottom: 5%; left: 50%; transform: translateX(-50%); }
+  .calendar-page .node-crm { top: 50%; left: -2%; transform: translateY(-50%); }
+  @media (max-width: 980px) { .calendar-page .ecosystem-orbit { justify-self: center; } }
+  @media (max-width: 520px) { .calendar-page .ecosystem-orbit { width: 340px; } .calendar-page .orbit-core { width: 112px; height: 112px; } .calendar-page .orbit-node { padding: .42rem .5rem; font-size: .49rem; } .calendar-page .orbit-node svg { width: 14px; } }
+</style>

@@ -1,0 +1,341 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import OtherFrontdeskFeatures from '../../components/OtherFrontdeskFeatures.astro';
+
+const title = 'AI Ticketing & Automated Ticket Management | Ralvie AI';
+const description = 'Automate ticket creation, capture customer requests, manage escalations, assign responsibilities, and track resolutions with Ralvie AI Frontdesk Smart Tickets.';
+
+const workflows = [
+  ['chat', '01', 'Capture the request', 'Your AI receptionist collects relevant customer information through natural conversations and configured intake forms.'],
+  ['document', '02', 'Create the ticket', 'Customer details and request context become a structured ticket in your centralized workspace.'],
+  ['users', '03', 'Organize and assign', 'Categorize, prioritize, assign, and escalate requests according to your business workflow.'],
+  ['check', '04', 'Track and resolve', 'Monitor progress and update every request until the issue is resolved.'],
+];
+
+const features = [
+  ['bolt', 'Automated ticket creation', 'Transform customer interactions and configured workflows into structured tickets, with less manual data entry.'],
+  ['chat', 'Conversational intake forms', 'Collect service requirements, contact details, and business-specific inputs during AI conversations.'],
+  ['form', 'Website form tickets', 'Turn website submissions into trackable requests without managing a separate inbox.'],
+  ['bell', 'Smart escalations', 'Bring requests needing human attention into a clear escalation workflow.'],
+  ['refresh', 'Automated workflow tickets', 'Generate tickets through configured automations that connect customer interactions with your processes.'],
+  ['phone', 'Outbound intake tickets', 'Capture information gathered during outbound interactions and organize the next step.'],
+  ['plus', 'Manual ticket creation', 'Create tickets for offline requests, internal tasks, and customer issues that need manual input.'],
+  ['users', 'Team assignment', 'Assign ownership to responsible people and make every follow-up clear.'],
+  ['target', 'Priority management', 'Highlight urgent issues so your team can focus attention where it matters most.'],
+  ['squares', 'Ticket status tracking', 'Track requests through Open, In Progress, Completed, and Closed stages.'],
+  ['document', 'Custom ticket properties', 'Organize information with properties that fit your business requirements.'],
+  ['search', 'Advanced search & filters', 'Find the right ticket using search, dates, status filters, and groupings.'],
+  ['chart-bar', 'Flexible views & export', 'Switch between Board and Table views, then export ticket data for operational reviews.'],
+];
+
+const sources = [
+  ['phone', 'Intake forms', 'Structured information collected during AI-powered conversations.'],
+  ['globe', 'Web forms', 'Website inquiries, contact submissions, and service requests.'],
+  ['bell', 'Escalations', 'Customer issues requiring human intervention.'],
+  ['plus', 'Manual tickets', 'Requests your team needs to create directly.'],
+  ['bolt', 'Automated tickets', 'Requests generated through configured business automations.'],
+  ['refresh', 'Outbound intake', 'Information collected from outbound customer interactions.'],
+];
+
+const industries = [
+  ['building', 'Hotels & resorts', 'Guest requests, housekeeping tasks, maintenance issues, and reservation follow-ups.'],
+  ['heart', 'Healthcare & clinics', 'Appointment inquiries, administrative requests, and patient callback requirements.'],
+  ['home', 'Real estate & property', 'Property inquiries, tenant requests, maintenance issues, and viewings.'],
+  ['briefcase', 'Retail & ecommerce', 'Product inquiries, returns, order-related requests, and complaints.'],
+  ['wrench', 'IT & field services', 'Technical support, troubleshooting requests, repair work, and service escalations.'],
+  ['users', 'Professional services', 'Consultation requests, client inquiries, document requests, and administrative tasks.'],
+];
+
+const faqs = [
+  ['What is Ralvie AI Smart Tickets?', 'An AI-powered ticket management feature within Ralvie AI Frontdesk that helps businesses capture, organize, assign, and track customer requests in one workspace.'],
+  ['Can Ralvie automatically create tickets from phone calls?', 'Yes. Configured conversational intake forms and workflows can collect customer information during calls and create structured tickets for follow-up.'],
+  ['What types of tickets can I manage?', 'You can manage Intake Forms, Web Forms, Escalations, Manual Tickets, Automated Tickets, and Outbound Intake tickets.'],
+  ['Can I assign tickets to team members?', 'Yes. Tickets can be assigned to responsible team members to establish ownership and manage requests efficiently.'],
+  ['Can I customize the information collected in a ticket?', 'Yes. Configurable intake forms and ticket properties can align the information with your operational requirements.'],
+  ['How can I track ticket progress?', 'Track progress through Open, In Progress, Completed, and Closed statuses using Kanban Board or Table view.'],
+];
+
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+
+<Layout title={title} description={description}>
+  <Header title="Ralvie AI" theme="light" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+
+  <main class="tickets-page">
+    <section class="ticket-hero">
+      <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="container-page hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><Icon name="sparkles" /> AI-powered smart tickets</span>
+          <h1>Turn Every Customer Request <em>Into Action.</em></h1>
+          <p>Automatically capture customer requests, create structured tickets, manage escalations, and track every issue from the first interaction to resolution—all within Ralvie AI Frontdesk.</p>
+          <div class="actions"><a class="btn-primary" href="https://app.frontdesk.ralvie.ai/client-trial" target="_blank" rel="noopener noreferrer">Start free trial <Icon name="arrow-right" /></a><a class="btn-secondary" href="/book-demo"><Icon name="calendar" /> Book a demo</a></div>
+          <p class="hero-note">Less manual work. Faster follow-ups. Better customer experiences.</p>
+        </div>
+        <div class="board-preview" aria-label="Smart Tickets board preview">
+          <header><div><span class="brand-dot">R</span><div><b>Smart Tickets</b><small>Customer operations</small></div></div><button type="button"><Icon name="plus" /> New ticket</button></header>
+          <div class="board-tabs"><b>All tickets</b><span>Intake forms</span><span>Web forms</span><span>Escalations</span></div>
+          <div class="board-columns">
+            <section><h3><i class="blue"></i>Open <small>14</small></h3><article><b>Additional towels request</b><p><Icon name="building" /> Room 305 · Housekeeping</p><footer><span>New request</span><em>Today</em></footer></article><article><b>Business plan inquiry</b><p><Icon name="phone" /> Alex Morgan · Sales</p><footer><span class="violet">Callback needed</span><em>Today</em></footer></article></section>
+            <section><h3><i class="orange"></i>In progress <small>2</small></h3><article><b>Account access issue</b><p><Icon name="users" /> Support team</p><footer><span class="orange-bg">High priority</span><em>12 min</em></footer></article><article><b>Maintenance follow-up</b><p><Icon name="wrench" /> Assigned to Jordan</p><footer><span>Service</span><em>30 min</em></footer></article></section>
+            <section><h3><i class="green"></i>Completed <small>8</small></h3><article><b>Appointment confirmation</b><p><Icon name="calendar" /> Clinic scheduling</p><footer><span class="green-bg">Resolved</span><em>Today</em></footer></article></section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section problem"><div class="container-page narrow center"><span class="eyebrow">Beyond customer conversations</span><h2>Answering the customer is <em>only half the job.</em></h2><p class="lead">A customer reports an issue. A prospect requests a callback. A guest needs assistance. Without a structured follow-up process, important requests can get overlooked. Ralvie AI Smart Tickets bridges the gap between customer communication and business operations. Your AI captures the request.<br />Your team takes action. Nothing gets lost in the conversation.</p></div></section>
+
+    <section class="section showcase"><div class="container-page"><div class="section-head"><span class="eyebrow">From customer touchpoint to action</span><h2>Every Customer Touchpoint. <em>One Actionable Ticket.</em></h2><p>Turn phone calls, chatbot messages, website forms, and web voice requests into organized service tickets, without asking customers to repeat their information.</p></div><div class="conversation-grid">
+      <article class="conversation active source-call"><header><span><Icon name="phone" /></span><div><small>AI phone call</small><h3>Additional towels</h3></div></header><div class="message customer"><small>Caller</small>Hi, I’m staying in Room 305. Could someone send two extra towels?</div><div class="message ai"><small>AI receptionist</small>Certainly! I’ll record your request for the housekeeping team.</div><footer><span><Icon name="check" /> Ticket created</span></footer></article>
+      <article class="conversation source-chat"><header><span><Icon name="chat" /></span><div><small>Website chatbot</small><h3>Business plan demo</h3></div></header><div class="message customer"><small>Website visitor</small>I’m interested in your business plan. Can someone contact me tomorrow?</div><div class="message ai"><small>Ralvie chatbot</small>Absolutely. May I collect your name and contact details?</div><footer><span><Icon name="check" /> Ticket created</span></footer></article>
+      <article class="conversation source-form"><header><span><Icon name="form" /></span><div><small>Website form</small><h3>Account access</h3></div></header><div class="form-preview"><div><small>Issue type</small><b>Account access</b></div><div><small>Email</small><b>alex@company.com</b></div><div><small>Request details</small><b>I’m having trouble accessing my account.</b></div></div><footer><span><Icon name="check" /> Ticket created from form</span></footer></article>
+      <article class="conversation source-voice"><header><span><Icon name="microphone" /></span><div><small>AI web voicebot</small><h3>Appointment reschedule</h3></div></header><div class="voice-request"><span class="voice-play"><Icon name="microphone" /></span><div><small>Voice request · 0:12</small><b>“I need to move my appointment to tomorrow afternoon.”</b><i>{[1,2,3,4,5,6,7,8,9,10,11].map((item) => <em style={`--bar:${7 + (item % 5) * 4}px`}></em>)}</i></div></div><div class="voice-capture"><Icon name="sparkles" /> Voicebot captured the request and notified scheduling.</div><footer><span><Icon name="check" /> Ticket created from voice</span></footer></article>
+    </div></div></section>
+
+    <section class="section workflow"><div class="container-page"><div class="section-head center"><span class="eyebrow">Intelligent ticket workflow</span><h2>From Customer Intent <em>to Resolution.</em></h2><p>A connected workflow to capture, organize, assign, and resolve every request.</p></div><div class="workflow-grid">{workflows.map(([icon, number, name, copy]) => <article><span class="workflow-icon"><Icon name={icon} /></span><small>{number}</small><h3>{name}</h3><p>{copy}</p></article>)}</div></div></section>
+
+    <section class="section features"><div class="container-page"><div class="section-head"><span class="eyebrow">Built for smarter customer operations</span><h2>Everything Your Team Needs to Stay on Top of <em>Every Request.</em></h2><p>One intelligent ticket management workspace for customer inquiries, service requests, escalations, and follow-ups.</p></div><div class="feature-grid">{features.map(([icon, name, copy]) => <article><span><Icon name={icon} /></span><h3>{name}</h3><p>{copy}</p></article>)}</div></div></section>
+
+    <section class="section visibility"><div class="container-page split align-center"><div class="visibility-demo"><div class="view-toggle"><b><Icon name="squares" /> Board</b><span><Icon name="list-check" /> Table</span></div><div class="mini-board"><div><small>Open</small><b>14</b><i></i><i></i><i></i></div><div><small>In progress</small><b>02</b><i></i><i></i></div><div><small>Completed</small><b>08</b><i></i></div></div><footer><span><i></i> Live status overview</span><small>Every request, visible</small></footer></div><div><span class="eyebrow">Complete operational visibility</span><h2>See Every Request. <em>Know Every Status.</em></h2><p class="lead">Give your team a clear view of customer requests, ongoing work, and completed tasks through one centralized ticket dashboard.</p><ul class="checks"><li><Icon name="check" /><span><b>Kanban Board view</b> Visualize ticket progress across every stage.</span></li><li><Icon name="check" /><span><b>Table view</b> Review structured ticket information in a searchable workspace.</span></li><li><Icon name="check" /><span><b>Clear accountability</b> See assigned and unassigned tickets at a glance.</span></li></ul></div></div></section>
+
+    <section class="section comparison"><div class="container-page"><div class="section-head"><span class="eyebrow">A more connected approach</span><h2>Move Beyond <em>Manual Ticket Management.</em></h2><p>Traditional ticketing starts when someone records an issue. Ralvie connects the customer conversation directly to the operational workflow.</p></div><div class="compare-table"><div class="compare-head"><b>Traditional ticket management</b><b>Ralvie AI Smart Tickets</b></div>{[['Manual ticket creation','Automated ticket creation through configured workflows'],['Customers repeat information','Conversational information capture'],['Requests scattered across channels','Centralized ticket workspace'],['Disconnected communication and ticketing tools','Connected AI receptionist and ticket management'],['Manual recording of customer details','Structured intake forms'],['Limited visibility into pending requests','Board and Table views'],['Unstructured follow-up processes','Organized assignment and status tracking'],['Time-consuming reporting preparation','Exportable ticket information']].map(([oldWay, newWay]) => <div><span><Icon name="x-mark" />{oldWay}</span><b><Icon name="check" />{newWay}</b></div>)}</div></div></section>
+
+    <section class="section industries"><div class="container-page"><div class="section-head center"><span class="eyebrow">Built for every service-driven business</span><h2>Different Industries. <em>One Smarter Way to Manage Requests.</em></h2></div><div class="industry-grid">{industries.map(([icon, name, copy]) => <article><span><Icon name={icon} /></span><h3>{name}</h3><p>{copy}</p></article>)}</div></div></section>
+
+    <section class="section ecosystem"><div class="container-page split align-center"><div class="ecosystem-copy"><span class="eyebrow">More than a ticketing system</span><h2>Connected to Every <em>Customer Touchpoint.</em></h2><p class="lead">Smart Tickets works within the Ralvie AI Frontdesk ecosystem, connecting customer communication with business operations.</p><p class="ecosystem-note">One connected platform. From customer communication to business action.</p></div><div class="ecosystem-orbit" aria-label="Connected Ralvie AI Frontdesk ecosystem"><span class="orbit-ring ring-one"></span><span class="orbit-ring ring-two"></span><article class="orbit-core"><Icon name="list-check" /><b>Smart<br/>Tickets</b><small>Action hub</small></article><article class="orbit-node node-phone"><Icon name="phone" /><span>AI Phone<br/>Receptionist</span></article><article class="orbit-node node-chat"><Icon name="chat" /><span>Website<br/>Chatbot</span></article><article class="orbit-node node-forms"><Icon name="form" /><span>Website<br/>Forms</span></article><article class="orbit-node node-crm"><Icon name="database" /><span>AI CRM &<br/>Automations</span></article></div></div></section>
+
+    <OtherFrontdeskFeatures current="tickets" />
+
+    <section class="section faq"><div class="container-page faq-grid"><div class="faq-column faq-column-left"><div><span class="eyebrow">Everything you need to know</span><h2>Questions About <em>Smart Tickets.</em></h2><p class="lead">See how Ralvie AI Ticketing System can fit into your customer operations.</p><a class="text-link" href="/book-demo">Talk to our team <Icon name="arrow-right" /></a></div><div class="faq-list">{faqs.slice(0, 2).map(([question, answer], index) => <details open={index === 0}><summary>{question}<span>+</span></summary><p>{answer}</p></details>)}</div></div><div class="faq-column"><div class="faq-list">{faqs.slice(2).map(([question, answer]) => <details><summary>{question}<span>+</span></summary><p>{answer}</p></details>)}</div></div></div></section>
+
+    <section class="final"><div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div><div class="container-page"><span class="eyebrow">Turn conversations into results</span><h2>Every Request Deserves <em>a Resolution.</em></h2><p>Let Ralvie AI capture customer requests, organize your workflows, and give your team the clarity to deliver better service.</p><div class="actions"><a class="btn-primary" href="https://app.frontdesk.ralvie.ai/client-trial" target="_blank" rel="noopener noreferrer">Start free trial <Icon name="arrow-right" /></a><a class="btn-secondary" href="/book-demo"><Icon name="calendar" /> Book a demo</a></div><small>Capture smarter. Respond faster. Resolve better.</small></div></section>
+  </main>
+  <Footer theme="light" />
+</Layout>
+
+<style>
+  .tickets-page{--ink:#172044;--muted:#5d6989;--line:#dce4fb;--blue:#4e68ed;--purple:#8168e8;background:#fbfcff;color:var(--ink);overflow:hidden}.container-page{width:min(1180px,calc(100% - 3rem));margin:auto}.section{padding:7rem 0}.hero-grid,.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5rem;align-items:center}.ticket-hero{position:relative;padding:calc(var(--header-height) + 4.5rem) 0 5.5rem;background:linear-gradient(145deg,#f5f8ff 0%,#fdfcff 55%,#f9f6ff 100%);isolation:isolate}.mesh{position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none}.mesh i{position:absolute;border-radius:50%;filter:blur(65px);opacity:.5}.mesh i:nth-child(1){width:32rem;height:32rem;left:-11rem;top:-8rem;background:#8db7ff}.mesh i:nth-child(2){width:30rem;height:30rem;right:-7rem;top:7rem;background:#cfadff}.mesh i:nth-child(3){width:26rem;height:26rem;left:40%;bottom:-18rem;background:#7eddec}.eyebrow{display:inline-flex;align-items:center;gap:.45rem;padding:.48rem .85rem;border:1px solid #cad5ff;border-radius:999px;background:#fff9;color:#5263bd;font-size:.68rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;box-shadow:0 7px 22px #6572c412}.eyebrow svg{width:14px}.hero-copy h1,.section h2,.final h2{max-width:700px;margin:1.25rem 0;font-size:clamp(3rem,5.1vw,5rem);line-height:1.03;letter-spacing:-.06em}.hero-copy h1 em,.section h2 em,.final h2 em{font-style:normal;background:linear-gradient(100deg,#526ff2,#8a62e8 60%,#36a6d4);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-copy>p{max-width:620px;color:var(--muted);font-size:1.1rem;line-height:1.72}.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}.btn-primary,.btn-secondary{display:inline-flex;align-items:center;gap:.55rem;padding:.9rem 1.2rem;border-radius:12px;font-weight:750;transition:transform .2s,box-shadow .2s}.btn-primary{background:linear-gradient(135deg,#4969ef,#8062e8);box-shadow:0 14px 28px #6670d544;color:#fff}.btn-secondary{border:1px solid #d6ddf1;background:#fff;color:#273255}.btn-primary:hover,.btn-secondary:hover{transform:translateY(-2px);box-shadow:0 16px 30px #6670d535}.actions svg{width:17px}.hero-note{margin-top:1.35rem;color:#526183!important;font-size:.82rem!important;font-weight:700}.hero-points{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:1rem;color:#46547a;font-size:.76rem;font-weight:700}.hero-points span{display:flex;align-items:center;gap:.35rem}.hero-points svg{width:15px;color:#5571ed}.board-preview{overflow:hidden;border:1px solid #d8e0f5;border-radius:24px;background:#fff;box-shadow:0 30px 75px #36447a23}.board-preview>header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.15rem;border-bottom:1px solid #e7ebf7}.board-preview header>div{display:flex;align-items:center;gap:.6rem}.brand-dot{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#4a70ee,#925ce4);color:#fff;font-weight:900}.board-preview b,.board-preview small{display:block}.board-preview small{margin-top:.1rem;color:#7b87a5;font-size:.62rem}.board-preview button{display:flex;align-items:center;gap:.3rem;padding:.55rem .72rem;border:0;border-radius:8px;background:#526eef;color:#fff;font:700 .68rem var(--font-sans)}.board-preview button svg{width:14px}.board-tabs{display:flex;gap:.3rem;overflow:auto;padding:.75rem 1rem;border-bottom:1px solid #edf0f8;color:#7b87a5;font-size:.62rem;white-space:nowrap}.board-tabs>*{padding:.45rem .52rem;border-radius:7px}.board-tabs b{background:#eef1ff;color:#4e65d7}.board-columns{display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:.65rem;padding:.8rem;background:#f7f9fe;overflow:auto}.board-columns section{min-height:270px;padding:.65rem;border:1px solid #e3e8f4;border-radius:12px;background:#f0f4fb}.board-columns h3{display:flex;align-items:center;gap:.4rem;margin:0 0 .55rem;font-size:.73rem}.board-columns h3 small{margin-left:auto;font-size:.65rem}.board-columns h3 i{width:8px;height:8px;border-radius:50%}.blue{background:#5282f1}.orange{background:#f59d18}.green{background:#22b882}.board-columns article{padding:.75rem;margin-top:.48rem;border:1px solid #e7eaf4;border-radius:10px;background:#fff;box-shadow:0 4px 12px #7884aa0c}.board-columns article>b{font-size:.62rem;line-height:1.25}.board-columns p{display:flex;align-items:center;gap:.25rem;margin:.5rem 0;color:#71809d;font-size:.55rem}.board-columns p svg{width:11px}.board-columns footer{display:flex;justify-content:space-between;gap:.25rem;color:#8893ab;font-size:.52rem}.board-columns footer span{padding:.2rem .32rem;border-radius:4px;background:#edf2ff;color:#5175e6}.board-columns footer .violet{background:#f1eaff;color:#825feb}.board-columns footer .orange-bg{background:#fff2dc;color:#d88910}.board-columns footer .green-bg{background:#e3f8ef;color:#1b9d70}.center{text-align:center}.narrow{max-width:780px}.problem{background:#fff}.section h2{font-size:clamp(2.45rem,4vw,4rem)}.lead,.section-head p{color:var(--muted);font-size:1.04rem;line-height:1.75}.problem p:not(.lead){color:#6b7590;line-height:1.75}.showcase{background:linear-gradient(180deg,#fbfcff,#f5f8ff)}.section-head{max-width:780px;margin-bottom:3rem}.conversation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.conversation,.ticket-detail{padding:1.1rem;border:1px solid #dfe6f8;border-radius:18px;background:#fff;box-shadow:0 14px 35px #59668a0b}.conversation.active{border-color:#abbaff;box-shadow:0 18px 45px #6575d51b}.conversation header,.ticket-detail header{display:flex;align-items:center;gap:.65rem}.conversation header>span,.ticket-icon{display:grid;place-items:center;width:35px;height:35px;border-radius:10px;background:#eef1ff;color:#5d70e9}.conversation header svg,.ticket-icon svg{width:18px}.conversation header small,.ticket-detail header small{color:#8490aa;font-size:.62rem}.conversation h3,.ticket-detail h3{margin:.1rem 0;font-size:.83rem}.conversation header>b{margin-left:auto;color:#9ca7bc;font-size:.7rem}.message{width:90%;padding:.65rem .75rem;margin-top:.75rem;border-radius:10px;font-size:.69rem;line-height:1.45}.message.customer{background:#f2f5fb;color:#51607c}.message.ai{margin-left:auto;background:#ecedff;color:#5756ba}.conversation footer{display:flex;align-items:center;gap:.25rem;margin-top:.7rem;color:#3b9a78;font-size:.63rem;font-weight:700}.conversation footer svg{width:14px}.ticket-detail{grid-row:span 3;padding:1.4rem;background:linear-gradient(145deg,#fff,#fbfaff)}.ticket-detail .open{margin-left:auto;padding:.35rem .5rem;border-radius:6px;background:#eaf1ff;color:#4876e7;font-size:.64rem}.ticket-detail dl{display:grid;gap:.9rem;margin:1.3rem 0}.ticket-detail dl div{display:flex;justify-content:space-between;gap:.7rem;padding-bottom:.65rem;border-bottom:1px solid #edf0f7;font-size:.72rem}.ticket-detail dt{color:#8691a9}.ticket-detail dd{margin:0;color:#293858;font-weight:700;text-align:right}.team-avatar{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#e8d6ff;color:#794ac0;font-size:.55rem}.ticket-detail>footer{display:flex;gap:.4rem;padding:.7rem;border-radius:9px;background:#f2f4ff;color:#6170ca;font-size:.65rem}.ticket-detail>footer svg{width:15px}.workflow{background:#151d4c;color:#f4f6ff}.workflow .section-head p{color:#bec8e8}.workflow .eyebrow{border-color:#6675bd;background:#ffffff11;color:#c6d3ff}.workflow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;border:1px solid #4c5b91;border-radius:18px;overflow:hidden;background:#4c5b91}.workflow-grid article{position:relative;min-height:245px;padding:1.5rem;background:linear-gradient(145deg,#202a61,#151d4c)}.workflow-icon{display:grid;place-items:center;width:46px;height:46px;border:1px solid #7789e9;border-radius:13px;background:#ffffff12;color:#c6d1ff}.workflow-icon svg{width:22px}.workflow-grid small{display:block;margin-top:2rem;color:#93a1d6;font-weight:800}.workflow-grid h3{margin:.4rem 0;font-size:1.05rem}.workflow-grid p{color:#aeb9db;font-size:.8rem;line-height:1.6}.features{background:#fff}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}.feature-grid article{min-height:190px;padding:1.35rem;border:1px solid #e0e6f4;border-radius:16px;background:linear-gradient(150deg,#fff,#fbfcff);transition:transform .2s,box-shadow .2s}.feature-grid article:hover{transform:translateY(-4px);box-shadow:0 18px 30px #46507c14}.feature-grid span,.industry-grid span{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#e9efff,#f2eaff);color:#576ce2}.feature-grid svg,.industry-grid svg{width:19px}.feature-grid h3,.industry-grid h3{margin:1.1rem 0 .45rem;font-size:.93rem}.feature-grid p,.industry-grid p{margin:0;color:#6e7993;font-size:.75rem;line-height:1.65}.sources{background:linear-gradient(135deg,#f3f8ff,#faf4ff)}.source-list{display:grid;gap:.55rem}.source-list article{display:flex;align-items:center;gap:.75rem;padding:.8rem;border:1px solid #dfe6f6;border-radius:12px;background:#fff9}.source-list article>span{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#edf0ff;color:#5d6ee1}.source-list span svg{width:16px}.source-list h3{margin:0;font-size:.77rem}.source-list p{margin:.2rem 0 0;color:#78839b;font-size:.65rem}.source-list>article>svg{width:16px;margin-left:auto;color:#8d98b2}.visibility{background:#fff}.align-center{align-items:center}.visibility-demo{overflow:hidden;border:1px solid #dce3f5;border-radius:20px;background:#f9fbff;box-shadow:0 22px 52px #53618416}.view-toggle{display:flex;gap:.45rem;padding:1rem;border-bottom:1px solid #e5eaf6;font-size:.72rem}.view-toggle>*{display:flex;align-items:center;gap:.35rem;padding:.42rem .58rem;border-radius:7px}.view-toggle b{background:#ebefff;color:#526ae3}.view-toggle svg{width:15px}.mini-board{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;padding:1rem}.mini-board div{min-height:150px;padding:.65rem;border:1px solid #dfe6f5;border-radius:10px;background:#f1f5fb}.mini-board small{display:block;color:#74809a;font-size:.6rem}.mini-board b{display:block;margin:.25rem 0 1rem;font-size:1.1rem}.mini-board i{display:block;height:29px;margin-top:.4rem;border-radius:6px;background:#fff;box-shadow:0 2px 5px #4d60880b}.visibility-demo footer{display:flex;justify-content:space-between;padding:.8rem 1rem;border-top:1px solid #e5eaf6;color:#67748f;font-size:.63rem}.visibility-demo footer span{display:flex;gap:.3rem;align-items:center}.visibility-demo footer i{width:7px;height:7px;border-radius:50%;background:#24b987}.checks{display:grid;gap:.8rem;padding:0;margin:1.7rem 0;list-style:none}.checks li{display:flex;gap:.65rem;color:#65708a;font-size:.82rem;line-height:1.5}.checks svg{flex:0 0 auto;width:18px;color:#5471e8}.checks b{display:block;color:#273556}.benefits{background:#f8f9ff}.benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.benefit-grid article{padding:1.4rem 0;border-top:1px solid #dce3f2}.benefit-grid small{color:#7787df;font-weight:800}.benefit-grid h3{margin:.85rem 0 .45rem;font-size:.96rem}.benefit-grid p{margin:0;color:#6e7891;font-size:.78rem;line-height:1.65}.comparison{background:#fff}.compare-table{overflow:hidden;border:1px solid #dde4f3;border-radius:18px}.compare-head,.compare-table>div:not(.compare-head){display:grid;grid-template-columns:1fr 1fr}.compare-head{background:#f4f6fd}.compare-head b{padding:1rem 1.25rem;font-size:.78rem}.compare-head b+ b{border-left:1px solid #dde4f3;color:#536be3}.compare-table>div:not(.compare-head)>*{display:flex;align-items:center;gap:.45rem;padding:.85rem 1.25rem;border-top:1px solid #e5eaf5;color:#76819a;font-size:.76rem}.compare-table>div:not(.compare-head)>b{border-left:1px solid #e5eaf5;color:#33446d}.compare-table svg{width:16px}.compare-table span svg{color:#c0c8da}.compare-table b svg{color:#4f70e9}.industries{background:linear-gradient(160deg,#f4f9ff,#fbf7ff)}.industry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.industry-grid article{padding:1.4rem;border:1px solid #e0e5f4;border-radius:16px;background:#ffffffb5}.ecosystem{background:#151d4c;color:#f7f8ff}.ecosystem .section-head{margin-inline:auto}.ecosystem .section-head p{color:#bec7e2}.ecosystem .eyebrow{border-color:#6271b4;background:#ffffff10;color:#c4ceff}.ecosystem-line{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:3.5rem;text-align:center}.ecosystem-line span,.ecosystem-line strong{display:grid;place-items:center;width:120px;height:78px;border:1px solid #53629a;border-radius:14px;background:#222c63;color:#bdc8eb;font-size:.72rem;line-height:1.5}.ecosystem-line strong{border-color:#8094ff;background:linear-gradient(135deg,#536eea,#865fe4);color:#fff}.ecosystem-line strong svg{width:20px;margin-bottom:.25rem}.ecosystem-line i{width:30px;height:1px;background:#6878b9}.ecosystem-copy{text-align:center;color:#bdc7e5;font-size:.84rem;margin-top:2rem}.faq{background:#fff}.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:6rem}.faq-column-left .faq-list{margin-top:2rem}.faq-grid .text-link{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.2rem;color:#536be1;font-size:.85rem;font-weight:750}.text-link svg{width:17px}.faq details{border-bottom:1px solid #e0e5f0}.faq summary{display:flex;justify-content:space-between;gap:1rem;padding:1.1rem 0;cursor:pointer;color:#253454;font-size:.92rem;font-weight:750;list-style:none}.faq summary span{font-size:1.25rem;color:#6579e6}.faq details p{max-width:650px;margin:0 0 1.1rem;color:#6c7891;font-size:.82rem;line-height:1.7}.final{position:relative;z-index:0;overflow:hidden;padding:7rem 0;text-align:center;background:linear-gradient(135deg,#eff6ff,#f5edff)}.final .container-page{max-width:790px}.final h2{margin-inline:auto}.final p{color:#64708c;line-height:1.7}.final .actions{justify-content:center}.final small{display:block;margin-top:1.2rem;color:#6d7895;font-weight:700}
+  @media(max-width:980px){.hero-grid,.split,.faq-grid{gap:3rem}.ticket-hero{padding-top:calc(var(--header-height) + 3rem)}.workflow-grid{grid-template-columns:repeat(2,1fr)}.feature-grid,.benefit-grid,.industry-grid{grid-template-columns:repeat(2,1fr)}.ecosystem-line{flex-wrap:wrap}.ecosystem-line i{display:none}}@media(max-width:680px){.container-page{width:min(100% - 2rem,1180px)}.section{padding:4.75rem 0}.hero-grid,.split,.faq-grid{grid-template-columns:1fr;gap:2.5rem}.hero-copy h1{font-size:clamp(2.6rem,12vw,4rem)}.board-preview{margin-inline:-.25rem}.conversation-grid{grid-template-columns:1fr}.ticket-detail{grid-row:auto}.workflow-grid,.feature-grid,.benefit-grid,.industry-grid{grid-template-columns:1fr}.workflow-grid article{min-height:0}.compare-head,.compare-table>div:not(.compare-head){grid-template-columns:1fr}.compare-head b+ b,.compare-table>div:not(.compare-head)>b{border-left:0}.compare-head b+ b{border-top:1px solid #dde4f3}.compare-table>div:not(.compare-head)>b{border-top:1px solid #e5eaf5}.compare-table>div:not(.compare-head)>*{padding:.75rem}.mini-board{overflow:auto}.mini-board div{min-width:105px}.ecosystem-line{display:grid;grid-template-columns:repeat(2,1fr)}.ecosystem-line span,.ecosystem-line strong{width:100%}.actions>a{width:100%;justify-content:center}.hero-points{display:grid;grid-template-columns:1fr}.section h2{font-size:clamp(2.25rem,10vw,3.25rem)}}
+  /* Keep the Smart Tickets hero aligned with the shared Frontdesk page shell. */
+  .tickets-page .container-page {
+    width: min(100%, var(--container-page));
+    max-width: var(--container-page);
+    margin-inline: auto;
+    padding-inline: var(--spacing-margin-mobile);
+  }
+  .tickets-page .ticket-hero {
+    padding-top: calc(var(--header-height) + 1.5rem);
+  }
+  @media (min-width: 1024px) {
+    .tickets-page .container-page { padding-inline: var(--spacing-gutter); }
+  }
+  @media (max-width: 980px) {
+    .tickets-page .ticket-hero { padding-top: calc(var(--header-height) + 1.5rem); }
+  }
+  .tickets-page .center h2 { margin-inline: auto; }
+  .tickets-page .conversation:nth-of-type(1) {
+    border-color: #c7d8ff;
+    background: #fff;
+  }
+  .tickets-page .conversation:nth-of-type(2) {
+    border-color: #e0cef9;
+    background: #fff;
+  }
+  .tickets-page .conversation:nth-of-type(3) {
+    border-color: #cceae5;
+    background: #fff;
+  }
+  .tickets-page .conversation:nth-of-type(4) {
+    border-color: #f1d8c0;
+    background: #fff;
+  }
+  .tickets-page .ticket-detail {
+    border-color: #f1d8c0;
+    background: #fff;
+  }
+  .tickets-page .conversation,
+  .tickets-page .ticket-detail {
+    border-width: 1.5px;
+  }
+  .tickets-page .message small {
+    display: block;
+    margin-bottom: .28rem;
+    color: #7b86a1;
+    font-size: .56rem;
+    font-weight: 800;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+  .tickets-page .message.ai small { color: #6668c9; }
+  .tickets-page .form-preview {
+    display: grid;
+    gap: .45rem;
+    margin-top: .75rem;
+    padding: .7rem;
+    border: 1px solid #e2e8f4;
+    border-radius: 10px;
+    background: #f8faff;
+  }
+  .tickets-page .form-preview div {
+    display: grid;
+    gap: .16rem;
+    padding: .38rem .5rem;
+    border-radius: 6px;
+    background: #fff;
+  }
+  .tickets-page .form-preview small { color: #8994ac; font-size: .54rem; font-weight: 750; text-transform: uppercase; letter-spacing: .045em; }
+  .tickets-page .form-preview b { color: #52607c; font-size: .65rem; font-weight: 650; }
+  .tickets-page .voice-request { display: flex; gap: .65rem; align-items: center; margin-top: .75rem; padding: .75rem; border: 1px solid #e2e6f5; border-radius: 10px; background: #f8f9ff; }
+  .tickets-page .voice-play { display: grid; flex: 0 0 auto; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #5e75ed, #8763e6); color: #fff; }
+  .tickets-page .voice-play svg { width: 14px; }
+  .tickets-page .voice-request small,.tickets-page .voice-request b { display: block; }
+  .tickets-page .voice-request small { color: #8791a9; font-size: .55rem; }
+  .tickets-page .voice-request b { margin-top: .22rem; color: #53617d; font-size: .66rem; font-weight: 600; line-height: 1.4; }
+  .tickets-page .voice-request i { display: flex; gap: 2px; align-items: center; height: 13px; margin-top: .35rem; }
+  .tickets-page .voice-request em { display: block; width: 2px; height: var(--bar); border-radius: 3px; background: #8a79e8; }
+  .tickets-page .voice-capture { display: flex; align-items: center; gap: .35rem; margin: .55rem 0 0 2.85rem; color: #626bc3; font-size: .6rem; line-height: 1.4; }
+  .tickets-page .voice-capture svg { width: 13px; }
+  .tickets-page .workflow {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 8% 16%, rgba(100, 131, 255, .34), transparent 30%),
+      radial-gradient(circle at 91% 86%, rgba(166, 89, 238, .28), transparent 34%),
+      linear-gradient(135deg, #101941, #18245a 54%, #111944);
+  }
+  .tickets-page .workflow::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-image: linear-gradient(rgba(181, 195, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(181, 195, 255, .05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    content: '';
+    mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  }
+  .tickets-page .workflow-grid {
+    gap: .9rem;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+    background: transparent;
+  }
+  .tickets-page .workflow-grid article {
+    min-height: 276px;
+    overflow: hidden;
+    border: 1px solid rgba(181, 195, 255, .22);
+    border-radius: 20px;
+    background: linear-gradient(145deg, rgba(43, 58, 123, .78), rgba(20, 30, 75, .86));
+    box-shadow: inset 0 1px rgba(255, 255, 255, .12), 0 20px 42px rgba(3, 8, 35, .22);
+    backdrop-filter: blur(18px);
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .tickets-page .workflow-grid article:hover { transform: translateY(-6px); border-color: rgba(194, 207, 255, .58); box-shadow: inset 0 1px rgba(255, 255, 255, .2), 0 28px 52px rgba(3, 8, 35, .32); }
+  .tickets-page .workflow-icon {
+    position: relative;
+    z-index: 1;
+    border-color: rgba(195, 207, 255, .46);
+    background: linear-gradient(145deg, rgba(150, 173, 255, .34), rgba(116, 89, 225, .28));
+    box-shadow: inset 0 1px rgba(255, 255, 255, .22), 0 12px 25px rgba(5, 10, 43, .24);
+  }
+  .tickets-page .workflow-grid small { position: relative; z-index: 1; color: #aebdff; }
+  .tickets-page .workflow-grid h3 { position: relative; z-index: 1; color: #f3f5ff; }
+  .tickets-page .workflow-grid p { position: relative; z-index: 1; color: #c0caeb; }
+  .tickets-page .visibility {
+    background: linear-gradient(135deg, #f3f8ff, #faf4ff);
+  }
+  .tickets-page .visibility .visibility-demo { order: 2; }
+  .tickets-page .visibility .visibility-demo + div { order: 1; }
+  .tickets-page .ecosystem {
+    position: relative;
+    overflow: hidden;
+    color: var(--ink);
+    background: #fff;
+  }
+  .tickets-page .ecosystem > .container-page { position: relative; z-index: 1; }
+  .tickets-page .ecosystem .eyebrow { border-color: #cad5ff; background: #ffffffa8; color: #5368d8; }
+  .tickets-page .ecosystem .ecosystem-copy { max-width: 610px; text-align: left; }
+  .tickets-page .ecosystem .ecosystem-copy h2 { margin: 1.2rem 0; color: var(--ink); }
+  .tickets-page .ecosystem .ecosystem-copy .lead { color: #63708e; }
+  .tickets-page .ecosystem-note { margin-top: 1.5rem; color: #4f61be; font-size: .88rem; font-weight: 750; }
+  .tickets-page .ecosystem-orbit {
+    position: relative;
+    width: min(100%, 500px);
+    aspect-ratio: 1;
+    justify-self: end;
+    border-radius: 50%;
+    background: transparent;
+  }
+  .tickets-page .orbit-ring { position: absolute; border: 1px solid rgba(103, 123, 224, .38); border-radius: 50%; box-shadow: none; filter: none; }
+  .tickets-page .ring-one { inset: 11%; }
+  .tickets-page .ring-two { inset: 28%; border-style: dashed; }
+  .tickets-page .orbit-core {
+    position: absolute;
+    top: 50%; left: 50%;
+    display: grid;
+    place-items: center;
+    width: 145px; height: 145px;
+    border: 1px solid rgba(255, 255, 255, .9);
+    border-radius: 50%;
+    background: linear-gradient(145deg, #526fea, #8b62e5);
+    box-shadow: 0 22px 48px rgba(78, 88, 198, .32), inset 0 1px rgba(255, 255, 255, .28);
+    color: #fff;
+    text-align: center;
+    transform: translate(-50%, -50%);
+  }
+  .tickets-page .orbit-core svg { width: 25px; }
+  .tickets-page .orbit-core b { margin-top: .25rem; font-size: .92rem; line-height: 1.15; }
+  .tickets-page .orbit-core small { opacity: .72; font-size: .55rem; letter-spacing: .08em; text-transform: uppercase; }
+  .tickets-page .orbit-node {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .55rem .7rem;
+    border: 1px solid rgba(177, 191, 245, .72);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .9);
+    box-shadow: 0 12px 26px rgba(74, 85, 164, .12), inset 0 1px #fff;
+    color: #3e4c7c;
+    font-size: .59rem;
+    font-weight: 750;
+    line-height: 1.25;
+  }
+  .tickets-page .orbit-node svg { width: 17px; color: #5b71e7; }
+  .tickets-page .node-phone { top: 5%; left: 50%; transform: translateX(-50%); }
+  .tickets-page .node-chat { top: 50%; right: -2%; transform: translateY(-50%); }
+  .tickets-page .node-forms { bottom: 5%; left: 50%; transform: translateX(-50%); }
+  .tickets-page .node-crm { top: 50%; left: -2%; transform: translateY(-50%); }
+  @media (max-width: 980px) {
+    .tickets-page .ecosystem-orbit { justify-self: center; }
+  }
+  @media (max-width: 520px) {
+    .tickets-page .ecosystem-orbit { width: 340px; }
+    .tickets-page .orbit-core { width: 112px; height: 112px; }
+    .tickets-page .orbit-node { padding: .42rem .5rem; font-size: .49rem; }
+    .tickets-page .orbit-node svg { width: 14px; }
+  }
+  .tickets-page .final {
+    isolation: isolate;
+    background: linear-gradient(135deg, #0e1235 0%, #10183c 50%, #0c1030 100%);
+    color: #fff;
+  }
+  .tickets-page .final::before {
+    content: '';
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    background: radial-gradient(circle at 50% 52%, rgba(74, 117, 184, .25), transparent 42%), linear-gradient(115deg, rgba(116, 84, 178, .2), transparent 34%);
+  }
+  .tickets-page .final .mesh i { filter: blur(85px); }
+  .tickets-page .final .mesh i:nth-child(1) { background: rgba(129, 89, 194, .35); }
+  .tickets-page .final .mesh i:nth-child(2) { background: rgba(55, 132, 191, .3); }
+  .tickets-page .final h2 { color: #fff; }
+  .tickets-page .final p { color: #b7c1df; }
+  .tickets-page .final small { color: #8f9bbc; }
+</style>

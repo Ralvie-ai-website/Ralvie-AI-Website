@@ -41,6 +41,9 @@ const products = [
       { name: 'AI CRM', icon: 'database', href: '/ai-crm' },
       { name: 'AI Web Voicebot', icon: 'microphone', href: '/ai-web-voicebot' },
       { name: 'Website Forms', icon: 'form', href: '/ai-website-forms' },
+      { name: 'Smart Tickets', icon: 'list-check', href: '/platform/smart-tickets' },
+      { name: 'AI Calendar', icon: 'calendar', href: '/platform/ai-calendar' },
+      { name: 'Dashboards & Reporting', icon: 'chart-bar', href: '/platform/dashboards-reporting' },
     ],
   },
 ];
@@ -219,7 +222,7 @@ const solutionItemIcon = (item: string, category: string) => {
                       </span>
                     </a>
 
-                    <div class="mega-grid">
+                    <div class:list={['mega-grid', product.id === 'frontdesk' && 'mega-grid--three-columns']}>
                       {product.features.map((feature) => (
                         <a href={feature.href} class="mega-item">
                           <span class="mega-item-icon">
@@ -928,8 +931,19 @@ const solutionItemIcon = (item: string, category: string) => {
   .mega-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 2rem;
+    column-gap: var(--space-sm);
     row-gap: var(--space-sm);
+  }
+  .mega-grid .mega-item {
+    gap: var(--space-xs);
+    padding-inline: var(--space-sm);
+  }
+  .mega-grid .mega-item-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+  .mega-grid--three-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   /* Link row: 8px/12px inset, 12px icon↔label — also used by Resources / Sign in */

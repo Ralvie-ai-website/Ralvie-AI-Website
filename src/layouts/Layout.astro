@@ -147,6 +147,7 @@ const productSchema = isPricingPage ? {
     <script type="application/ld+json" is:inline set:html={JSON.stringify(websiteSchema)} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)} />
     {productSchema && <script type="application/ld+json" is:inline set:html={JSON.stringify(productSchema)} />}
+    <script defer src="https://blog-cms.ralviewebsite.workers.dev/assets/track.js"></script>
   </head>
 
   <body class:list={["min-h-screen text-on-background", theme === 'light' && 'theme-light']}>

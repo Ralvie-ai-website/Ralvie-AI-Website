@@ -1,0 +1,521 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import OtherFrontdeskFeatures from '../../components/OtherFrontdeskFeatures.astro';
+
+const title = 'AI Call Analytics & Reporting Dashboard | Ralvie AI';
+const description = 'Monitor call performance, understand customer engagement, identify peak calling hours, and make data-driven decisions with Ralvie AI Frontdesk Analytics.';
+
+const capabilities = [
+  ['monitor', 'Communication overview', 'Get a centralized view of call activity, average conversation duration, and unique callers.'],
+  ['phone', 'Call performance analytics', 'Explore detailed call metrics to better understand communication activity and customer demand.'],
+  ['users', 'Customer insights', 'Understand customer engagement and gain greater visibility into your audience.'],
+  ['chart-bar', 'Historical trends', 'Monitor communication patterns over time and identify changes in customer activity.'],
+  ['clock', 'Peak hour intelligence', 'Discover when customers are most active and plan your operations around actual demand.'],
+  ['download', 'Reporting & export', 'Access and export analytics data for business reviews, internal reporting, and operational planning.'],
+];
+
+const perspectives = [
+  ['chart-bar', 'Overview', 'Understand overall call activity through key metrics, interactive charts, and historical trends.'],
+  ['phone', 'Call Analytics', 'Explore call-related data and gain deeper visibility into your communication activity.'],
+  ['users', 'Customer Insights', 'Better understand the customers connecting with your business through a dedicated insights workspace.'],
+];
+
+const features = [
+  ['phone', 'Total call tracking', 'Monitor the number of calls received by your business within a selected reporting period.'],
+  ['clock', 'Average call duration', 'Understand how long customer conversations typically last and monitor changes over time.'],
+  ['user', 'Unique caller insights', 'Track the number of distinct callers interacting with your business.'],
+  ['chart-bar', 'Call volume analysis', 'Visualize daily call activity and identify periods of increased or reduced customer demand.'],
+  ['calendar', 'Day-of-week analytics', 'Discover which days generate the highest number of calls and plan your operations accordingly.'],
+  ['target', 'Peak hour analysis', 'Identify your busiest calling hours and understand when customers need your business most.'],
+  ['clock', 'Hourly call distribution', 'Explore how call activity changes throughout the day and compare patterns across different dates.'],
+  ['squares', 'Call duration distribution', 'Understand the distribution of conversation lengths, from brief inquiries to longer interactions.'],
+  ['refresh', 'Monthly call trends', 'Track changes in call volume across months and identify long-term communication patterns.'],
+  ['squares', 'Interactive activity heatmaps', 'Visualize historical call activity through color-coded heatmaps and drill down into specific periods.'],
+  ['users', 'Customer engagement insights', 'Access a dedicated workspace to better understand customer activity and engagement.'],
+  ['link', 'SMS link click tracking', 'Track clicks on shortened URLs shared through configured texting workflows.'],
+  ['calendar', 'Custom date range filters', 'Select specific reporting periods to analyze communication activity that matters to your business.'],
+  ['sparkles', 'Interactive data visualization', 'Explore communication metrics through intuitive graphs, charts, and visual reports.'],
+  ['download', 'Analytics export', 'Export your analytics data for further analysis, stakeholder reporting, and business reviews.'],
+];
+
+const callPerformance = [
+  ['phone', '01', 'Understand call demand', 'Monitor incoming call volume and recognize periods of increased customer activity.'],
+  ['clock', '02', 'Discover your busiest hours', 'Identify peak calling times to make more informed decisions about customer service coverage.'],
+  ['chart-bar', '03', 'Analyze conversation length', 'Understand average call duration and the distribution of conversation lengths.'],
+  ['refresh', '04', 'Identify communication trends', 'Explore daily, weekly, and monthly activity patterns to understand changing customer demand.'],
+];
+
+const customerInsights = [
+  ['user', 'Unique caller activity', 'Understand how many distinct callers are reaching out to your business.'],
+  ['users', 'Customer engagement patterns', 'Explore communication activity to better understand how frequently customers connect.'],
+  ['clock', 'Communication preferences', 'Identify the days and times when customers are most likely to contact your business.'],
+  ['link', 'Link engagement', 'Understand how customers interact with links shared through your texting workflows.'],
+];
+
+const trends = [
+  ['Monthly performance trends', 'Track call volume across months to identify growth, fluctuations, and seasonal demand.'],
+  ['Yearly activity overview', 'Explore historical communication activity through a visual year-by-month heatmap.'],
+  ['Interactive drill-down', 'Select individual periods within the activity heatmap to explore more detailed call activity.'],
+  ['Communication demand patterns', 'Recognize recurring periods of increased activity and use these insights to plan future operations.'],
+];
+
+const smsSteps = [
+  ['link', 'Track shared links', 'View the original URLs associated with your texting workflows.'],
+  ['target', 'Monitor link clicks', 'Understand how frequently customers interact with shared resources.'],
+  ['refresh', 'Improve follow-up strategies', 'Use link engagement data to evaluate and refine customer follow-up communications.'],
+];
+
+const benefits = [
+  ['Improve customer service planning', 'Understand peak communication periods and align customer service coverage with demand.'],
+  ['Reduce manual reporting', 'Access organized communication data without manually compiling individual call records.'],
+  ['Understand customer demand', 'Discover when customers reach out and how communication activity changes over time.'],
+  ['Strengthen operational visibility', 'Keep important call metrics and engagement information accessible through a centralized dashboard.'],
+  ['Improve communication strategies', 'Use historical patterns and link engagement insights to refine customer communication.'],
+  ['Support business growth', 'Make more informed operational decisions as your customer base and communication volume grow.'],
+];
+
+const comparison = [
+  ['Manual call log reviews', 'Centralized call analytics'],
+  ['Spreadsheet-based reporting', 'Interactive dashboards and charts'],
+  ['Limited visibility into call demand', 'Peak hour and call volume analysis'],
+  ['Manual identification of busy days', 'Day-of-week analytics'],
+  ['Isolated daily reports', 'Historical monthly trends'],
+  ['Difficult-to-read activity records', 'Interactive activity heatmaps'],
+  ['Limited visibility into shared link engagement', 'SMS link click tracking'],
+  ['Time-consuming report preparation', 'Date filters and analytics export'],
+];
+
+const industries = [
+  ['building', 'Hotels & resorts', 'Understand guest calling patterns, seasonal communication demand, and peak inquiry periods.'],
+  ['heart', 'Healthcare & clinics', 'Identify busy patient calling hours and improve frontdesk resource planning.'],
+  ['home', 'Real estate', 'Monitor property inquiry activity and understand when potential customers are most active.'],
+  ['briefcase', 'Retail & e-commerce', 'Track customer communication demand and engagement with shared product or support links.'],
+  ['monitor', 'IT & technology services', 'Understand support call volume, conversation duration, and communication trends.'],
+  ['wrench', 'Home & field services', 'Identify peak service inquiry periods and plan customer communication coverage.'],
+  ['car', 'Automotive services', 'Monitor customer inquiry activity and understand demand across different days and hours.'],
+  ['users', 'Professional services', 'Analyze client communication patterns and improve frontdesk operational planning.'],
+  ['coffee', 'Small & medium businesses', 'Access meaningful communication insights without complex reporting processes.'],
+];
+
+const faqs = [
+  ['What is Ralvie AI Dashboard & Analytics?', 'It is a centralized reporting and analytics solution within Ralvie AI Frontdesk that helps businesses monitor call activity, customer engagement, communication patterns, and historical trends.'],
+  ['What metrics can I track?', 'You can track total calls, average call duration, unique callers, call volume, peak calling hours, hourly distribution, monthly trends, and link clicks.'],
+  ['Can I identify my busiest calling hours?', 'Yes. Peak hour analysis helps you understand when customers most frequently contact your business.'],
+  ['Can I view historical call activity?', 'Yes. Monthly call trends and yearly activity heatmaps help you explore historical communication patterns.'],
+  ['Can I filter analytics by date?', 'Yes. Custom date range filters allow you to select specific reporting periods for analysis.'],
+  ['Does Ralvie AI provide customer insights?', 'Yes. Ralvie AI includes a dedicated Customer Insights section to help businesses better understand customer activity.'],
+  ['Can I track links shared through SMS?', 'Yes. The Links Clicked section tracks clicks on shortened URLs sent through configured texting workflows.'],
+  ['Can I export analytics data?', 'Yes. Analytics data can be exported for further analysis, business reporting, and internal reviews.'],
+  ['How can analytics improve customer service?', 'By understanding call volumes, peak hours, conversation lengths, and communication patterns, businesses can make more informed decisions about customer service coverage and operational planning.'],
+  ['Is Ralvie AI Analytics suitable for small businesses?', 'Yes. Its centralized dashboard and visual reports help businesses understand communication activity without relying on complex manual reporting processes.'],
+];
+
+const hours = ['12a', '3a', '6a', '9a', '12p', '3p', '6p', '9p'];
+const volumeBars = [18, 26, 34, 62, 78, 100, 84, 52, 40, 30, 22, 14];
+const heat2026 = [['Jan', 13], ['Feb', 9], ['Mar', 3], ['Apr', 17], ['May', 14], ['Jun', 23], ['Jul', 11], ['Aug', 4], ['Sep', 7], ['Oct', 12], ['Nov', 12], ['Dec', 2]];
+const heat2025 = [['Jan', 0], ['Feb', 0], ['Mar', 0], ['Apr', 0], ['May', 0], ['Jun', 0], ['Jul', 126], ['Aug', 178], ['Sep', 47], ['Oct', 87], ['Nov', 56], ['Dec', 6]];
+const heatLevel = (n: number) => (n === 0 ? 0 : n < 15 ? 1 : n < 60 ? 2 : n < 120 ? 3 : 4);
+const trendPoints = [0, 0, 0, 0, 126, 178, 47, 87, 56, 6, 13, 9, 3, 17, 14, 23, 11, 4, 7, 12, 12, 2];
+const trendMax = 180;
+const trendLine = trendPoints.map((v, i) => `${(i / (trendPoints.length - 1)) * 100},${100 - (v / trendMax) * 92}`).join(' ');
+
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+
+<Layout title={title} description={description}>
+  <Header title="Ralvie AI" theme="light" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+
+  <main class="analytics-page">
+    <section class="analytics-hero">
+      <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="container-page hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><Icon name="chart-bar" /> AI Dashboard &amp; Analytics</span>
+          <h1>Every Conversation. Every Insight. <em>Better Business Decisions.</em></h1>
+          <p>Understand how customers connect with your business through intelligent dashboards, detailed call analytics, customer insights, and historical performance trends — all within Ralvie AI Frontdesk.</p>
+          <div class="actions"><a class="btn-primary" href="https://app.frontdesk.ralvie.ai/client-trial" target="_blank" rel="noopener noreferrer">Start free trial <Icon name="arrow-right" /></a><a class="btn-secondary" href="/book-demo"><Icon name="calendar" /> Book a demo</a></div>
+          <p class="hero-note">Understand more. Respond better. Make smarter decisions.</p>
+        </div>
+        <div class="dash-preview" aria-label="Analytics dashboard preview">
+          <div class="dash-tabs"><b>Overview</b><span>Call Analytics</span><span>Customer Insights</span></div>
+          <div class="kpi-row"><div><small>Total calls</small><b>2</b></div><div><small>Avg call duration</small><b>0m 42s</b></div><div><small>Unique callers</small><b>1</b></div></div>
+          <div class="chart-card"><header><b>Call volume</b><small>Calls received in the selected range</small></header><div class="bars">{volumeBars.map((h, i) => <i style={`--h:${h}%`} class:list={[i === 5 && 'hot']}></i>)}</div></div>
+          <div class="chart-card"><header><b>Peak hours</b><small>Busiest hours across all days</small></header><div class="bars short">{[0, 0, 4, 22, 38, 100, 46, 70].map((h) => <i style={`--h:${Math.max(h, 3)}%`}></i>)}</div><div class="axis">{hours.map((h) => <span>{h}</span>)}</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section problem"><div class="container-page narrow center"><span class="eyebrow">Move beyond guesswork</span><h2>Your customer conversations tell a story. <em>Are you listening?</em></h2><p class="lead">Every customer interaction generates valuable information. But without organized analytics, understanding communication patterns and customer demand can be challenging. Ralvie AI Dashboard &amp; Analytics transforms everyday call activity into meaningful insights, helping your business understand when customers reach out, how frequently they connect, and how long conversations last.</p><p class="ecosystem-note">Less guesswork. More clarity. Better-informed decisions.</p></div></section>
+
+    <section class="section features capabilities-section"><div class="container-page"><div class="section-head"><span class="eyebrow">Intelligence behind every interaction</span><h2>Understand What’s Happening <em>Across Your Frontdesk.</em></h2></div><div class="feature-grid">{capabilities.map(([icon, name, copy]) => <article><span><Icon name={icon} /></span><h3>{name}</h3><p>{copy}</p></article>)}</div></div></section>
+
+    <section class="section showcase"><div class="container-page"><div class="section-head"><span class="eyebrow">Your business at a glance</span><h2>See the Bigger Picture. <em>Explore the Details.</em></h2><p>Bring your most important communication metrics together in one intuitive dashboard.</p></div><div class="perspective-grid">{perspectives.map(([icon, name, copy], i) => <article class:list={[i === 0 && 'active']}><span><Icon name={icon} /></span><h3>{name}</h3><p>{copy}</p></article>)}</div></div></section>
+
+    <section class="section features"><div class="container-page"><div class="section-head"><span class="eyebrow">Built for data-driven operations</span><h2>All the Insights You Need to Understand <em>Your Customer Communications.</em></h2><p>Turn communication data into clear, accessible information that supports everyday business decisions.</p></div><div class="feature-grid">{features.map(([icon, name, copy]) => <article><span><Icon name={icon} /></span><h3>{name}</h3><p>{copy}</p></article>)}</div></div></section>
+
+    <section class="section workflow"><div class="container-page"><div class="section-head center"><span class="eyebrow">Understand every call pattern</span><h2>Know When, How Often, and <em>How Long Customers Connect.</em></h2><p>Get detailed visibility into customer communication patterns without manually reviewing individual call records.</p></div><div class="workflow-grid">{callPerformance.map(([icon, number, name, copy]) => <article><span class="workflow-icon"><Icon name={icon} /></span><small>{number}</small><h3>{name}</h3><p>{copy}</p></article>)}</div><p class="workflow-note">From individual reporting periods to long-term trends, see how your customer communication evolves.</p></div></section>
+
+    <section class="section insights"><div class="container-page"><div class="section-head"><span class="eyebrow">Know your customers better</span><h2>Go Beyond Call Numbers. <em>Understand Customer Engagement.</em></h2><p>Your customers’ communication activity can reveal valuable insights about how they interact with your business.</p></div><div class="quad-grid">{customerInsights.map(([icon, name, copy]) => <article><span><Icon name={icon} /></span><h3>{name}</h3><p>{copy}</p></article>)}</div><p class="showcase-note">Use communication insights to improve customer engagement strategies and create more responsive service experiences.</p></div></section>
+
+    <section class="section visibility"><div class="container-page split align-center"><div class="heat-demo"><div class="trend-card"><header><b>Monthly call trends</b><small>Call volume over time</small></header><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="trendFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2fbf8f" stop-opacity=".35" /><stop offset="1" stop-color="#2fbf8f" stop-opacity="0" /></linearGradient></defs><polygon points={`0,100 ${trendLine} 100,100`} fill="url(#trendFill)" /><polyline points={trendLine} fill="none" stroke="#22b882" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round" /></svg></div><div class="heatmap"><b>Yearly activity overview <small>Click a cell to drill down</small></b>{[['2026', heat2026], ['2025', heat2025]].map(([year, cells]) => <div class="heat-row"><em>{year}</em><div>{(cells as [string, number][]).map(([month, n]) => <span class={`l${heatLevel(n)}`}>{month}<small>{n || ''}</small></span>)}</div></div>)}</div></div><div><span class="eyebrow">See how your business communication evolves</span><h2>Spot Patterns That <em>Everyday Reports Can Miss.</em></h2><p class="lead">Understand customer communication beyond individual calls with historical trends and interactive activity heatmaps.</p><ul class="checks">{trends.map(([name, copy]) => <li><Icon name="check" /><span><b>{name}</b> {copy}</span></li>)}</ul><p class="ecosystem-note">Understand the past. Improve the present. Prepare for what’s next.</p></div></div></section>
+
+    <section class="section sms"><div class="container-page"><div class="section-head"><span class="eyebrow">Measure engagement beyond the call</span><h2>Know What Happens <em>After You Share a Link.</em></h2><p>Customer conversations often continue beyond the initial phone call. Whether you’re sharing product information, booking pages, support resources, or promotional content, understanding link engagement can help improve your communication strategy. With Ralvie AI Analytics, track clicks on shortened URLs sent through configured texting workflows.</p></div><div class="feature-grid three">{smsSteps.map(([icon, name, copy]) => <article><span><Icon name={icon} /></span><h3>{name}</h3><p>{copy}</p></article>)}</div></div></section>
+
+    <section class="section benefits"><div class="container-page"><div class="section-head"><span class="eyebrow">Turn information into better operations</span><h2>Smarter Insights Lead to <em>Smarter Decisions.</em></h2></div><div class="benefit-grid">{benefits.map(([name, copy], i) => <article><small>{String(i + 1).padStart(2, '0')}</small><h3>{name}</h3><p>{copy}</p></article>)}</div></div></section>
+
+    <section class="section editorial-replacement"><div class="container-page split align-center"><div class="editorial-copy"><span class="eyebrow">Intelligence behind every interaction</span><h2>Understand What’s Happening <em>Across Your Frontdesk.</em></h2><p>Start with a clear communication overview, then move naturally into call performance, customer engagement, and historical trends. Ralvie AI brings the information usually scattered across call logs and reports into one calm, readable workspace.</p><p>Monitor total activity, average conversation length, distinct callers, busy periods, and engagement with shared links. Date filters and exports make it simple to focus on the questions that matter for a team review or an operational decision.</p></div><div class="code-analytics-visual" aria-label="Call analytics visual"><div class="code-kpis"><span><small>Total calls</small><b>2,847</b></span><span><small>Avg duration</small><b>1m 24s</b></span><span><small>Unique callers</small><b>1,169</b></span></div><div class="code-chart-grid"><div><b>Call duration</b><div class="line-chart"><i></i><i></i><i></i><i></i><i></i><i></i></div><small>0–30s &nbsp;&nbsp; 30s–1m &nbsp;&nbsp; 1–2m &nbsp;&nbsp; 2–3m</small></div><div><b>Peak hours</b><div class="bar-chart"><i></i><i></i><i></i><i></i><i></i></div><small>Mon &nbsp; Tue &nbsp; Wed &nbsp; Thu &nbsp; Fri</small></div></div></div></div></section>
+
+    <section class="section comparison"><div class="container-page"><div class="section-head"><span class="eyebrow">A more intelligent approach to reporting</span><h2>From Disconnected Data <em>to Meaningful Insights.</em></h2><p>Traditional reporting often requires businesses to collect, organize, and interpret communication data manually. Ralvie AI brings these insights into a dedicated analytics workspace.</p></div><div class="compare-table"><div class="compare-head"><b>Traditional reporting</b><b>Ralvie AI Dashboard &amp; Analytics</b></div>{comparison.map(([oldWay, newWay]) => <div><span><Icon name="x-mark" />{oldWay}</span><b><Icon name="check" />{newWay}</b></div>)}</div></div></section>
+
+    <section class="section industries"><div class="container-page"><div class="section-head center"><span class="eyebrow">Intelligence for every customer-driven business</span><h2>Better Visibility. <em>Across Every Industry.</em></h2></div><div class="industry-grid">{industries.map(([icon, name, copy]) => <article><span><Icon name={icon} /></span><h3>{name}</h3><p>{copy}</p></article>)}</div></div></section>
+
+    <OtherFrontdeskFeatures current="reporting" />
+
+    <section class="section faq"><div class="container-page faq-grid"><div class="faq-column faq-column-left"><div><span class="eyebrow">Everything you need to know</span><h2>Questions About <em>Dashboard &amp; Analytics.</em></h2><p class="lead">See how Ralvie AI Analytics can bring clarity to your customer communications.</p><a class="text-link" href="/book-demo">Talk to our team <Icon name="arrow-right" /></a></div><div class="faq-list">{faqs.slice(0, 4).map(([question, answer], index) => <details open={index === 0}><summary>{question}<span>+</span></summary><p>{answer}</p></details>)}</div></div><div class="faq-column"><div class="faq-list">{faqs.slice(4).map(([question, answer]) => <details><summary>{question}<span>+</span></summary><p>{answer}</p></details>)}</div></div></div></section>
+
+    <section class="final"><div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div><div class="container-page"><span class="eyebrow">Make every insight count</span><h2>Better Conversations Start With <em>Better Insights.</em></h2><p>Understand your customers, monitor communication activity, and make more informed business decisions with Ralvie AI Frontdesk.</p><div class="actions"><a class="btn-primary" href="https://app.frontdesk.ralvie.ai/client-trial" target="_blank" rel="noopener noreferrer">Start free trial <Icon name="arrow-right" /></a><a class="btn-secondary" href="/book-demo"><Icon name="calendar" /> Book a demo</a></div><small>Measure smarter. Understand deeper. Perform better.</small></div></section>
+  </main>
+  <Footer theme="light" />
+</Layout>
+
+<style>
+  .analytics-page{--ink:#172044;--muted:#5d6989;--line:#dce4fb;--blue:#4e68ed;--purple:#8168e8;background:#fbfcff;color:var(--ink);overflow:hidden}.container-page{width:min(1180px,calc(100% - 3rem));margin:auto}.section{padding:7rem 0}.hero-grid,.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5rem;align-items:center}.analytics-hero{position:relative;padding:calc(var(--header-height) + 4.5rem) 0 5.5rem;background:linear-gradient(145deg,#f5f8ff 0%,#fdfcff 55%,#f9f6ff 100%);isolation:isolate}.mesh{position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none}.mesh i{position:absolute;border-radius:50%;filter:blur(65px);opacity:.5}.mesh i:nth-child(1){width:32rem;height:32rem;left:-11rem;top:-8rem;background:#8db7ff}.mesh i:nth-child(2){width:30rem;height:30rem;right:-7rem;top:7rem;background:#cfadff}.mesh i:nth-child(3){width:26rem;height:26rem;left:40%;bottom:-18rem;background:#7eddec}.eyebrow{display:inline-flex;align-items:center;gap:.45rem;padding:.48rem .85rem;border:1px solid #cad5ff;border-radius:999px;background:#fff9;color:#5263bd;font-size:.68rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;box-shadow:0 7px 22px #6572c412}.eyebrow svg{width:14px}.hero-copy h1,.section h2,.final h2{max-width:700px;margin:1.25rem 0;font-size:clamp(3rem,5.1vw,5rem);line-height:1.03;letter-spacing:-.06em}.hero-copy h1 em,.section h2 em,.final h2 em{font-style:normal;background:linear-gradient(100deg,#526ff2,#8a62e8 60%,#36a6d4);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-copy>p{max-width:620px;color:var(--muted);font-size:1.1rem;line-height:1.72}.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}.btn-primary,.btn-secondary{display:inline-flex;align-items:center;gap:.55rem;padding:.9rem 1.2rem;border-radius:12px;font-weight:750;transition:transform .2s,box-shadow .2s}.btn-primary{background:linear-gradient(135deg,#4969ef,#8062e8);box-shadow:0 14px 28px #6670d544;color:#fff}.btn-secondary{border:1px solid #d6ddf1;background:#fff;color:#273255}.btn-primary:hover,.btn-secondary:hover{transform:translateY(-2px);box-shadow:0 16px 30px #6670d535}.actions svg{width:17px}.hero-note{margin-top:1.35rem;color:#526183!important;font-size:.82rem!important;font-weight:700}.hero-points{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:1rem;color:#46547a;font-size:.76rem;font-weight:700}.hero-points span{display:flex;align-items:center;gap:.35rem}.hero-points svg{width:15px;color:#5571ed}.board-preview{overflow:hidden;border:1px solid #d8e0f5;border-radius:24px;background:#fff;box-shadow:0 30px 75px #36447a23}.board-preview>header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.15rem;border-bottom:1px solid #e7ebf7}.board-preview header>div{display:flex;align-items:center;gap:.6rem}.brand-dot{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#4a70ee,#925ce4);color:#fff;font-weight:900}.board-preview b,.board-preview small{display:block}.board-preview small{margin-top:.1rem;color:#7b87a5;font-size:.62rem}.board-preview button{display:flex;align-items:center;gap:.3rem;padding:.55rem .72rem;border:0;border-radius:8px;background:#526eef;color:#fff;font:700 .68rem var(--font-sans)}.board-preview button svg{width:14px}.board-tabs{display:flex;gap:.3rem;overflow:auto;padding:.75rem 1rem;border-bottom:1px solid #edf0f8;color:#7b87a5;font-size:.62rem;white-space:nowrap}.board-tabs>*{padding:.45rem .52rem;border-radius:7px}.board-tabs b{background:#eef1ff;color:#4e65d7}.board-columns{display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:.65rem;padding:.8rem;background:#f7f9fe;overflow:auto}.board-columns section{min-height:270px;padding:.65rem;border:1px solid #e3e8f4;border-radius:12px;background:#f0f4fb}.board-columns h3{display:flex;align-items:center;gap:.4rem;margin:0 0 .55rem;font-size:.73rem}.board-columns h3 small{margin-left:auto;font-size:.65rem}.board-columns h3 i{width:8px;height:8px;border-radius:50%}.blue{background:#5282f1}.orange{background:#f59d18}.green{background:#22b882}.board-columns article{padding:.75rem;margin-top:.48rem;border:1px solid #e7eaf4;border-radius:10px;background:#fff;box-shadow:0 4px 12px #7884aa0c}.board-columns article>b{font-size:.62rem;line-height:1.25}.board-columns p{display:flex;align-items:center;gap:.25rem;margin:.5rem 0;color:#71809d;font-size:.55rem}.board-columns p svg{width:11px}.board-columns footer{display:flex;justify-content:space-between;gap:.25rem;color:#8893ab;font-size:.52rem}.board-columns footer span{padding:.2rem .32rem;border-radius:4px;background:#edf2ff;color:#5175e6}.board-columns footer .violet{background:#f1eaff;color:#825feb}.board-columns footer .orange-bg{background:#fff2dc;color:#d88910}.board-columns footer .green-bg{background:#e3f8ef;color:#1b9d70}.center{text-align:center}.narrow{max-width:780px}.problem{background:#fff}.section h2{font-size:clamp(2.45rem,4vw,4rem)}.lead,.section-head p{color:var(--muted);font-size:1.04rem;line-height:1.75}.problem p:not(.lead){color:#6b7590;line-height:1.75}.showcase{background:linear-gradient(180deg,#fbfcff,#f5f8ff)}.section-head{max-width:780px;margin-bottom:3rem}.conversation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.conversation,.ticket-detail{padding:1.1rem;border:1px solid #dfe6f8;border-radius:18px;background:#fff;box-shadow:0 14px 35px #59668a0b}.conversation.active{border-color:#abbaff;box-shadow:0 18px 45px #6575d51b}.conversation header,.ticket-detail header{display:flex;align-items:center;gap:.65rem}.conversation header>span,.ticket-icon{display:grid;place-items:center;width:35px;height:35px;border-radius:10px;background:#eef1ff;color:#5d70e9}.conversation header svg,.ticket-icon svg{width:18px}.conversation header small,.ticket-detail header small{color:#8490aa;font-size:.62rem}.conversation h3,.ticket-detail h3{margin:.1rem 0;font-size:.83rem}.conversation header>b{margin-left:auto;color:#9ca7bc;font-size:.7rem}.message{width:90%;padding:.65rem .75rem;margin-top:.75rem;border-radius:10px;font-size:.69rem;line-height:1.45}.message.customer{background:#f2f5fb;color:#51607c}.message.ai{margin-left:auto;background:#ecedff;color:#5756ba}.conversation footer{display:flex;align-items:center;gap:.25rem;margin-top:.7rem;color:#3b9a78;font-size:.63rem;font-weight:700}.conversation footer svg{width:14px}.ticket-detail{grid-row:span 3;padding:1.4rem;background:linear-gradient(145deg,#fff,#fbfaff)}.ticket-detail .open{margin-left:auto;padding:.35rem .5rem;border-radius:6px;background:#eaf1ff;color:#4876e7;font-size:.64rem}.ticket-detail dl{display:grid;gap:.9rem;margin:1.3rem 0}.ticket-detail dl div{display:flex;justify-content:space-between;gap:.7rem;padding-bottom:.65rem;border-bottom:1px solid #edf0f7;font-size:.72rem}.ticket-detail dt{color:#8691a9}.ticket-detail dd{margin:0;color:#293858;font-weight:700;text-align:right}.team-avatar{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#e8d6ff;color:#794ac0;font-size:.55rem}.ticket-detail>footer{display:flex;gap:.4rem;padding:.7rem;border-radius:9px;background:#f2f4ff;color:#6170ca;font-size:.65rem}.ticket-detail>footer svg{width:15px}.workflow{background:#151d4c;color:#f4f6ff}.workflow .section-head p{color:#bec8e8}.workflow .eyebrow{border-color:#6675bd;background:#ffffff11;color:#c6d3ff}.workflow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;border:1px solid #4c5b91;border-radius:18px;overflow:hidden;background:#4c5b91}.workflow-grid article{position:relative;min-height:245px;padding:1.5rem;background:linear-gradient(145deg,#202a61,#151d4c)}.workflow-icon{display:grid;place-items:center;width:46px;height:46px;border:1px solid #7789e9;border-radius:13px;background:#ffffff12;color:#c6d1ff}.workflow-icon svg{width:22px}.workflow-grid small{display:block;margin-top:2rem;color:#93a1d6;font-weight:800}.workflow-grid h3{margin:.4rem 0;font-size:1.05rem}.workflow-grid p{color:#aeb9db;font-size:.8rem;line-height:1.6}.features{background:#fff}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}.feature-grid article{min-height:190px;padding:1.35rem;border:1px solid #e0e6f4;border-radius:16px;background:linear-gradient(150deg,#fff,#fbfcff);transition:transform .2s,box-shadow .2s}.feature-grid article:hover{transform:translateY(-4px);box-shadow:0 18px 30px #46507c14}.feature-grid span,.industry-grid span{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#e9efff,#f2eaff);color:#576ce2}.feature-grid svg,.industry-grid svg{width:19px}.feature-grid h3,.industry-grid h3{margin:1.1rem 0 .45rem;font-size:.93rem}.feature-grid p,.industry-grid p{margin:0;color:#6e7993;font-size:.75rem;line-height:1.65}.sources{background:linear-gradient(135deg,#f3f8ff,#faf4ff)}.source-list{display:grid;gap:.55rem}.source-list article{display:flex;align-items:center;gap:.75rem;padding:.8rem;border:1px solid #dfe6f6;border-radius:12px;background:#fff9}.source-list article>span{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#edf0ff;color:#5d6ee1}.source-list span svg{width:16px}.source-list h3{margin:0;font-size:.77rem}.source-list p{margin:.2rem 0 0;color:#78839b;font-size:.65rem}.source-list>article>svg{width:16px;margin-left:auto;color:#8d98b2}.visibility{background:#fff}.align-center{align-items:center}.visibility-demo{overflow:hidden;border:1px solid #dce3f5;border-radius:20px;background:#f9fbff;box-shadow:0 22px 52px #53618416}.view-toggle{display:flex;gap:.45rem;padding:1rem;border-bottom:1px solid #e5eaf6;font-size:.72rem}.view-toggle>*{display:flex;align-items:center;gap:.35rem;padding:.42rem .58rem;border-radius:7px}.view-toggle b{background:#ebefff;color:#526ae3}.view-toggle svg{width:15px}.mini-board{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;padding:1rem}.mini-board div{min-height:150px;padding:.65rem;border:1px solid #dfe6f5;border-radius:10px;background:#f1f5fb}.mini-board small{display:block;color:#74809a;font-size:.6rem}.mini-board b{display:block;margin:.25rem 0 1rem;font-size:1.1rem}.mini-board i{display:block;height:29px;margin-top:.4rem;border-radius:6px;background:#fff;box-shadow:0 2px 5px #4d60880b}.visibility-demo footer{display:flex;justify-content:space-between;padding:.8rem 1rem;border-top:1px solid #e5eaf6;color:#67748f;font-size:.63rem}.visibility-demo footer span{display:flex;gap:.3rem;align-items:center}.visibility-demo footer i{width:7px;height:7px;border-radius:50%;background:#24b987}.checks{display:grid;gap:.8rem;padding:0;margin:1.7rem 0;list-style:none}.checks li{display:flex;gap:.65rem;color:#65708a;font-size:.82rem;line-height:1.5}.checks svg{flex:0 0 auto;width:18px;color:#5471e8}.checks b{display:block;color:#273556}.benefits{background:#f8f9ff}.benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.benefit-grid article{padding:1.4rem 0;border-top:1px solid #dce3f2}.benefit-grid small{color:#7787df;font-weight:800}.benefit-grid h3{margin:.85rem 0 .45rem;font-size:.96rem}.benefit-grid p{margin:0;color:#6e7891;font-size:.78rem;line-height:1.65}.comparison{background:#fff}.compare-table{overflow:hidden;border:1px solid #dde4f3;border-radius:18px}.compare-head,.compare-table>div:not(.compare-head){display:grid;grid-template-columns:1fr 1fr}.compare-head{background:#f4f6fd}.compare-head b{padding:1rem 1.25rem;font-size:.78rem}.compare-head b+ b{border-left:1px solid #dde4f3;color:#536be3}.compare-table>div:not(.compare-head)>*{display:flex;align-items:center;gap:.45rem;padding:.85rem 1.25rem;border-top:1px solid #e5eaf5;color:#76819a;font-size:.76rem}.compare-table>div:not(.compare-head)>b{border-left:1px solid #e5eaf5;color:#33446d}.compare-table svg{width:16px}.compare-table span svg{color:#c0c8da}.compare-table b svg{color:#4f70e9}.industries{background:linear-gradient(160deg,#f4f9ff,#fbf7ff)}.industry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.industry-grid article{padding:1.4rem;border:1px solid #e0e5f4;border-radius:16px;background:#ffffffb5}.ecosystem{background:#151d4c;color:#f7f8ff}.ecosystem .section-head{margin-inline:auto}.ecosystem .section-head p{color:#bec7e2}.ecosystem .eyebrow{border-color:#6271b4;background:#ffffff10;color:#c4ceff}.ecosystem-line{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:3.5rem;text-align:center}.ecosystem-line span,.ecosystem-line strong{display:grid;place-items:center;width:120px;height:78px;border:1px solid #53629a;border-radius:14px;background:#222c63;color:#bdc8eb;font-size:.72rem;line-height:1.5}.ecosystem-line strong{border-color:#8094ff;background:linear-gradient(135deg,#536eea,#865fe4);color:#fff}.ecosystem-line strong svg{width:20px;margin-bottom:.25rem}.ecosystem-line i{width:30px;height:1px;background:#6878b9}.ecosystem-copy{text-align:center;color:#bdc7e5;font-size:.84rem;margin-top:2rem}.faq{background:#fff}.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:6rem}.faq-column-left .faq-list{margin-top:2rem}.faq-grid .text-link{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.2rem;color:#536be1;font-size:.85rem;font-weight:750}.text-link svg{width:17px}.faq details{border-bottom:1px solid #e0e5f0}.faq summary{display:flex;justify-content:space-between;gap:1rem;padding:1.1rem 0;cursor:pointer;color:#253454;font-size:.92rem;font-weight:750;list-style:none}.faq summary span{font-size:1.25rem;color:#6579e6}.faq details p{max-width:650px;margin:0 0 1.1rem;color:#6c7891;font-size:.82rem;line-height:1.7}.final{position:relative;z-index:0;overflow:hidden;padding:7rem 0;text-align:center;background:linear-gradient(135deg,#eff6ff,#f5edff)}.final .container-page{max-width:790px}.final h2{margin-inline:auto}.final p{color:#64708c;line-height:1.7}.final .actions{justify-content:center}.final small{display:block;margin-top:1.2rem;color:#6d7895;font-weight:700}
+  @media(max-width:980px){.hero-grid,.split,.faq-grid{gap:3rem}.analytics-hero{padding-top:calc(var(--header-height) + 3rem)}.workflow-grid{grid-template-columns:repeat(2,1fr)}.feature-grid,.benefit-grid,.industry-grid{grid-template-columns:repeat(2,1fr)}.ecosystem-line{flex-wrap:wrap}.ecosystem-line i{display:none}}@media(max-width:680px){.container-page{width:min(100% - 2rem,1180px)}.section{padding:4.75rem 0}.hero-grid,.split,.faq-grid{grid-template-columns:1fr;gap:2.5rem}.hero-copy h1{font-size:clamp(2.6rem,12vw,4rem)}.board-preview{margin-inline:-.25rem}.conversation-grid{grid-template-columns:1fr}.ticket-detail{grid-row:auto}.workflow-grid,.feature-grid,.benefit-grid,.industry-grid{grid-template-columns:1fr}.workflow-grid article{min-height:0}.compare-head,.compare-table>div:not(.compare-head){grid-template-columns:1fr}.compare-head b+ b,.compare-table>div:not(.compare-head)>b{border-left:0}.compare-head b+ b{border-top:1px solid #dde4f3}.compare-table>div:not(.compare-head)>b{border-top:1px solid #e5eaf5}.compare-table>div:not(.compare-head)>*{padding:.75rem}.mini-board{overflow:auto}.mini-board div{min-width:105px}.ecosystem-line{display:grid;grid-template-columns:repeat(2,1fr)}.ecosystem-line span,.ecosystem-line strong{width:100%}.actions>a{width:100%;justify-content:center}.hero-points{display:grid;grid-template-columns:1fr}.section h2{font-size:clamp(2.25rem,10vw,3.25rem)}}
+  /* Keep the Analytics hero aligned with the shared Frontdesk page shell. */
+  .analytics-page .container-page {
+    width: min(100%, var(--container-page));
+    max-width: var(--container-page);
+    margin-inline: auto;
+    padding-inline: var(--spacing-margin-mobile);
+  }
+  .analytics-page .analytics-hero {
+    padding-top: calc(var(--header-height) + 1.5rem);
+  }
+  @media (min-width: 1024px) {
+    .analytics-page .container-page { padding-inline: var(--spacing-gutter); }
+  }
+  @media (max-width: 980px) {
+    .analytics-page .analytics-hero { padding-top: calc(var(--header-height) + 1.5rem); }
+  }
+  .analytics-page .center h2 { margin-inline: auto; }
+  .analytics-page .conversation:nth-of-type(1) {
+    border-color: #c7d8ff;
+    background: #fff;
+  }
+  .analytics-page .conversation:nth-of-type(2) {
+    border-color: #e0cef9;
+    background: #fff;
+  }
+  .analytics-page .conversation:nth-of-type(3) {
+    border-color: #cceae5;
+    background: #fff;
+  }
+  .analytics-page .conversation:nth-of-type(4) {
+    border-color: #f1d8c0;
+    background: #fff;
+  }
+  .analytics-page .ticket-detail {
+    border-color: #f1d8c0;
+    background: #fff;
+  }
+  .analytics-page .conversation,
+  .analytics-page .ticket-detail {
+    border-width: 1.5px;
+  }
+  .analytics-page .message small {
+    display: block;
+    margin-bottom: .28rem;
+    color: #7b86a1;
+    font-size: .56rem;
+    font-weight: 800;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+  .analytics-page .message.ai small { color: #6668c9; }
+  .analytics-page .form-preview {
+    display: grid;
+    gap: .45rem;
+    margin-top: .75rem;
+    padding: .7rem;
+    border: 1px solid #e2e8f4;
+    border-radius: 10px;
+    background: #f8faff;
+  }
+  .analytics-page .form-preview div {
+    display: grid;
+    gap: .16rem;
+    padding: .38rem .5rem;
+    border-radius: 6px;
+    background: #fff;
+  }
+  .analytics-page .form-preview small { color: #8994ac; font-size: .54rem; font-weight: 750; text-transform: uppercase; letter-spacing: .045em; }
+  .analytics-page .form-preview b { color: #52607c; font-size: .65rem; font-weight: 650; }
+  .analytics-page .voice-request { display: flex; gap: .65rem; align-items: center; margin-top: .75rem; padding: .75rem; border: 1px solid #e2e6f5; border-radius: 10px; background: #f8f9ff; }
+  .analytics-page .voice-play { display: grid; flex: 0 0 auto; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #5e75ed, #8763e6); color: #fff; }
+  .analytics-page .voice-play svg { width: 14px; }
+  .analytics-page .voice-request small,.analytics-page .voice-request b { display: block; }
+  .analytics-page .voice-request small { color: #8791a9; font-size: .55rem; }
+  .analytics-page .voice-request b { margin-top: .22rem; color: #53617d; font-size: .66rem; font-weight: 600; line-height: 1.4; }
+  .analytics-page .voice-request i { display: flex; gap: 2px; align-items: center; height: 13px; margin-top: .35rem; }
+  .analytics-page .voice-request em { display: block; width: 2px; height: var(--bar); border-radius: 3px; background: #8a79e8; }
+  .analytics-page .voice-capture { display: flex; align-items: center; gap: .35rem; margin: .55rem 0 0 2.85rem; color: #626bc3; font-size: .6rem; line-height: 1.4; }
+  .analytics-page .voice-capture svg { width: 13px; }
+  .analytics-page .workflow {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 8% 16%, rgba(100, 131, 255, .34), transparent 30%),
+      radial-gradient(circle at 91% 86%, rgba(166, 89, 238, .28), transparent 34%),
+      linear-gradient(135deg, #101941, #18245a 54%, #111944);
+  }
+  .analytics-page .workflow::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-image: linear-gradient(rgba(181, 195, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(181, 195, 255, .05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    content: '';
+    mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  }
+  .analytics-page .workflow-grid {
+    gap: .9rem;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+    background: transparent;
+  }
+  .analytics-page .workflow-grid article {
+    min-height: 276px;
+    overflow: hidden;
+    border: 1px solid rgba(181, 195, 255, .22);
+    border-radius: 20px;
+    background: linear-gradient(145deg, rgba(43, 58, 123, .78), rgba(20, 30, 75, .86));
+    box-shadow: inset 0 1px rgba(255, 255, 255, .12), 0 20px 42px rgba(3, 8, 35, .22);
+    backdrop-filter: blur(18px);
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .analytics-page .workflow-grid article:hover { transform: translateY(-6px); border-color: rgba(194, 207, 255, .58); box-shadow: inset 0 1px rgba(255, 255, 255, .2), 0 28px 52px rgba(3, 8, 35, .32); }
+  .analytics-page .workflow-icon {
+    position: relative;
+    z-index: 1;
+    border-color: rgba(195, 207, 255, .46);
+    background: linear-gradient(145deg, rgba(150, 173, 255, .34), rgba(116, 89, 225, .28));
+    box-shadow: inset 0 1px rgba(255, 255, 255, .22), 0 12px 25px rgba(5, 10, 43, .24);
+  }
+  .analytics-page .workflow-grid small { position: relative; z-index: 1; color: #aebdff; }
+  .analytics-page .workflow-grid h3 { position: relative; z-index: 1; color: #f3f5ff; }
+  .analytics-page .workflow-grid p { position: relative; z-index: 1; color: #c0caeb; }
+  .analytics-page .visibility {
+    background: linear-gradient(135deg, #f3f8ff, #faf4ff);
+  }
+  .analytics-page .visibility .visibility-demo { order: 2; }
+  .analytics-page .visibility .visibility-demo + div { order: 1; }
+  .analytics-page .ecosystem {
+    position: relative;
+    overflow: hidden;
+    color: var(--ink);
+    background: #fff;
+  }
+  .analytics-page .ecosystem > .container-page { position: relative; z-index: 1; }
+  .analytics-page .ecosystem .eyebrow { border-color: #cad5ff; background: #ffffffa8; color: #5368d8; }
+  .analytics-page .ecosystem .ecosystem-copy { max-width: 610px; text-align: left; }
+  .analytics-page .ecosystem .ecosystem-copy h2 { margin: 1.2rem 0; color: var(--ink); }
+  .analytics-page .ecosystem .ecosystem-copy .lead { color: #63708e; }
+  .analytics-page .ecosystem-note { margin-top: 1.5rem; color: #4f61be; font-size: .88rem; font-weight: 750; }
+  .analytics-page .ecosystem-orbit {
+    position: relative;
+    width: min(100%, 500px);
+    aspect-ratio: 1;
+    justify-self: end;
+    border-radius: 50%;
+    background: transparent;
+  }
+  .analytics-page .orbit-ring { position: absolute; border: 1px solid rgba(103, 123, 224, .38); border-radius: 50%; box-shadow: none; filter: none; }
+  .analytics-page .ring-one { inset: 11%; }
+  .analytics-page .ring-two { inset: 28%; border-style: dashed; }
+  .analytics-page .orbit-core {
+    position: absolute;
+    top: 50%; left: 50%;
+    display: grid;
+    place-items: center;
+    width: 145px; height: 145px;
+    border: 1px solid rgba(255, 255, 255, .9);
+    border-radius: 50%;
+    background: linear-gradient(145deg, #526fea, #8b62e5);
+    box-shadow: 0 22px 48px rgba(78, 88, 198, .32), inset 0 1px rgba(255, 255, 255, .28);
+    color: #fff;
+    text-align: center;
+    transform: translate(-50%, -50%);
+  }
+  .analytics-page .orbit-core svg { width: 25px; }
+  .analytics-page .orbit-core b { margin-top: .25rem; font-size: .92rem; line-height: 1.15; }
+  .analytics-page .orbit-core small { opacity: .72; font-size: .55rem; letter-spacing: .08em; text-transform: uppercase; }
+  .analytics-page .orbit-node {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .55rem .7rem;
+    border: 1px solid rgba(177, 191, 245, .72);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .9);
+    box-shadow: 0 12px 26px rgba(74, 85, 164, .12), inset 0 1px #fff;
+    color: #3e4c7c;
+    font-size: .59rem;
+    font-weight: 750;
+    line-height: 1.25;
+  }
+  .analytics-page .orbit-node svg { width: 17px; color: #5b71e7; }
+  .analytics-page .node-phone { top: 5%; left: 50%; transform: translateX(-50%); }
+  .analytics-page .node-chat { top: 50%; right: -2%; transform: translateY(-50%); }
+  .analytics-page .node-forms { bottom: 5%; left: 50%; transform: translateX(-50%); }
+  .analytics-page .node-crm { top: 50%; left: -2%; transform: translateY(-50%); }
+  @media (max-width: 980px) {
+    .analytics-page .ecosystem-orbit { justify-self: center; }
+  }
+  @media (max-width: 520px) {
+    .analytics-page .ecosystem-orbit { width: 340px; }
+    .analytics-page .orbit-core { width: 112px; height: 112px; }
+    .analytics-page .orbit-node { padding: .42rem .5rem; font-size: .49rem; }
+    .analytics-page .orbit-node svg { width: 14px; }
+  }
+  .analytics-page .final {
+    isolation: isolate;
+    background: linear-gradient(135deg, #0e1235 0%, #10183c 50%, #0c1030 100%);
+    color: #fff;
+  }
+  .analytics-page .final::before {
+    content: '';
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    background: radial-gradient(circle at 50% 52%, rgba(74, 117, 184, .25), transparent 42%), linear-gradient(115deg, rgba(116, 84, 178, .2), transparent 34%);
+  }
+  .analytics-page .final .mesh i { filter: blur(85px); }
+  .analytics-page .final .mesh i:nth-child(1) { background: rgba(129, 89, 194, .35); }
+  .analytics-page .final .mesh i:nth-child(2) { background: rgba(55, 132, 191, .3); }
+  .analytics-page .final h2 { color: #fff; }
+  .analytics-page .final p { color: #b7c1df; }
+  .analytics-page .final small { color: #8f9bbc; }
+  .analytics-page .ecosystem .section-head p { color: var(--muted); }
+  /* Dashboard & Analytics additions */
+  .analytics-page .dash-preview { overflow: hidden; border: 1px solid #d8e0f5; border-radius: 24px; background: #fff; box-shadow: 0 30px 75px #36447a23; }
+  .analytics-page .dash-preview > header { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.15rem; border-bottom: 1px solid #e7ebf7; }
+  .analytics-page .dash-preview > header > div { display: flex; align-items: center; gap: .6rem; }
+  .analytics-page .dash-preview b, .analytics-page .dash-preview small { display: block; }
+  .analytics-page .dash-preview small { color: #7b87a5; font-size: .62rem; }
+  .analytics-page .dash-preview button { display: flex; align-items: center; gap: .3rem; padding: .55rem .72rem; border: 1px solid #d6ddf1; border-radius: 8px; background: #fff; color: #273255; font: 700 .68rem var(--font-sans); }
+  .analytics-page .dash-preview button svg { width: 14px; }
+  .analytics-page .dash-tabs { display: flex; gap: .3rem; padding: .75rem 1rem; border-bottom: 1px solid #edf0f8; color: #7b87a5; font-size: .62rem; }
+  .analytics-page .dash-tabs > * { padding: .45rem .6rem; border-radius: 7px; }
+  .analytics-page .dash-tabs b { background: #151d4c; color: #fff; }
+  .analytics-page .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; padding: .9rem 1rem 0; background: #f7f9fe; }
+  .analytics-page .kpi-row div { padding: .75rem; border: 1px solid #e3e8f4; border-radius: 12px; background: #fff; }
+  .analytics-page .kpi-row b { margin-top: .3rem; font-size: 1.25rem; letter-spacing: -.03em; }
+  .analytics-page .chart-card { margin: .6rem 1rem 0; padding: .85rem; border: 1px solid #e3e8f4; border-radius: 12px; background: #fff; }
+  .analytics-page .dash-preview { background: #f7f9fe; }
+  .analytics-page .dash-preview > header, .analytics-page .dash-tabs { background: #fff; }
+  .analytics-page .dash-preview > .chart-card:last-child { margin-bottom: 1rem; }
+  .analytics-page .chart-card header { display: flex; flex-direction: column; gap: .1rem; }
+  .analytics-page .chart-card header b { font-size: .72rem; }
+  .analytics-page .bars { display: flex; align-items: flex-end; gap: 6px; height: 96px; margin-top: .8rem; border-bottom: 1px solid #e3e8f4; }
+  .analytics-page .bars.short { height: 70px; }
+  .analytics-page .bars i { flex: 1; height: var(--h); border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #5b7cf0, #3550d4); opacity: .75; }
+  .analytics-page .bars i.hot { opacity: 1; }
+  .analytics-page .axis { display: flex; justify-content: space-between; margin-top: .3rem; color: #8893ab; font-size: .52rem; }
+  .analytics-page .perspective-grid, .analytics-page .quad-grid, .analytics-page .eco-grid { display: grid; gap: 1rem; }
+  .analytics-page .perspective-grid { grid-template-columns: repeat(3, 1fr); }
+  .analytics-page .quad-grid { grid-template-columns: repeat(4, 1fr); }
+  .analytics-page .perspective-grid article, .analytics-page .quad-grid article { padding: 1.6rem; border: 1.5px solid #dfe6f8; border-radius: 18px; background: #fff; box-shadow: 0 14px 35px #59668a0b; }
+  .analytics-page .perspective-grid article.active { border-color: #abbaff; box-shadow: 0 18px 45px #6575d51b; }
+  .analytics-page .perspective-grid span, .analytics-page .quad-grid span, .analytics-page .eco-grid span { display: grid; flex: 0 0 auto; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: linear-gradient(145deg, #e9efff, #f2eaff); color: #576ce2; }
+  .analytics-page .perspective-grid svg, .analytics-page .quad-grid svg, .analytics-page .eco-grid svg { width: 20px; }
+  .analytics-page .perspective-grid h3, .analytics-page .quad-grid h3 { margin: 1.1rem 0 .45rem; font-size: 1rem; }
+  .analytics-page .perspective-grid p, .analytics-page .quad-grid p { margin: 0; color: #6e7993; font-size: .8rem; line-height: 1.65; }
+  .analytics-page .showcase-note, .analytics-page .workflow-note { margin: 2.2rem 0 0; color: #4f61be; font-size: .92rem; font-weight: 750; }
+  .analytics-page .workflow-note { color: #aebdff; text-align: center; }
+  .analytics-page .insights { background: #fff; }
+  .analytics-page .feature-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .analytics-page .feature-grid.three article { min-height: 0; }
+  .analytics-page .sms { background: linear-gradient(135deg, #f3f8ff, #faf4ff); }
+  .analytics-page .sms .section-head { max-width: 1160px; margin-inline: auto; text-align: center; }
+  .analytics-page .benefits { background: #fff; }
+  .analytics-page .capabilities-section { background: #fff; }
+  .analytics-page .heat-demo { display: grid; gap: .8rem; }
+  .analytics-page .trend-card, .analytics-page .heatmap { padding: 1.2rem; border: 1px solid #dce3f5; border-radius: 20px; background: #fff; box-shadow: 0 22px 52px #53618416; }
+  .analytics-page .trend-card header b, .analytics-page .heatmap > b { display: block; font-size: .82rem; }
+  .analytics-page .trend-card small, .analytics-page .heatmap > b small { display: block; color: #7b87a5; font-size: .62rem; font-weight: 500; }
+  .analytics-page .trend-card svg { width: 100%; height: 150px; margin-top: .8rem; }
+  .analytics-page .heat-row { display: grid; grid-template-columns: 38px 1fr; gap: .5rem; align-items: center; margin-top: .7rem; }
+  .analytics-page .heat-row em { color: #5d6989; font-size: .66rem; font-style: normal; font-weight: 700; }
+  .analytics-page .heat-row > div { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+  .analytics-page .heat-row span { display: grid; place-items: center; align-content: center; min-height: 44px; border-radius: 7px; color: #2e3a6a; font-size: .54rem; font-weight: 800; }
+  .analytics-page .heat-row span small { color: inherit; font-size: .5rem; font-weight: 600; }
+  .analytics-page .heat-row .l0 { background: #f1f3f9; color: #9aa4bc; }
+  .analytics-page .heat-row .l1 { background: #dbe2ff; }
+  .analytics-page .heat-row .l2 { background: #aab9fb; }
+  .analytics-page .heat-row .l3 { background: #6f87ee; color: #fff; }
+  .analytics-page .heat-row .l4 { background: #3550d4; color: #fff; }
+  .analytics-page .eco-grid { grid-template-columns: repeat(3, 1fr); }
+  .analytics-page .eco-grid a { display: flex; gap: .9rem; align-items: flex-start; padding: 1.3rem; border: 1px solid #e0e5f4; border-radius: 16px; background: #fff; transition: transform .2s, box-shadow .2s; }
+  .analytics-page .eco-grid a:hover { transform: translateY(-4px); box-shadow: 0 18px 30px #46507c14; }
+  .analytics-page .eco-grid h3 { margin: 0 0 .35rem; font-size: .92rem; }
+  .analytics-page .eco-grid p { margin: 0; color: #6e7993; font-size: .76rem; line-height: 1.6; }
+  .analytics-page .ecosystem { background: linear-gradient(135deg, #f3f8ff, #faf4ff); }
+  .analytics-page .showcase-note.center { text-align: center; }
+  .analytics-page .problem .ecosystem-note { margin-top: 1.5rem; color: #4f61be; font-size: .95rem; font-weight: 750; }
+  .analytics-page .hero-points { max-width: 640px; }
+  @media (max-width: 980px) {
+    .analytics-page .perspective-grid, .analytics-page .feature-grid.three, .analytics-page .eco-grid { grid-template-columns: repeat(2, 1fr); }
+    .analytics-page .quad-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 680px) {
+    .analytics-page .perspective-grid, .analytics-page .quad-grid, .analytics-page .feature-grid.three, .analytics-page .eco-grid { grid-template-columns: 1fr; }
+    .analytics-page .heat-row span { min-height: 38px; font-size: .46rem; }
+    .analytics-page .heat-row > div { gap: 2px; }
+  }
+  /* Editorial analytics redesign */
+  .analytics-page .capabilities-section,
+  .analytics-page .features:not(.capabilities-section),
+  .analytics-page .workflow,
+  .analytics-page .insights,
+  .analytics-page .visibility { display: none; }
+  .analytics-page .code-analytics-visual { padding: 1.2rem; border: 1px solid #d8e0f5; border-radius: 22px; background: #f7f9fe; box-shadow: 0 26px 60px rgba(45, 61, 125, .16); }
+  .analytics-page .code-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: .65rem; }
+  .analytics-page .code-kpis span, .analytics-page .code-chart-grid > div { padding: .9rem; border: 1px solid #e0e6f4; border-radius: 12px; background: #fff; }
+  .analytics-page .code-kpis small, .analytics-page .code-chart-grid small { display: block; color: #7b87a5; font-size: .61rem; }
+  .analytics-page .code-kpis b { display: block; margin-top: .35rem; color: #172044; font-size: 1.15rem; }
+  .analytics-page .code-chart-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: .65rem; margin-top: .65rem; }
+  .analytics-page .code-chart-grid b { display: block; color: #243154; font-size: .75rem; }
+  .analytics-page .line-chart { display: flex; align-items: end; gap: .35rem; height: 105px; margin: .7rem 0 .35rem; border-bottom: 1px solid #dfe5f2; background: repeating-linear-gradient(to bottom, transparent 0 25px, #edf0f7 26px 27px); }
+  .analytics-page .line-chart i { width: 15%; border-radius: 6px 6px 0 0; background: linear-gradient(#4e68ed, #99a9ff); }
+  .analytics-page .line-chart i:nth-child(1) { height: 18%; }.analytics-page .line-chart i:nth-child(2) { height: 78%; }.analytics-page .line-chart i:nth-child(3) { height: 51%; }.analytics-page .line-chart i:nth-child(4) { height: 33%; }.analytics-page .line-chart i:nth-child(5) { height: 24%; }.analytics-page .line-chart i:nth-child(6) { height: 13%; }
+  .analytics-page .bar-chart { display: flex; align-items: end; justify-content: space-around; gap: .4rem; height: 105px; margin: .7rem 0 .35rem; border-bottom: 1px solid #dfe5f2; background: repeating-linear-gradient(to bottom, transparent 0 25px, #edf0f7 26px 27px); }
+  .analytics-page .bar-chart i { width: 14%; border-radius: 5px 5px 0 0; background: linear-gradient(#5e73f0, #9faeff); }.analytics-page .bar-chart i:nth-child(1) { height: 42%; }.analytics-page .bar-chart i:nth-child(2) { height: 57%; }.analytics-page .bar-chart i:nth-child(3) { height: 84%; }.analytics-page .bar-chart i:nth-child(4) { height: 62%; }.analytics-page .bar-chart i:nth-child(5) { height: 69%; }
+  .analytics-page .editorial-replacement { background: #fff; }
+  .analytics-page .editorial-copy { max-width: 570px; }
+  .analytics-page .editorial-copy h2 { margin: 1.2rem 0; }
+  .analytics-page .editorial-copy p,
+  .analytics-page .narrative-copy p { color: var(--muted); font-size: 1.03rem; line-height: 1.8; }
+  .analytics-page .editorial-copy p + p,
+  .analytics-page .narrative-copy p + p { margin-top: 1.2rem; }
+  .analytics-page .narrative { background: #f5f8ff; }
+  .analytics-page .narrative-soft { background: #fff; }
+  .analytics-page .narrative-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 7rem; align-items: start; }
+  .analytics-page .narrative-grid h2 { margin: 1.2rem 0 0; }
+  .analytics-page .industry-grid { display: block; }
+  .analytics-page .industry-grid article { display: none; }
+  .analytics-page .industries .section-head + .industry-grid::before { content: 'From hotels and clinics to real estate, retail, field services, and professional teams, analytics helps customer-driven businesses understand when people need them and make more informed decisions about coverage, service, and growth.'; display: block; max-width: 720px; margin: 0 auto; color: var(--muted); font-size: 1.03rem; line-height: 1.8; text-align: center; }
+  @media (max-width: 980px) {
+    .analytics-page .narrative-grid { gap: 3rem; }
+  }
+  @media (max-width: 680px) {
+    .analytics-page .narrative-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .analytics-page .code-kpis, .analytics-page .code-chart-grid { grid-template-columns: 1fr; }
+  }
+</style>
