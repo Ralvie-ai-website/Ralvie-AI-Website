@@ -1223,9 +1223,9 @@ const solutionItemIcon = (item: string, category: string) => {
   #site-header .mega-products-main .mega-product-pane .mega-head:hover {
     border: 1.5px solid transparent !important;
     background:
-      linear-gradient(#f9faff, #f9faff) padding-box,
+      linear-gradient(#ffffff, #ffffff) padding-box,
       linear-gradient(100deg, #b9a2ff 0%, #86a8ff 52%, #c0a2ff 100%) border-box !important;
-    box-shadow: 0 14px 30px rgba(55, 57, 137, 0.15) !important;
+    box-shadow: 0 5px 12px rgba(55, 57, 137, 0.26) !important;
     transform: none;
   }
   /* Solutions links hover: the same gradient outline. */
@@ -1288,6 +1288,13 @@ const solutionItemIcon = (item: string, category: string) => {
   /* Title card headings: larger than the rest of the menu. */
   #site-header .mega-products-main .mega-product-pane .mega-head h3 {
     font-size: 1.2rem !important;
+  }
+  /* Title card: a slight, tight drop shadow at rest. */
+  #site-header .mega-products-main .mega-product-pane .mega-head:not(:hover) {
+    background: linear-gradient(135deg, #f6f7ff, #f9f7ff) !important;
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 3px 8px rgba(55, 57, 137, 0.14) !important;
   }
   /* Title card arrow circle: soft drop shadow. */
   #site-header .mega-products-main .mega-product-pane .mega-head .mega-cta,
@@ -1358,6 +1365,97 @@ const solutionItemIcon = (item: string, category: string) => {
   #site-header:has(~ main:is(.phone-page, .chat-page, .email-page, .crm-page, .voice-page, .forms-page)) {
     background: transparent;
     border-bottom-color: transparent;
+  }
+
+  /* Frontdesk page: slightly brighter header text on the dark hero. */
+  #site-header:has(~ main.frontdesk-page) .nav-trigger {
+    color: #a8b2d1;
+  }
+
+  #site-header:has(~ main.frontdesk-page) .nav-trigger:hover,
+  #site-header:has(~ main.frontdesk-page) [data-dropdown-trigger][aria-expanded='true'] {
+    color: #fff;
+  }
+
+  /* (Repeated #site-header ids outrank the scoped menu rules above.)
+  Frontdesk page: the mega menus and the Resources / Sign in menus use dark glass
+     surfaces with a soft mesh gradient, to match the dark page. */
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .dropdown-panel {
+    border: 1px solid rgb(255 255 255 / 14%) !important;
+    background:
+      radial-gradient(circle at 10% 12%, rgb(124 92 240 / 14%), transparent 38%),
+      radial-gradient(circle at 92% 8%, rgb(45 149 235 / 12%), transparent 40%),
+      radial-gradient(circle at 60% 105%, rgb(38 190 200 / 8%), transparent 42%),
+      rgb(8 12 36 / 94%) !important;
+    box-shadow: 0 0 36px rgb(110 130 255 / 16%), 0 24px 48px -12px rgb(0 0 0 / 50%), inset 0 1px 0 rgb(255 255 255 / 12%) !important;
+    backdrop-filter: blur(28px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(150%) !important;
+  }
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-products-main .mega-product-pane,
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-solution-pane {
+    border: 1px solid rgb(255 255 255 / 18%) !important;
+    background:
+      radial-gradient(circle at 8% 10%, rgb(124 92 240 / 9%), transparent 40%),
+      radial-gradient(circle at 94% 14%, rgb(45 149 235 / 8%), transparent 42%),
+      radial-gradient(circle at 55% 108%, rgb(38 190 200 / 6%), transparent 46%),
+      linear-gradient(145deg, rgb(255 255 255 / 12%), rgb(255 255 255 / 4%)),
+      rgb(12 18 48 / 90%) !important;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 20%), 0 0 30px rgb(110 130 255 / 18%) !important;
+    backdrop-filter: blur(26px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(160%) !important;
+  }
+  /* Text */
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-products-main .mega-product-pane :is(h3, .mega-item span:last-child),
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-solution-pane :is(.solution-list a, .solution-list a:hover, .solution-list a span, .solution-platform-title),
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .resources-menu .mega-item span:last-child,
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-tab:not(.is-active) span {
+    color: #eef1ff !important;
+  }
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-products-main .mega-product-pane .mega-head p,
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-solution-pane .solution-category-label {
+    color: #a9b4d8 !important;
+  }
+  /* Title card and links: glass tiles */
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-products-main .mega-product-pane .mega-head {
+    border: 1.5px solid rgb(255 255 255 / 16%) !important;
+    background: rgb(255 255 255 / 7%) !important;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%) !important;
+  }
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-products-main .mega-product-pane .mega-head:hover,
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-products-main .mega-product-pane .mega-item:hover,
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-solution-pane .solution-list a:hover,
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .resources-menu .mega-item:hover {
+    border: 1.5px solid transparent !important;
+    background:
+      linear-gradient(#1a2158, #1a2158) padding-box,
+      linear-gradient(100deg, #8b6df0 0%, #5f8ef5 52%, #9d72ee 100%) border-box !important;
+    box-shadow: 0 10px 24px rgb(0 0 0 / 30%) !important;
+  }
+  /* Icons: dark glass at rest, brand gradient on hover */
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-products-main .mega-product-pane .mega-item:not(:hover) .mega-item-icon,
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-solution-pane .solution-list a:not(:hover) .solution-item-icon,
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-products-main .mega-product-pane .mega-cta,
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .resources-menu .mega-item-icon,
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) :is(.product-tab, .solution-tab):not(.is-active):not(:hover) .mega-tab-icon {
+    border: 1.5px solid rgb(255 255 255 / 20%) !important;
+    background: rgb(255 255 255 / 9%) !important;
+    color: #dfe5ff !important;
+  }
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-products-main .mega-product-pane .mega-head:hover .mega-cta,
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-products-main .mega-product-pane .mega-item:hover .mega-item-icon,
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-solution-pane .solution-list a:hover .solution-item-icon,
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .resources-menu .mega-item:hover .mega-item-icon {
+    border-color: transparent !important;
+    background: linear-gradient(135deg, #5070f6, #7c69ef) !important;
+    color: #fff !important;
+  }
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-products-main .mega-product-pane .mega-head .mega-cta {
+    box-shadow: none !important;
+  }
+  /* Resources / Sign in panels: same dark glass instead of flat white */
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .dropdown-panel.resources-menu {
+    backdrop-filter: blur(28px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(150%) !important;
   }
 </style>
 

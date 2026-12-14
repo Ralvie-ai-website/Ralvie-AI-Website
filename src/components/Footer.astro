@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import ralvieLogoWhite from '../assets/Ralvie-logo-white.svg';
 import canadaFlag from '../assets/Canada flag.svg';
+import autumnLeaf from '../assets/autumn leaf.svg';
 import footerVideo from '../assets/toronto video.webm';
 
 interface Props {
@@ -22,6 +23,9 @@ const productGroups = [
       'AI Email Manager',
       'AI Web Voicebot',
       'Website Forms',
+      'Smart Tickets',
+      'AI Calendar',
+      'Dashboards & Reporting',
     ],
   },
 ];
@@ -54,11 +58,12 @@ const industryGroups = [
 const getStarted = [
   { label: 'Pricing', href: '/pricing', external: false },
   { label: 'Book a Demo', href: '/book-demo/', external: false },
-  { label: 'Contact us', href: '/contact', external: false },
+];
+const resources = [
   { label: 'Blog', href: '/blog', external: false },
+  { label: 'Contact us', href: '/contact', external: false },
 ];
 const company = [
-  { label: 'About Ralvie AI', href: '/about/', external: false },
   { label: 'Privacy Policy', href: '/privacy-policy/', external: false },
   { label: 'Terms & Conditions', href: '/terms-and-conditions/', external: false },
 ];
@@ -74,11 +79,14 @@ const productivityLinks: Record<string, string> = {
   'Project Management': '/productivity/use-cases/project-management',
   'Task Management': '/productivity/use-cases/task-management',
   'Dashboards & Reports': '/productivity/use-cases/dashboards-reports',
-  'Automatic tracking': '/productivity#automatic-tracking',
-  'Time logs': '/productivity#ai-timesheets',
-  'Screen captures': '/productivity#privacy-control',
-  'Tasks & Projects': '/productivity#project-intelligence',
-  Dashboards: '/productivity#analytics',
+  'Automatic tracking': '/productivity/automatic-activity-tracking',
+  'Smart Tickets': '/platform/smart-tickets',
+  'AI Calendar': '/platform/ai-calendar',
+  'Dashboards & Reporting': '/platform/dashboards-reporting',
+  'Time logs': '/productivity/time-logs',
+  'Screen captures': '/productivity/screen-captures',
+  'Tasks & Projects': '/productivity/tasks',
+  Dashboards: '/productivity/dashboard',
   Enterprise: '/productivity/industries/enterprise',
   SaaS: '/productivity/industries/saas',
   Agency: '/productivity/industries/agency',
@@ -107,7 +115,7 @@ const hrefFor = (link: string) =>
 
 <footer class:list={['footer', `footer--${theme}`]}>
   <video class="footer__video" muted loop playsinline preload="none" aria-hidden="true" data-footer-video>
-    <source src={footerVideo} type="video/mp4" />
+    <source src={footerVideo} type="video/webm" />
   </video>
   <div class="container-page footer__directory">
     <div class="footer__brand">
@@ -115,7 +123,7 @@ const hrefFor = (link: string) =>
         ><Image src={ralvieLogoWhite} alt="Ralvie" /></a
       >
       <p>
-        Ralvie AI Inc,<br />120 East Beaver Creek Rd Suite 200,<br />Richmond Hill, ON L4B 4V1,<br
+        Ralvie AI Inc,<br />120 East Beaver Creek Rd Suite 200,<br />Richmond Hill, Ontario, ON L4B 4V1,<br
         />Canada.
       </p>
     </div>
@@ -168,16 +176,30 @@ const hrefFor = (link: string) =>
     </div>
 
     <div class="footer__column">
-      <h2>Get Started</h2>
-      <ul>
-        {
-          getStarted.map((item) => (
-            <li>
-              <a href={item.href}>{item.label}</a>
-            </li>
-          ))
-        }
-      </ul>
+      <div class="footer__group">
+        <h2>Get Started</h2>
+        <ul>
+          {
+            getStarted.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="footer__group">
+        <h2>Resources</h2>
+        <ul>
+          {
+            resources.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
   </div>
 
@@ -187,7 +209,7 @@ const hrefFor = (link: string) =>
         {company.map((item, index) => <><a href={item.href}>{item.label}</a>{index === 0 && <span aria-hidden="true">•</span>}</>)}
       </nav>
       <div class="footer__canada">
-        <span class="footer__maple" aria-hidden="true">🍁</span><span class="footer__rule"
+        <span class="footer__maple" aria-hidden="true"><img src={autumnLeaf.src} alt="" width="33" height="33" /></span><span class="footer__rule"
         ></span><div>
           <strong
             >Proudly built in Canada <Image
@@ -227,16 +249,19 @@ const hrefFor = (link: string) =>
     --title: #fff;
     --copy: #fff;
     --heading: #fff;
-    --line: rgba(123, 121, 157, 0.12);
+    --line: rgba(215, 220, 255, 0.4);
     --sky: 0.14;
+    /* Static reveal: the footer sits behind the page (main is z-index 1) and is uncovered as it scrolls away. */
     position: sticky;
-    z-index: 0;
     bottom: 0;
+    z-index: 0;
     background: var(--bg);
     color: var(--copy);
     isolation: isolate;
     overflow: hidden;
-    aspect-ratio: 1920 / 1080;
+    height: auto;
+    aspect-ratio: 1920 / 828;
+    min-height: 565px;
   }
   .footer:before {
     position: absolute;
@@ -250,6 +275,7 @@ const hrefFor = (link: string) =>
     position: absolute;
     z-index: 0;
     inset: 0;
+    /* Scaled to the footer width; the footer keeps the video's aspect ratio. */
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -260,7 +286,7 @@ const hrefFor = (link: string) =>
     --title: #fff;
     --copy: #fff;
     --heading: #fff;
-    --line: rgba(210, 215, 255, 0.2);
+    --line: rgba(215, 220, 255, 0.4);
     --sky: 0.3;
   }
   .footer__directory {
@@ -312,7 +338,7 @@ const hrefFor = (link: string) =>
     margin-top: 0;
   }
   .footer__group + .footer__group {
-    margin-top: 46px;
+    margin-top: 36px;
   }
   .footer__group--secondary {
     margin-top: 29px !important;
@@ -326,7 +352,7 @@ const hrefFor = (link: string) =>
     margin-top: 20px !important;
   }
   .footer__paired-groups > .footer__group + .footer__group {
-    margin-top: 46px !important;
+    margin-top: 36px !important;
   }
   .footer__paired-groups li a {
     white-space: nowrap;
@@ -336,7 +362,7 @@ const hrefFor = (link: string) =>
   }
   .footer ul {
     display: grid;
-    gap: 13px;
+    gap: 10px;
     margin-top: 15px;
     list-style: none;
   }
@@ -373,7 +399,7 @@ const hrefFor = (link: string) =>
   .footer__base {
     position: relative;
     z-index: 2;
-    min-height: 90px;
+    min-height: 64px;
     overflow: visible;
     border-top: 1px solid var(--line);
     transform: translateY(-3rem);
@@ -382,7 +408,7 @@ const hrefFor = (link: string) =>
     position: relative;
     z-index: 1;
     display: flex;
-    min-height: 90px;
+    min-height: 64px;
     align-items: center;
     justify-content: space-between;
   }
@@ -398,6 +424,12 @@ const hrefFor = (link: string) =>
     height: 33px;
     place-items: center;
     font-size: 25px;
+  }
+  .footer__maple img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
   .footer__rule {
     width: 1px;
@@ -469,27 +501,43 @@ const hrefFor = (link: string) =>
     opacity: var(--sky);
     pointer-events: none;
   }
-  @media (min-width: 1101px) {
-    /* The footer video scales with its aspect ratio. Center the directory in
-       the remaining space instead of using a fixed top offset. */
+  @media (min-width: 901px) {
+    @media (max-width: 1100px) {
+      .footer__copyright { position: static; transform: none; order: 2; margin-inline: 1rem; }
+      .footer__legal { margin-right: 0; }
+    }
+    /* The source video is exactly 1920 × 820. Keep both the video and its
+       footer canvas at those native dimensions—no resize, crop, or zoom. */
     .footer {
-      display: grid;
-      grid-template-rows: minmax(0, 1fr) auto;
+      height: auto;
+      aspect-ratio: 1920 / 828;
+      min-height: 565px;
     }
     .footer__directory {
+      position: absolute;
+      inset: 0;
+      box-sizing: border-box;
+      z-index: 2;
+      height: 100%;
       min-height: 0;
       padding-top: 0;
-      padding-bottom: 0;
+      padding-bottom: 64px;
       align-content: center;
-      transform: translateY(clamp(92px, 10vh, 150px));
+      transform: none;
     }
     .footer__base {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 2;
       transform: none;
     }
   }
-  @media (max-width: 1100px) {
+  @media (max-width: 900px) {
     .footer {
       aspect-ratio: auto;
+      height: auto;
     }
     .footer__directory {
       grid-template-columns: 1.15fr 1fr 1fr;

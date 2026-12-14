@@ -819,6 +819,49 @@ html {
    existing type scale and rhythm untouched.
    ============================================================ */
 
+/* Frontdesk cards: stronger frosted-glass surface, with the coloured outer glow
+   pulled back to a faint soft shadow. */
+.frontdesk-page .glass-card {
+  background-color: rgb(255 255 255 / 5%);
+  background-image: linear-gradient(145deg, rgb(255 255 255 / 9%), rgb(255 255 255 / 2%));
+  border-color: rgb(255 255 255 / 14%);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  box-shadow:
+    0 1px 0 0 rgb(255 255 255 / 14%) inset,
+    0 0 30px rgb(110 130 255 / 15%),
+    0 8px 22px rgb(2 5 18 / 16%);
+}
+.frontdesk-page .glass-card:hover {
+  border-color: rgb(255 255 255 / 26%);
+  background-color: rgb(255 255 255 / 7%);
+  box-shadow:
+    0 1px 0 0 rgb(255 255 255 / 20%) inset,
+    0 0 38px rgb(110 130 255 / 23%),
+    0 12px 28px rgb(2 5 18 / 20%);
+}
+
+/* Soft mesh gradient behind the Frontdesk sections that have no background of their
+   own, so the frosted-glass cards have colour to blur. Sections that already define
+   their own gradient (core features, integrations, launch flow, how it works) are skipped. */
+.frontdesk-page > section.section:not(.frontdesk-core-features):not(.frontdesk-integrations):not(.frontdesk-launch-flow):not(.frontdesk-how-it-works) {
+  background-image:
+    radial-gradient(circle at 8% 20%, rgb(124 92 240 / 12%), transparent 34%),
+    radial-gradient(circle at 92% 14%, rgb(45 149 235 / 11%), transparent 32%),
+    radial-gradient(circle at 50% 55%, rgb(86 112 240 / 8%), transparent 38%),
+    radial-gradient(circle at 10% 90%, rgb(85 71 224 / 11%), transparent 34%),
+    radial-gradient(circle at 92% 88%, rgb(38 190 200 / 8%), transparent 32%);
+}
+
+/* Key-title chips (the small pill above each heading) use the same size as the home page. */
+.frontdesk-page .chip:has(+ :is(h1, h2, h3)),
+.frontdesk-page :is(.section-head, .hero-section) .chip:not(.normal-case):not(.language-chip),
+.frontdesk-page .final-cta .chip {
+  font-size: 0.82rem !important; /* 13.12px, as on the home page */
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
 /* Slightly smaller, airier body copy — the page leans on long
    descriptive paragraphs, so a touch less size and a touch more
    line-height reads calmer at a glance. */

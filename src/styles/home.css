@@ -512,6 +512,9 @@ body.theme-light{background:#fbfbfe;color:#17182b;overflow-x:hidden}.home{paddin
 .frontdesk-feature-card:nth-child(4) .frontdesk-feature-icon{color:#ff9fb8;background:linear-gradient(145deg,#713449,#472331);border-color:#ff8ead38}
 .frontdesk-feature-card:nth-child(5) .frontdesk-feature-icon{color:#f6c879;background:linear-gradient(145deg,#705226,#483619);border-color:#f3bf6638}
 .frontdesk-feature-card:nth-child(6) .frontdesk-feature-icon{color:#79dfb7;background:linear-gradient(145deg,#1d614c,#153d32);border-color:#69d8ac38}
+.frontdesk-feature-card:nth-child(7) .frontdesk-feature-icon{color:#7cc8f5;background:linear-gradient(145deg,#1f5276,#16364f);border-color:#6cc0f238}
+.frontdesk-feature-card:nth-child(8) .frontdesk-feature-icon{color:#bba2ff;background:linear-gradient(145deg,#4a3c82,#2d2653);border-color:#a98bff38}
+.frontdesk-feature-card:nth-child(9) .frontdesk-feature-icon{color:#5fe0d6;background:linear-gradient(145deg,#17606a,#123e47);border-color:#4fd6cc38}
 
 /* Keep the Productivity Platform Features heading to exactly two lines. */
 .productivity-features-head h2>span{display:block;white-space:nowrap}

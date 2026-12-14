@@ -7,7 +7,6 @@ Ralvie AI provides two connected products: Ralvie AI Productivity for workplace 
 - https://www.ralvie.ai/productivity/
 - https://www.ralvie.ai/frontdesk/
 - https://www.ralvie.ai/pricing/
-- https://www.ralvie.ai/about/
 - https://www.ralvie.ai/blog/
 - https://www.ralvie.ai/sitemap.xml
 

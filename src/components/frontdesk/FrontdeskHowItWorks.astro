@@ -20,24 +20,42 @@ import flowVideo from '../../assets/Frontdesk-ai-flow.webm';
 </section>
 
 <script is:inline>
-  const flowVideos = document.querySelectorAll('.frontdesk-flow-video video');
-  flowVideos.forEach((video) => {
+  // Keep the flow video playing continuously: it loops, resumes whenever the browser pauses it
+  // (tab switch, scrolled out of view, power saving) and restarts if it ever reaches the end.
+  document.querySelectorAll('.frontdesk-flow-video video').forEach((video) => {
     video.loop = true;
     video.muted = true;
+    video.defaultMuted = true;
     video.autoplay = true;
+    video.playsInline = true;
     const resume = () => video.play().catch(() => {});
     const restart = () => {
       video.currentTime = 0;
       resume();
     };
-    video.addEventListener('loadeddata', resume, { once: true });
+    video.addEventListener('loadeddata', resume);
+    video.addEventListener('canplay', resume);
+    video.addEventListener('pause', () => {
+      if (!video.ended && !document.hidden) resume();
+    });
+    video.addEventListener('stalled', resume);
+    video.addEventListener('suspend', resume);
     video.addEventListener('ended', restart);
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) resume();
     });
+    window.addEventListener('focus', resume);
+    window.addEventListener('pageshow', resume);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) resume();
+      }).observe(video);
+    }
     window.setInterval(() => {
-      if (!document.hidden && (video.paused || video.ended)) restart();
-    }, 1000);
+      if (document.hidden) return;
+      if (video.ended) restart();
+      else if (video.paused) resume();
+    }, 500);
   });
 </script>
 
