@@ -69,23 +69,33 @@ export default {
       url.pathname = '/blog/post/';
       url.searchParams.set('slug', segments[1]);
       const response = await env.ASSETS.fetch(new Request(url, request));
-      if (!fallbackPost || !response.headers.get('content-type')?.includes('text/html')) {
+      if (!response.headers.get('content-type')?.includes('text/html')) {
         return new Response(response.body, { status: response.status, headers: securityHeaders(new Headers(response.headers)) });
       }
 
       type CmsPost = { title?: string; excerpt?: string; content_html?: string; published_at?: string; updated_at?: string; cover_image?: string; author?: { name?: string } | string };
       let cmsPost: CmsPost | null = null;
+      let cmsMissing = false;
       try {
         const cmsResponse = await fetch(`${BLOG_API}/posts/${encodeURIComponent(segments[1])}`);
         if (cmsResponse.ok) cmsPost = await cmsResponse.json() as CmsPost;
+        else if (cmsResponse.status === 404) cmsMissing = true;
       } catch {
         // Preserve a useful, crawlable fallback if the CMS is temporarily unavailable.
       }
+      // The CMS says the article does not exist (or it never did): serve a real 404 rather than a thin,
+      // indexable page. The fallback copy is only used when the CMS is temporarily unreachable.
+      if (cmsMissing || (!cmsPost && !fallbackPost)) {
+        const notFoundHeaders = securityHeaders(new Headers(response.headers));
+        notFoundHeaders.delete('content-length');
+        const shell = (await response.text()).replace(/<meta name="robots" content="[^"]*"/, '<meta name="robots" content="noindex, nofollow"');
+        return new Response(shell, { status: 404, headers: notFoundHeaders });
+      }
       const post = {
-        title: cmsPost?.title || fallbackPost.title,
-        description: metaDescription(cmsPost?.excerpt || fallbackPost.description),
-        publishedAt: cmsPost?.published_at || fallbackPost.publishedAt,
-        updatedAt: cmsPost?.updated_at || cmsPost?.published_at || fallbackPost.publishedAt,
+        title: cmsPost?.title || fallbackPost?.title || 'Blog',
+        description: metaDescription(cmsPost?.excerpt || fallbackPost?.description || 'Practical AI frontdesk and productivity insights from Ralvie AI.'),
+        publishedAt: cmsPost?.published_at || fallbackPost?.publishedAt || new Date().toISOString(),
+        updatedAt: cmsPost?.updated_at || cmsPost?.published_at || fallbackPost?.publishedAt || new Date().toISOString(),
         content: cmsPost?.content_html || '',
         image: cmsPost?.cover_image || `${SITE}/og-image.png`,
         author: typeof cmsPost?.author === 'object' ? cmsPost.author?.name : cmsPost?.author || 'Ralvie AI',
@@ -107,6 +117,13 @@ export default {
         .replace(/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${canonical}" />`)
         .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${escapeHtml(post.title)}" />`)
         .replace(/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${escapeHtml(post.description)}" />`)
+        .replace(/<meta property="og:type" content="[^"]*"\s*\/>/, '<meta property="og:type" content="article" />')
+        .replace(/<meta property="og:image" content="[^"]*"\s*\/>/, `<meta property="og:image" content="${escapeHtml(post.image)}" />`)
+        .replace(/<meta property="og:image:(width|height)" content="[^"]*"\s*\/>/g, "")
+        .replace(/<meta property="og:image:alt" content="[^"]*"\s*\/>/, `<meta property="og:image:alt" content="${escapeHtml(post.title)}" />`)
+        .replace(/<meta name="twitter:title" content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${escapeHtml(post.title)}" />`)
+        .replace(/<meta name="twitter:description" content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${escapeHtml(post.description)}" />`)
+        .replace(/<meta name="twitter:image" content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${escapeHtml(post.image)}" />`)
         .replace(/<h1 data-post-title>[\s\S]*?<\/h1>/, `<h1 data-post-title>${escapeHtml(post.title)}</h1>`)
         .replace(/<p class="post-intro__excerpt" data-post-excerpt>[\s\S]*?<\/p>/, `<p class="post-intro__excerpt" data-post-excerpt>${escapeHtml(post.description)}</p>`);
       if (post.content) {

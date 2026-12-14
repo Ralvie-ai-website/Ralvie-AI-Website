@@ -2,7 +2,7 @@
 import LegalDocument from '../components/LegalDocument.astro';
 import frontdeskLegal from '../content/legal/frontdesk-privacy-policy.txt?raw';
 
-const privacyEnd = frontdeskLegal.indexOf('\nRalvie AI | AI Productivity & Customer Communication Platform');
+const privacyEnd = frontdeskLegal.indexOf('\nRalvie AI | AI Productivity & Customer Communication');
 const policy = frontdeskLegal.slice(0, privacyEnd).trim();
 const sections = [
   ['scope', 'Scope of This Privacy Policy', 'Ralvie AI Inc. — Ralvie Frontdesk'],
@@ -15,4 +15,4 @@ const sections = [
 ].map(([id, title, start]) => ({ id, title, start }));
 ---
 
-<LegalDocument title="Frontdesk Privacy Policy" description="How Ralvie Frontdesk collects, uses, and protects information." document={policy} sections={sections} product="frontdesk" productivityHref="/privacy-policy/" frontdeskHref="/frontdesk-privacy-policy/" />
+<LegalDocument title="Frontdesk Privacy Policy" description="Read the Ralvie AI Frontdesk privacy policy to learn how we collect, use, store and protect customer and business information, and the choices you have." document={policy} sections={sections} product="frontdesk" productivityHref="/privacy-policy/" frontdeskHref="/frontdesk-privacy-policy/" />

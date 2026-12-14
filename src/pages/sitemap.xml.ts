@@ -43,21 +43,38 @@ const pages = [
   '/productivity/use-cases/task-management/',
   '/productivity/use-cases/time-tracking/',
   '/terms-and-conditions/',
-  '/blog/how-ai-receptionists-are-transforming-business-communication-in-2026/',
-  '/blog/how-workforce-analytics-helps-businesses-make-better-decisions/',
-  '/blog/project-task-management/',
-  '/blog/why-automated-time-tracking-is-better-than-manual-timesheets/',
-  '/blog/7-practical-ways-to-improve-employee-productivity/',
-  '/blog/how-customer-support-automation-improves-response-times/',
-  '/blog/how-ai-appointment-booking-helps-businesses-capture-more-leads/',
-  '/blog/ai-chatbots-vs-voicebots-which-does-your-business-need/',
-  '/blog/how-ai-receptionists-are-transforming-business-communication/',
+  '/blog/',
+  '/platform/smart-tickets/',
+  '/platform/ai-calendar/',
+  '/platform/dashboards-reporting/',
 ];
 
-export const GET: APIRoute = () => {
-  const urls = pages
-    .map((path) => `  <url><loc>https://www.ralvie.ai${path}</loc><lastmod>2026-12-01</lastmod></url>`)
-    .join('\n');
+const BLOG_API = 'https://blog-cms.ralviewebsite.workers.dev/api/public';
+
+type CmsPostSummary = { slug?: string; published_at?: string; updated_at?: string };
+
+const fetchPublishedPosts = async (): Promise<CmsPostSummary[]> => {
+  try {
+    const response = await fetch(`${BLOG_API}/posts?limit=100`);
+    if (!response.ok) return [];
+    const data = (await response.json()) as { posts?: CmsPostSummary[] };
+    return Array.isArray(data.posts) ? data.posts : [];
+  } catch {
+    return [];
+  }
+};
+
+const entry = (path: string, lastmod?: string) =>
+  `  <url><loc>https://www.ralvie.ai${path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`;
+
+export const GET: APIRoute = async () => {
+  const posts = await fetchPublishedPosts();
+  const urls = [
+    ...pages.map((path) => entry(path)),
+    ...posts
+      .filter((post) => post.slug)
+      .map((post) => entry(`/blog/${post.slug}/`, (post.updated_at || post.published_at || '').slice(0, 10) || undefined)),
+  ].join('\n');
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`;
 
   return new Response(xml, {

@@ -255,7 +255,9 @@ function initHeroScene() {
     // The animated strand envelope can reach roughly +/-1.4 world units.
     // Keeping this extra vertical headroom prevents wide viewports from
     // clipping the tallest peaks while retaining the edge-to-edge width.
-    const verticalFit = Math.max(WORLD_HALF_WIDTH / aspect, 1.7);
+    // Portrait / narrow containers (phones) would otherwise zoom the vertical axis out to fit the
+    // width, shrinking the wave to a thin band. Use a fixed vertical range instead so the wave fills the taller block.
+    const verticalFit = aspect < 1.2 ? 1.7 : Math.max(WORLD_HALF_WIDTH / aspect, 1.7);
     camera.left = -WORLD_HALF_WIDTH;
     camera.right = WORLD_HALF_WIDTH;
     camera.top = verticalFit;

@@ -32,7 +32,7 @@ export type ProductivityFeaturePage = {
 export const productivityFeaturePages: Record<ProductivityFeatureKey, ProductivityFeaturePage> = {
   'automatic-activity-tracking': {
     key: 'automatic-activity-tracking',
-    title: 'Automatic Activity Tracking Software | Ralvie AI Productivity',
+    title: 'Automatic Activity Tracking Software | Ralvie AI',
     description: 'Automatically capture workplace activity, understand active and idle time, review application usage, manage work schedules, and turn everyday activity into clearer productivity intelligence with Ralvie AI Productivity.',
     eyebrow: 'Automatic activity tracking',
     heroTitle: "Automatic Activity Tracking for <em><span>Smarter Work Visibility.</span></em>",
@@ -65,7 +65,7 @@ export const productivityFeaturePages: Record<ProductivityFeatureKey, Productivi
   },
   'time-logs': {
     key: 'time-logs',
-    title: 'AI Time Logs & Work Activity Records | Ralvie AI Productivity',
+    title: 'AI Time Logs & Work Activity Records | Ralvie AI',
     description: 'AI time tracking software for employee time logs, timesheet-ready work records, project time, task effort, application activity, and productivity reporting. Review tracked activity and logged work without rebuilding the day from memory.',
     eyebrow: 'AI-powered time logs',
     heroTitle: "Time Logs That Turn Daily Work Into <em><span>Clear Records.</span></em>",
@@ -91,7 +91,7 @@ export const productivityFeaturePages: Record<ProductivityFeatureKey, Productivi
   },
   'screen-captures': {
     key: 'screen-captures',
-    title: 'Employee Screen Capture & Visual Work Activity | Ralvie AI Productivity',
+    title: 'Employee Screen Capture & Work Activity | Ralvie AI',
     description: 'Add visual context to workplace activity with Ralvie AI Productivity Screen Captures while maintaining clear organizational controls and privacy boundaries.',
     eyebrow: 'Screen captures',
     heroTitle: "Screen Captures That Add <em><span>Visual Context</span></em> to Work Activity.",
@@ -143,7 +143,7 @@ export const productivityFeaturePages: Record<ProductivityFeatureKey, Productivi
   },
   projects: {
     key: "projects",
-    title: "AI Project Tracking & Work Intelligence | Ralvie AI Productivity",
+    title: "AI Project Tracking & Work Intelligence | Ralvie AI",
     description: "Create, organize, and track projects with Ralvie AI Productivity. Connect workplace activity, tasks, time logs, AI-assisted timesheets, summaries, and reports.",
     eyebrow: "AI-powered project tracking",
     heroTitle: "Project Tracking That Connects Work, Time, and <em><span>Team Progress.</span></em>",
@@ -169,7 +169,7 @@ export const productivityFeaturePages: Record<ProductivityFeatureKey, Productivi
   },
   dashboard: {
     key: "dashboard",
-    title: "AI Productivity Dashboard & Workforce Analytics | Ralvie AI Productivity",
+    title: "AI Productivity Dashboard & Analytics | Ralvie AI",
     description: "Turn workplace activity into actionable productivity insights with Ralvie AI Productivity Dashboard. Understand team workload, project effort, application usage, time distribution, and task progress.",
     eyebrow: "AI productivity dashboard",
     heroTitle: "Productivity Dashboards That Turn Work Data Into <em><span>Actionable Insights.</span></em>",

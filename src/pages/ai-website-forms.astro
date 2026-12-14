@@ -35,7 +35,7 @@ const faqs = [
 const schema = { '@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}})) };
 ---
 
-<Layout title="AI Website Forms for Lead Capture & Intake | Ralvie AI Frontdesk" description="Create intelligent website forms with Ralvie AI Frontdesk. Capture leads, qualify prospects, route submissions, trigger workflows, book appointments, and connect form data with your CRM.">
+<Layout title="AI Website Forms for Lead Capture & Intake | Ralvie AI" description="Create intelligent website forms with Ralvie AI Frontdesk. Capture leads, qualify prospects, route submissions, trigger workflows, book appointments, and connect form data with your CRM.">
   <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(schema)} /></Fragment>
   <Header theme="light" />
   <main class="forms-page">
