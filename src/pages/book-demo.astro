@@ -11,7 +11,7 @@ const description = 'Schedule a personalized demo of Ralvie AI Frontdesk and Pro
 <Layout title={title} description={description}>
   <Header title="Ralvie AI" theme="light" />
 
-  <main class="book-demo-page pt-(--header-height)">
+  <main class="book-demo-page">
     <section class="hero relative overflow-hidden">
       <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="hero-centered">
@@ -113,10 +113,10 @@ const description = 'Schedule a personalized demo of Ralvie AI Frontdesk and Pro
   }
 
   .hero {
-    min-height: calc(100vh - var(--header-height));
+    min-height: 100vh;
     display: flex;
     align-items: center;
-    padding: 5.5rem 0 6.5rem;
+    padding: calc(var(--header-height) + 2rem) 0 6.5rem;
     background: #fbfcff;
     position: relative;
   }

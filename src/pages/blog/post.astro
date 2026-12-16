@@ -128,7 +128,17 @@ const slug = location.pathname.match(/^\/blog\/([^/]+)\/?$/)?.[1] ?? new URLSear
   .post-page .post-layout { grid-template-columns: 240px minmax(0, 1fr) 170px !important; gap: 5rem !important; padding-top: 4rem !important; }
   .post-page .post-toc { font-size: .78rem !important; }
   .post-page .post-toc p { font-size: .78rem !important; }
-  .post-page .post-toc ol { gap: .66rem !important; }
+  .post-page .post-toc:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    max-height: calc(100dvh - var(--header-height) - 2.25rem);
+  }
+  .post-page .post-toc ol {
+    gap: .66rem !important;
+    min-height: 0;
+    overflow-y: auto;
+  }
   .post-page .post-toc,
   .post-page .post-cta { position: sticky; top: calc(var(--header-height) + 1.25rem); align-self: start; }
   main.post-page .post-toc a:hover,
@@ -170,6 +180,22 @@ const slug = location.pathname.match(/^\/blog\/([^/]+)\/?$/)?.[1] ?? new URLSear
 </style>
 
 <style is:global>
+  main.post-page .post-cta a[href] {
+    background-color: #303342;
+    transition: background-color 180ms ease-out;
+  }
+  main.post-page .post-cta a[href]:is(:hover, :focus-visible) {
+    background-color: #13151e;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    main.post-page .post-cta a[href] {
+      transition: background-color 180ms ease-out, transform 180ms ease-out;
+    }
+    .post-page .post-cta a:hover {
+      transform: translateY(-2px);
+    }
+  }
+
   /* Keep the Table of Contents and the article CTA visually paired. */
   .post-page .post-toc,
   .post-page .post-cta {

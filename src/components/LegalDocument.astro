@@ -32,10 +32,10 @@ const renderedSections = sections.map((section, index) => {
 
 <Layout title={`${title} | Ralvie AI`} description={description}>
   <Header title="Ralvie AI" theme="light" />
-  <main class="legal-page pt-(--header-height)">
+  <main class="legal-page">
     <section class="legal-hero">
       <div class="mesh" aria-hidden="true"></div>
-      <div class="container-page legal-hero__inner">
+      <div class="container-page legal-hero__inner pt-(--header-height)">
         <span class="eyebrow"><Icon name="shield-check" /> Legal</span>
         <h1>{title}</h1>
         <p>{description}</p>
@@ -70,7 +70,7 @@ const renderedSections = sections.map((section, index) => {
 
 <style>
   .legal-page { background: #f7f9fd; color: #212744; }
-  .legal-hero { position: relative; overflow: hidden; padding: 76px 0 60px; background: #f8faff; border-bottom: 1px solid #e3e8f3; }
+  .legal-hero { position: relative; overflow: hidden; padding: 36px 0 60px; background: #f8faff; border-bottom: 1px solid #e3e8f3; }
   .mesh { position: absolute; inset: 0; pointer-events: none; opacity: .65; background-image: linear-gradient(rgba(100, 114, 166, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(100, 114, 166, .08) 1px, transparent 1px); background-size: 52px 52px; mask-image: linear-gradient(to bottom, #000, transparent); }
   .legal-hero__inner { position: relative; max-width: 940px; margin: 0 auto; text-align: center; }
   .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #5269cf; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
@@ -99,6 +99,6 @@ const renderedSections = sections.map((section, index) => {
   .legal-section h2 { margin-bottom: 20px; color: #283258; font-size: clamp(1.2rem, 2.45vw, 2.2rem); letter-spacing: -.04em; line-height: 1.15; }
   .legal-section h2 span { display: inline-block; margin-right: .42em; color: #586fd1; font-size: 1em; font-weight: 800; letter-spacing: .05em; line-height: 1; vertical-align: .04em; white-space: nowrap; }
   .legal-copy { color: #626b84; font-size: .98rem; line-height: 1.8; white-space: pre-line; }
-  @media (max-width: 850px) { .legal-hero { padding: 56px 0 44px; } .legal-content { padding: 48px 0 76px; } .legal-layout { grid-template-columns: 1fr; gap: 32px; } .legal-toc { position: relative; top: auto; } .legal-toc nav { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: none; } }
+  @media (max-width: 850px) { .legal-hero { padding: 24px 0 44px; } .legal-content { padding: 48px 0 76px; } .legal-layout { grid-template-columns: 1fr; gap: 32px; } .legal-toc { position: relative; top: auto; } .legal-toc nav { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: none; } }
   @media (max-width: 520px) { .legal-product-switch { grid-template-columns: 1fr; border-radius: 18px; } .legal-product-switch a { min-height: 58px; } .legal-toc nav { grid-template-columns: 1fr; } .legal-toc { padding: 16px; } .legal-copy { font-size: .93rem; } }
 </style>

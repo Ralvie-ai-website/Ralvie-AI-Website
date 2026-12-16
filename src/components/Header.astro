@@ -404,6 +404,7 @@ const solutionItemIcon = (item: string, category: string) => {
 
 <style>
   #site-header {
+    --header-demo-gradient: linear-gradient(100deg, #4568f5 0%, #7659e8 100%);
     z-index: 1000;
     padding: 0;
     background: transparent;
@@ -453,7 +454,7 @@ const solutionItemIcon = (item: string, category: string) => {
     box-shadow: 0 18px 46px rgba(2, 5, 24, 0.42), inset 0 1px rgba(255, 255, 255, 0.08);
   }
   .header-demo-button {
-    background: linear-gradient(100deg, #4568f5 0%, #7659e8 100%);
+    background: var(--header-demo-gradient);
     box-shadow: 0 12px 28px rgba(78, 89, 228, 0.28);
   }
   .header-demo-button:hover {
@@ -831,6 +832,7 @@ const solutionItemIcon = (item: string, category: string) => {
   }
 
   .mega-talk-banner {
+    --demo-banner-gradient: linear-gradient(135deg, #536cf4, #8063ef);
     position: relative;
     isolation: isolate;
     overflow: hidden;
@@ -861,7 +863,9 @@ const solutionItemIcon = (item: string, category: string) => {
     flex-shrink: 0;
     font-size: 1.3rem;
     font-weight: 750;
-    color: #b9c4ff;
+    background-image: linear-gradient(135deg, #adbbff, #c7b5ff);
+    background-clip: text;
+    color: transparent;
   }
   .mega-talk-copy span {
     font-size: 1.08rem;
@@ -877,7 +881,7 @@ const solutionItemIcon = (item: string, category: string) => {
     padding: 0.7rem 1.15rem;
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: var(--radius-full);
-    background: linear-gradient(135deg, #536cf4, #8063ef);
+    background: var(--demo-banner-gradient);
     box-shadow: 0 12px 24px rgba(80, 87, 224, 0.24);
     color: #fff;
     font-size: 0.875rem;
@@ -1131,9 +1135,6 @@ const solutionItemIcon = (item: string, category: string) => {
   #site-header:not(.header-light) .mega-talk-copy {
     color: #edf0ff;
   }
-  #site-header:not(.header-light) .mega-talk-copy strong {
-    color: #aebaff;
-  }
 
   /* Hovered or active menu tab: the tile takes the gradient and the icon box turns to glass. */
   #site-header .mega-tab:is(.product-tab, .solution-tab):hover,
@@ -1182,6 +1183,33 @@ const solutionItemIcon = (item: string, category: string) => {
     background: linear-gradient(135deg, #5070f6, #7c69ef) !important;
     color: #fff !important;
   }
+
+  /* Shared Products menu card surface. */
+  #site-header .mega-products-main [data-product-panel] .mega-head,
+  #site-header .mega-products-main [data-product-panel] .mega-head:hover {
+    border-color: rgba(155, 167, 255, 0.55) !important;
+    --product-card-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+    background:
+      var(--product-card-grain) repeat padding-box,
+      radial-gradient(circle at 8% 0%, rgba(91, 117, 255, 0.62), transparent 42%),
+      radial-gradient(circle at 92% 100%, rgba(144, 82, 232, 0.48), transparent 46%),
+      linear-gradient(135deg, #17265b 0%, #101938 52%, #070d22 100%) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 14px 32px rgba(5, 9, 32, 0.34) !important;
+  }
+  #site-header .mega-products-main [data-product-panel] .mega-head h3 {
+    color: #f4f6ff !important;
+  }
+  #site-header .mega-products-main [data-product-panel] .mega-head-sub {
+    color: #c5cdea !important;
+  }
+  #site-header .mega-products-main [data-product-panel] .mega-cta {
+    border-color: rgba(255, 255, 255, 0.18) !important;
+    background: linear-gradient(135deg, #5070f6, #7c69ef) !important;
+    color: #fff !important;
+  }
+
   /* Resting menu tab icon: the same light gradient as the Products pane. */
   #site-header :is(.product-tab, .solution-tab):not(.is-active):not(:hover) .mega-tab-icon {
     border-color: transparent;
@@ -1405,23 +1433,16 @@ const solutionItemIcon = (item: string, category: string) => {
     -webkit-backdrop-filter: blur(26px) saturate(160%) !important;
   }
   /* Text */
-  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-products-main .mega-product-pane :is(h3, .mega-item span:last-child),
+  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-products-main .mega-product-pane .mega-item span:last-child,
   #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-solution-pane :is(.solution-list a, .solution-list a:hover, .solution-list a span, .solution-platform-title),
   #site-header#site-header#site-header:has(~ main.frontdesk-page) .resources-menu .mega-item span:last-child,
   #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-tab:not(.is-active) span {
     color: #eef1ff !important;
   }
-  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-products-main .mega-product-pane .mega-head p,
   #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-solution-pane .solution-category-label {
     color: #a9b4d8 !important;
   }
-  /* Title card and links: glass tiles */
-  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-products-main .mega-product-pane .mega-head {
-    border: 1.5px solid rgb(255 255 255 / 16%) !important;
-    background: rgb(255 255 255 / 7%) !important;
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%) !important;
-  }
-  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-products-main .mega-product-pane .mega-head:hover,
+  /* Dark glass link tiles */
   #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-products-main .mega-product-pane .mega-item:hover,
   #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-solution-pane .solution-list a:hover,
   #site-header#site-header#site-header:has(~ main.frontdesk-page) .resources-menu .mega-item:hover {
@@ -1434,14 +1455,12 @@ const solutionItemIcon = (item: string, category: string) => {
   /* Icons: dark glass at rest, brand gradient on hover */
   #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-products-main .mega-product-pane .mega-item:not(:hover) .mega-item-icon,
   #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-solution-pane .solution-list a:not(:hover) .solution-item-icon,
-  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-products-main .mega-product-pane .mega-cta,
   #site-header#site-header#site-header:has(~ main.frontdesk-page) .resources-menu .mega-item-icon,
   #site-header#site-header#site-header:has(~ main.frontdesk-page) :is(.product-tab, .solution-tab):not(.is-active):not(:hover) .mega-tab-icon {
     border: 1.5px solid rgb(255 255 255 / 20%) !important;
     background: rgb(255 255 255 / 9%) !important;
     color: #dfe5ff !important;
   }
-  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-products-main .mega-product-pane .mega-head:hover .mega-cta,
   #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-products-main .mega-product-pane .mega-item:hover .mega-item-icon,
   #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-solution-pane .solution-list a:hover .solution-item-icon,
   #site-header#site-header#site-header:has(~ main.frontdesk-page) .resources-menu .mega-item:hover .mega-item-icon {
@@ -1449,13 +1468,83 @@ const solutionItemIcon = (item: string, category: string) => {
     background: linear-gradient(135deg, #5070f6, #7c69ef) !important;
     color: #fff !important;
   }
-  #site-header#site-header#site-header:has(~ main.frontdesk-page) .mega-products-main .mega-product-pane .mega-head .mega-cta {
-    box-shadow: none !important;
-  }
   /* Resources / Sign in panels: same dark glass instead of flat white */
   #site-header#site-header#site-header:has(~ main.frontdesk-page) .dropdown-panel.resources-menu {
     backdrop-filter: blur(28px) saturate(150%) !important;
     -webkit-backdrop-filter: blur(28px) saturate(150%) !important;
+  }
+
+  #site-header:has(~ main.frontdesk-page) .mega-products-main {
+    --product-card-glow: none;
+    --product-card-base: linear-gradient(100deg, #435599, #574b90);
+    --product-card-hover-base: linear-gradient(100deg, #354680, #483c76);
+  }
+  #site-header .mega-products-main .mega-head:hover {
+    --product-card-shadow: 0 4px 10px rgba(4, 8, 28, 0.24);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    #site-header .mega-products-main .mega-product-pane .mega-head {
+      transition: translate 180ms ease-out, box-shadow 180ms ease-out;
+    }
+    #site-header .mega-products-main .mega-product-pane .mega-head:hover {
+      translate: 0 -2px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #site-header .mega-products-main .mega-head .mega-cta {
+      transition: none;
+      transform: none;
+    }
+  }
+
+  /* Keep product cards consistent across header themes. */
+  #site-header#site-header#site-header:has(~ main)
+    .mega-products-main [data-product-panel] .mega-head,
+  #site-header#site-header#site-header:has(~ main)
+    .mega-products-main [data-product-panel] .mega-head:hover {
+    --product-card-title: #dce2f5;
+    --product-card-arrow-bg: #dce2f5;
+    border: 1.5px solid transparent !important;
+    background:
+      var(--product-card-grain) repeat padding-box,
+      var(--product-card-glow, radial-gradient(circle at 7% 0%, rgba(86, 118, 255, 0.68), transparent 42%)) padding-box,
+      var(--product-card-glow, radial-gradient(circle at 95% 100%, rgba(142, 79, 230, 0.52), transparent 48%)) padding-box,
+      var(--product-card-base, linear-gradient(135deg, #1a2b64, #080d24)) padding-box,
+      linear-gradient(100deg, #a4b1ea, #b4a5dc) border-box !important;
+    box-shadow: var(--product-card-shadow, 0 2px 6px rgba(4, 8, 28, 0.12)) !important;
+  }
+  #site-header#site-header#site-header:has(~ main)
+    .mega-products-main [data-product-panel] .mega-head h3 {
+    color: var(--product-card-title) !important;
+  }
+  #site-header#site-header#site-header:has(~ main)
+    .mega-products-main [data-product-panel] .mega-head p {
+    color: #bdc7e5 !important;
+  }
+  #site-header#site-header#site-header:has(~ main)
+    .mega-products-main [data-product-panel] .mega-head:hover {
+    --product-card-title: #fff;
+    --product-card-arrow-bg: var(--product-card-title);
+    background:
+      var(--product-card-grain) repeat padding-box,
+      linear-gradient(rgb(0 0 0 / 25%), rgb(0 0 0 / 25%)) padding-box,
+      var(--product-card-glow, radial-gradient(circle at 7% 0%, rgba(86, 118, 255, 0.44), transparent 42%)) padding-box,
+      var(--product-card-glow, radial-gradient(circle at 95% 100%, rgba(142, 79, 230, 0.32), transparent 48%)) padding-box,
+      var(--product-card-hover-base, linear-gradient(135deg, #142354, #050817)) padding-box,
+      var(--header-demo-gradient) border-box !important;
+  }
+  #site-header#site-header#site-header:has(~ main)
+    .mega-products-main [data-product-panel] .mega-head:hover p {
+    color: #e2e8ff !important;
+  }
+  #site-header#site-header#site-header:has(~ main)
+    .mega-products-main [data-product-panel] .mega-head .mega-cta,
+  #site-header#site-header#site-header:has(~ main)
+    .mega-products-main [data-product-panel] .mega-head:hover .mega-cta {
+    border: 1px solid transparent !important;
+    background: var(--product-card-arrow-bg) !important;
+    color: #20274e !important;
+    box-shadow: none !important;
   }
 </style>
 
