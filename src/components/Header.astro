@@ -12,7 +12,7 @@ interface Props {
 
 const { title = 'ralvie', theme = 'dark', darkScrolledHeader = false } = Astro.props;
 
-const products = [
+const allProducts = [
   {
     id: 'productivity',
     name: 'Ralvie AI Productivity',
@@ -46,7 +46,27 @@ const products = [
       { name: 'Dashboards & Reporting', icon: 'chart-bar', href: '/platform/dashboards-reporting' },
     ],
   },
+  {
+    id: 'hire',
+    hidden: true,
+    name: 'Ralvie AI Hire',
+    description: 'Hire faster with AI-powered recruiting workflows.',
+    icon: 'users',
+    href: '#',
+    features: [
+      { name: 'Jobs', icon: 'briefcase', href: '#' },
+      { name: 'AI Interview', icon: 'sparkles', href: '#' },
+      { name: 'Pipeline', icon: 'refresh', href: '#' },
+      { name: 'Candidates', icon: 'user', href: '#' },
+      { name: 'Offers', icon: 'document', href: '#' },
+      { name: 'Calendar', icon: 'calendar', href: '#' },
+      { name: 'Engage (Email, WhatsApp)', icon: 'megaphone', href: '#' },
+      { name: 'Dashboard', icon: 'squares', href: '#' },
+    ],
+  },
 ];
+
+const products = allProducts.filter((product) => !product.hidden);
 
 const solutions = [
   {
@@ -222,7 +242,7 @@ const solutionItemIcon = (item: string, category: string) => {
                       </span>
                     </a>
 
-                    <div class:list={['mega-grid', product.id === 'frontdesk' && 'mega-grid--three-columns']}>
+                    <div class:list={['mega-grid', (product.id === 'frontdesk' || product.id === 'hire') && 'mega-grid--three-columns']}>
                       {product.features.map((feature) => (
                         <a href={feature.href} class="mega-item">
                           <span class="mega-item-icon">
@@ -1502,7 +1522,7 @@ const solutionItemIcon = (item: string, category: string) => {
     .mega-products-main [data-product-panel] .mega-head,
   #site-header#site-header#site-header:has(~ main)
     .mega-products-main [data-product-panel] .mega-head:hover {
-    --product-card-title: #dce2f5;
+    --product-card-title: #f5f7ff;
     --product-card-arrow-bg: #dce2f5;
     border: 1.5px solid transparent !important;
     background:
