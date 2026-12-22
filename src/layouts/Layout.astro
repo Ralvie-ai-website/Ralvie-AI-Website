@@ -139,6 +139,19 @@ const productSchema = isPricingPage ? {
       gtag('config', 'G-71TD7P1FL4');
     </script>
 
+    <!-- Remember where the visitor came from, for the contact form -->
+    <script is:inline>(function () {
+      try {
+        var q = new URLSearchParams(location.search);
+        var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'gclid', 'fbclid'];
+        var tagged = keys.some(function (k) { return q.get(k); });
+        if (sessionStorage.getItem('lead_source') && !tagged) return;
+        var s = { landing_page: location.origin + location.pathname, referrer: document.referrer };
+        keys.forEach(function (k) { s[k] = q.get(k) || ''; });
+        sessionStorage.setItem('lead_source', JSON.stringify(s));
+      } catch (e) {}
+    })();</script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

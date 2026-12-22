@@ -4,6 +4,8 @@ interface AssetFetcher {
 
 interface Env {
   ASSETS: AssetFetcher;
+  MAKE_WEBHOOK_URL?: string;
+  TURNSTILE_SECRET_KEY?: string;
 }
 
 const SITE = 'https://www.ralvie.ai';
@@ -21,7 +23,7 @@ const blogPosts: Record<string, { title: string; description: string; publishedA
 };
 
 const securityHeaders = (headers: Headers) => {
-  headers.set('Content-Security-Policy', "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://embeddable-widgets.pages.dev; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://embeddable-widgets.pages.dev; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; media-src 'self'; frame-src https://app.frontdesk.ralvie.ai");
+  headers.set('Content-Security-Policy', "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://embeddable-widgets.pages.dev https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://embeddable-widgets.pages.dev; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; media-src 'self'; frame-src https://app.frontdesk.ralvie.ai https://challenges.cloudflare.com");
   headers.set('X-Content-Type-Options', 'nosniff');
   headers.set('X-Frame-Options', 'SAMEORIGIN');
   headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
@@ -39,6 +41,53 @@ const metaDescription = (value: string) => value.length > 160
   ? `${value.slice(0, Math.max(0, value.lastIndexOf(' ', 157))).trim()}…`
   : value;
 
+const LEAD_FIELDS: Record<string, number> = {
+  full_name: 100, work_email: 200, phone_number: 40, company_name: 150, product: 50, message: 2000,
+  page_url: 500, landing_page: 500, referrer: 500,
+  utm_source: 150, utm_medium: 150, utm_campaign: 150, utm_content: 150, gclid: 300, fbclid: 300,
+};
+
+const jsonReply = (status: number, body: unknown) => {
+  const headers = securityHeaders(new Headers({ 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }));
+  return new Response(JSON.stringify(body), { status, headers });
+};
+
+// POST /api/lead: verify Turnstile, clean the fields, then forward the lead to the Make webhook.
+// The webhook URL lives only in the MAKE_WEBHOOK_URL secret, never in page code.
+const handleLead = async (request: Request, env: Env): Promise<Response> => {
+  if (request.method !== 'POST') return jsonReply(405, { error: 'Method not allowed' });
+  if (!env.MAKE_WEBHOOK_URL || !env.TURNSTILE_SECRET_KEY) return jsonReply(500, { error: 'Form is not configured' });
+
+  let input: Record<string, unknown>;
+  try { input = await request.json(); } catch { return jsonReply(400, { error: 'Bad request' }); }
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return jsonReply(400, { error: 'Bad request' });
+
+  try {
+    const check = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ secret: env.TURNSTILE_SECRET_KEY, response: String(input['cf-turnstile-response'] ?? '') }),
+    });
+    if (!((await check.json()) as { success?: boolean }).success) return jsonReply(403, { error: 'Spam check failed' });
+  } catch {
+    return jsonReply(502, { error: 'Spam check unavailable' });
+  }
+
+  const lead: Record<string, string> = {};
+  for (const [name, max] of Object.entries(LEAD_FIELDS)) lead[name] = String(input[name] ?? '').trim().slice(0, max);
+  lead.full_name = lead.full_name.replace(/\s+/g, ' ');
+  if (!lead.full_name || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(lead.work_email)) {
+    return jsonReply(400, { error: 'Name and a valid email are required' });
+  }
+
+  try {
+    const sent = await fetch(env.MAKE_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) });
+    return sent.ok ? jsonReply(200, { ok: true }) : jsonReply(502, { error: 'Could not send' });
+  } catch {
+    return jsonReply(502, { error: 'Could not send' });
+  }
+};
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -48,6 +97,8 @@ export default {
       url.hostname = 'www.ralvie.ai';
       return Response.redirect(url.toString(), 308);
     }
+
+    if (url.pathname === '/api/lead') return handleLead(request, env);
 
     if (url.pathname === '/frontdesk/use-cases/24-7-customer-support/' || url.pathname === '/frontdesk/use-cases/24-7-customer-support') {
       return Response.redirect(`${SITE}/frontdesk/use-cases/customer-support/`, 308);
