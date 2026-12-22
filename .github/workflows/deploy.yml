@@ -1,4 +1,4 @@
-name: Deploy to Cloudflare
+name: Check build
 
 on:
   push:
@@ -13,7 +13,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      deployments: write
 
     steps:
       - name: Checkout code
@@ -33,11 +32,3 @@ jobs:
 
       - name: Build project
         run: npm run build
-
-      - name: Deploy to Cloudflare
-        if: github.event_name == 'push'
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy
