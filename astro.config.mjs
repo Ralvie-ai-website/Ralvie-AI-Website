@@ -9,8 +9,9 @@ import tailwindcss from '@tailwindcss/vite';
 // and let any slug (for example a post newly published in the CMS) load locally.
 const blogPostDevRewrite = {
   name: 'blog-post-dev-rewrite',
+  /** @param {import('vite').ViteDevServer} server */
   configureServer(server) {
-    server.middlewares.use((req, _res, next) => {
+    server.middlewares.use((/** @type {import('http').IncomingMessage} */ req, _res, next) => {
       const match = req.url?.match(/^\/blog\/([^/?#]+)\/?(\?[^#]*)?$/);
       if (match && match[1] !== 'post') req.url = '/blog/post/' + (match[2] ?? '');
       next();
