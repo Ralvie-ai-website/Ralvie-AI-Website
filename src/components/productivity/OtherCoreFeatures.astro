@@ -1,9 +1,9 @@
 ---
 import Icon from '../Icon.astro';
 import type { ProductivityFeatureKey } from '../../data/productivityFeaturePages';
-interface Props { current?: ProductivityFeatureKey; }
-const { current } = Astro.props;
-const features: { key: ProductivityFeatureKey; icon: string; title: string; text: string }[] = [
+interface Props { current?: string; items?: { key: string; icon: string; title: string; text: string }[]; basePath?: string; overview?: { icon: string; title: string; text: string; href: string }; headTitle?: string; headText?: string; }
+const { current, items, basePath = "/productivity", overview, headTitle, headText } = Astro.props;
+const defaultFeatures: { key: string; icon: string; title: string; text: string }[] = [
   { key: 'automatic-activity-tracking', icon: 'bolt', title: 'Automatic tracking', text: 'Capture approved workplace activity and turn it into useful work context.' },
   { key: 'time-logs', icon: 'clock', title: 'Time logs', text: 'Review tracked and logged work together in one clear day.' },
   { key: 'screen-captures', icon: 'monitor', title: 'Screen captures', text: 'Add authorized visual context within transparent schedules and access boundaries.' },
@@ -11,14 +11,15 @@ const features: { key: ProductivityFeatureKey; icon: string; title: string; text
   { key: 'projects', icon: 'folder', title: 'Projects', text: 'Understand effort, delivery health, and work distribution across initiatives.' },
   { key: 'dashboard', icon: 'chart-bar', title: 'Dashboards', text: 'Turn connected work signals into useful trends and decisions.' },
 ];
+const features = items ?? defaultFeatures;
 const otherFeatures = current ? features.filter(feature => feature.key !== current) : features;
-const overviewFeature = { icon: 'sparkles', title: 'Ralvie AI Productivity', text: 'Explore the complete productivity platform for connected work visibility, time intelligence, project delivery, and actionable insights.', href: '/productivity' };
+const overviewFeature = overview ?? { icon: 'sparkles', title: 'Ralvie AI Productivity', text: 'Explore the complete productivity platform for connected work visibility, time intelligence, project delivery, and actionable insights.', href: '/productivity' };
 ---
 
 <section class:list={['other-core-features', !current && 'core-features-main']}>
   <div class="pf-shell">
-    <div class="other-core-features-head"><span class="pf-eyebrow">{current ? 'Other core features' : 'Core features'}</span><h2>Explore the rest of the <em><span>connected<br />productivity platform.</span></em></h2><p>Each capability adds a useful layer of context, from captured activity and visual work records to time, tasks, projects, and productivity signals. Together, they help teams move from everyday work to clearer review, planning, and delivery decisions.</p></div>
-    <div class="other-core-features-grid">{otherFeatures.map((feature, index) => <article class={`other-feature other-${index + 1}`}><span><Icon name={feature.icon} /></span><h3>{feature.title}</h3><p>{feature.text}</p><a href={`/productivity/${feature.key}`}>Explore more <Icon name="arrow-right" /></a></article>)}{current && <article class="other-feature other-platform"><span><Icon name={overviewFeature.icon} /></span><h3>{overviewFeature.title}</h3><p>{overviewFeature.text}</p><a href={overviewFeature.href}>Explore more <Icon name="arrow-right" /></a></article>}</div>
+    <div class="other-core-features-head"><span class="pf-eyebrow">{current ? 'Other core features' : 'Core features'}</span><h2 set:html={headTitle ?? "Explore the rest of the <em><span>connected<br />productivity platform.</span></em>"}></h2><p>{headText ?? "Each capability adds a useful layer of context, from captured activity and visual work records to time, tasks, projects, and productivity signals. Together, they help teams move from everyday work to clearer review, planning, and delivery decisions."}</p></div>
+    <div class="other-core-features-grid">{otherFeatures.map((feature, index) => <article class={`other-feature other-${index + 1}`}><span><Icon name={feature.icon} /></span><h3>{feature.title}</h3><p>{feature.text}</p><a href={`${basePath}/${feature.key}`}>Explore more <Icon name="arrow-right" /></a></article>)}{current && <article class="other-feature other-platform"><span><Icon name={overviewFeature.icon} /></span><h3>{overviewFeature.title}</h3><p>{overviewFeature.text}</p><a href={overviewFeature.href}>Explore more <Icon name="arrow-right" /></a></article>}</div>
   </div>
 </section>
 
@@ -49,6 +50,7 @@ const overviewFeature = { icon: 'sparkles', title: 'Ralvie AI Productivity', tex
   .other-4{--feature-color:#27a782;--feature-soft:#f2fcf8}
   .other-5{--feature-color:#e28543;--feature-soft:#fff8f1}
   .other-6{--feature-color:#5d78e8;--feature-soft:#f2f6ff}
+  .other-7{--feature-color:#c9488f;--feature-soft:#fff3fa}
   .other-platform{--feature-color:#d5d9ff;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.16);border-top:1px solid rgba(255,255,255,.3);background:radial-gradient(circle at 91% 10%,rgba(96,207,229,.33),transparent 35%),radial-gradient(circle at 6% 92%,rgba(129,89,236,.45),transparent 42%),linear-gradient(135deg,#151a42,#172a58);box-shadow:0 20px 45px rgba(34,39,92,.22);color:#fff}
   .other-platform:after{position:absolute;right:-45px;bottom:-48px;width:145px;height:145px;border:1px solid rgba(255,255,255,.18);border-radius:50%;content:''}
   .other-platform>span{color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}

@@ -49,10 +49,16 @@ const description = 'Practical guides and insights on AI receptionists, customer
           <div><span class="eyebrow">From the blog</span><h2>Built for better <span>work and conversations.</span></h2></div>
         </div>
         <div class="articles-layout">
-          <aside class="category-sidebar" aria-label="Blog categories">
-            <span class="category-sidebar__label">Categories</span>
-            <nav class="category-list" data-blog-categories aria-label="Filter articles by category"></nav>
-          </aside>
+          <div class="blog-sidebar">
+            <form class="blog-search" role="search" onsubmit="return false">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+              <input type="search" data-blog-search placeholder="Search blog" aria-label="Search blog posts" autocomplete="off" />
+            </form>
+            <aside class="category-sidebar" aria-label="Blog categories">
+              <span class="category-sidebar__label">Categories</span>
+              <nav class="category-list" data-blog-categories aria-label="Filter articles by category"></nav>
+            </aside>
+          </div>
           <div class="articles-content">
             <div class="article-grid" data-blog-grid aria-live="polite"></div>
             <p class="blog-loading" data-blog-grid-loading>Loading published posts…</p>
@@ -151,17 +157,26 @@ const description = 'Practical guides and insights on AI receptionists, customer
     updateLoadMore();
   }
 
-  function populateArticles(posts, selectedCategory = 'All articles') {
+  let activeCategory = 'All articles';
+  let searchQuery = '';
+  let allPosts = [];
+  const searchInput = document.querySelector('[data-blog-search]');
+
+  function populateArticles(posts, selectedCategory = activeCategory) {
     if (!(grid instanceof HTMLElement)) return;
+    allPosts = posts;
+    activeCategory = selectedCategory;
     grid.replaceChildren();
-    currentPosts = selectedCategory === 'All articles'
-      ? posts
-      : posts.filter((post) => categoryName(post) === selectedCategory);
+    const query = searchQuery.trim().toLowerCase();
+    currentPosts = posts
+      .filter((post) => selectedCategory === 'All articles' || categoryName(post) === selectedCategory)
+      .filter((post) => !query || [post.title, post.excerpt, categoryName(post)].some((value) => String(value ?? '').toLowerCase().includes(query)));
     shownCount = 0;
     appendCards(INITIAL_CARDS);
-    if (gridLoading instanceof HTMLElement) gridLoading.textContent = currentPosts.length ? '' : 'No published posts in this category yet.';
+    if (gridLoading instanceof HTMLElement) gridLoading.textContent = currentPosts.length ? '' : query ? 'No posts match your search.' : 'No published posts in this category yet.';
   }
 
+  if (searchInput instanceof HTMLInputElement) searchInput.addEventListener('input', () => { searchQuery = searchInput.value; populateArticles(allPosts); });
   if (loadMore instanceof HTMLElement) loadMore.addEventListener('click', () => appendCards(MORE_CARDS));
 
   function populateCategories(posts, apiCategories = []) {
@@ -252,4 +267,11 @@ const description = 'Practical guides and insights on AI receptionists, customer
   .blog-page .load-more-button[hidden] { display: none; }
   body .blog-page.blog-page .subscribe-button, body .blog-page.blog-page .load-more-button { border: 0; background: linear-gradient(135deg, #4a6cf3, #7b5cf0); color: #fff; box-shadow: 0 10px 24px rgba(88, 92, 240, .3); transition: transform .2s, box-shadow .2s, filter .2s; }
   body .blog-page.blog-page .subscribe-button:hover, body .blog-page.blog-page .load-more-button:hover { background: linear-gradient(135deg, #4a6cf3, #7b5cf0); color: #fff; filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 14px 30px rgba(88, 92, 240, .4); }
+  .blog-page .blog-sidebar { position: sticky; top: calc(var(--header-height) + 1.5rem); align-self: start; display: grid; gap: .75rem; width: min(100%, 14.5rem); }
+  .blog-page .blog-sidebar .category-sidebar { position: static; width: 100%; }
+  .blog-page .blog-search { display: flex; align-items: center; gap: .5rem; padding: .6rem .8rem; border: 1px solid rgba(65,79,155,.12); border-radius: 14px; background: rgba(255,255,255,.8); box-shadow: 0 12px 30px rgba(50,64,126,.06); color: #4b59ac; }
+  .blog-page .blog-search:focus-within { border-color: #7b5cf0; box-shadow: 0 0 0 3px rgba(123,92,240,.15); }
+  .blog-page .blog-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #151c43; font: inherit; font-size: .88rem; }
+  .blog-page .blog-search input::placeholder { color: #8a92b2; }
+  @media (max-width: 900px) { .blog-page .blog-sidebar { position: static; width: 100%; } }
 </style>

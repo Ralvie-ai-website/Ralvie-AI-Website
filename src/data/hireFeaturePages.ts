@@ -1,0 +1,318 @@
+export type HireFeatureKey = 'jobs' | 'ai-interview' | 'pipeline' | 'candidates' | 'offers' | 'calendar' | 'engage' | 'dashboard';
+export type HireShot = 'dashboard' | 'jobs' | 'job-creator' | 'pipeline' | 'candidates' | 'ai-interview' | 'evaluation' | 'calendar' | 'offers' | 'engage';
+
+export type HireFeaturePage = {
+  key: HireFeatureKey;
+  name: string;
+  icon: string;
+  tagline: string;
+  title: string;
+  description: string;
+  eyebrow: string;
+  heroTitle: string;
+  heroLead: string;
+  heroShot: HireShot;
+  heroAlt: string;
+  introEyebrow: string;
+  introTitle: string;
+  introText: string;
+  highlights: Array<[string, string, string]>;
+  stories: Array<{ eyebrow: string; title: string; text: string; points: string[]; shot: HireShot; alt: string }>;
+  comparison: Array<[string, string]>;
+  process: string[];
+  control: { eyebrow: string; title: string; text: string; points: string[] };
+  faqs: Array<[string, string]>;
+};
+
+export const hireFeatureOrder: HireFeatureKey[] = ['jobs', 'ai-interview', 'pipeline', 'candidates', 'offers', 'calendar', 'engage', 'dashboard'];
+
+export const hireFeaturePages: Record<HireFeatureKey, HireFeaturePage> = {
+  jobs: {
+    key: 'jobs', name: 'Jobs', icon: 'briefcase',
+    tagline: 'Create roles with AI and track every opening, candidate count and stage in one view.',
+    title: 'AI Job Description Generator & Job Management | Ralvie Hire',
+    description: 'Create job postings in minutes with Ralvie Hire. AI writes job descriptions, identifies skills and drafts interview questions, then tracks every open role, candidate count and stage in one workspace.',
+    eyebrow: 'AI job creation',
+    heroTitle: 'Post a role in minutes, <em><span>not days.</span></em>',
+    heroLead: 'Describe the role and Ralvie Hire drafts the job description, identifies the skills that matter and writes role-specific interview questions. Review, edit and publish, then track every opening in one place.',
+    heroShot: 'job-creator', heroAlt: 'Ralvie Hire AI job creation screen with generated description, skills and interview questions',
+    introEyebrow: 'Jobs', introTitle: 'Everything a hiring team needs to open a role <em><span>and keep it moving.</span></em>',
+    introText: 'Ralvie Hire turns a short brief into a complete, reviewable job. From there you can see candidate counts, AI-interviewed and shortlisted totals and how long each opening has been live.',
+    highlights: [
+      ['sparkles', 'AI job descriptions', 'Generate responsibilities, qualifications and requirements from a short description of the role.'],
+      ['target', 'Skill identification', 'Automatically identify the technical, behavioral and professional skills each role needs.'],
+      ['chat', 'Interview questions', 'Draft role-specific interview questions aligned to the skills you are hiring for.'],
+      ['document', 'Review and edit', 'Refine every AI-generated section before anything is published.'],
+      ['briefcase', 'Every role in one view', 'See open, draft and closed roles with owners, departments and locations.'],
+      ['chart-bar', 'Live role progress', 'Track candidates, AI interviews and shortlisted totals for each opening.'],
+    ],
+    stories: [
+      { eyebrow: 'AI job creation', title: 'From a short brief to a <em><span>complete job post.</span></em>', text: 'Enter the title, department, location and employment type. Ralvie Hire drafts the about-the-role section, responsibilities and requirements, and surfaces the skills that will anchor your evaluation criteria.', points: ['Job description drafted in about ten seconds', 'Skills identified automatically', 'Editable before publishing'], shot: 'job-creator', alt: 'AI job creator with job form and generated description' },
+      { eyebrow: 'Open roles', title: 'Every job, every candidate, <em><span>one workspace.</span></em>', text: 'See each opening with its candidate count, AI-interviewed and shortlisted totals and how long it has been open, so stalled roles never slip through the cracks.', points: ['Filter by status or department', 'Candidates per role at a glance', 'Active and draft roles together'], shot: 'jobs', alt: 'Ralvie Hire jobs overview with progress and candidate counts' },
+      { eyebrow: 'Connected hiring', title: 'Jobs that feed straight into <em><span>your pipeline.</span></em>', text: 'Each published role gets its own pipeline, so candidates, interviews and evaluations are connected to the job they belong to from the very first application.', points: ['One pipeline per role', 'Shared criteria across interviews', 'Consistent reporting by job'], shot: 'pipeline', alt: 'Candidate pipeline board connected to a job' },
+    ],
+    comparison: [['Write job posts from scratch', 'AI-drafted job descriptions'], ['Guess which skills matter', 'Skills identified automatically'], ['Interview questions written per interview', 'Role-specific questions ready'], ['Roles tracked in spreadsheets', 'Every opening in one workspace'], ['Stalled roles discovered late', 'Days open and candidate counts visible'], ['Separate tools for each step', 'Job, pipeline and interview connected']],
+    process: ['Describe the role', 'Review the AI draft', 'Publish the job', 'Track candidates'],
+    control: { eyebrow: 'Human-controlled hiring', title: 'AI drafts. <em><span>You decide.</span></em>', text: 'Nothing is published automatically. Every description, skill list and question is editable before it goes live.', points: ['Review every AI-generated section', 'Edit skills and questions freely', 'Publish only when your team approves'] },
+    faqs: [
+      ['Can AI write my job descriptions?', 'Yes. Describe the role and Ralvie Hire drafts responsibilities, qualifications and requirements that you can review and edit before publishing.'],
+      ['Does it identify skills automatically?', 'It suggests the skills a role needs so your evaluation criteria are clear from day one. You can add, remove or change them.'],
+      ['Are interview questions generated too?', 'Role-specific interview questions are drafted from the job, and your team can edit them before they are used.'],
+      ['Can I see all my open roles together?', 'Yes. The jobs view shows each role with candidate counts, AI-interviewed and shortlisted totals and how long it has been open.'],
+      ['Can I save a job as a draft?', 'Roles can stay in draft while your team reviews them and move to active when you are ready.'],
+      ['Is Jobs part of Ralvie Hire?', 'Yes. Jobs is the starting point of the connected Ralvie Hire recruitment workflow.'],
+    ],
+  },
+  'ai-interview': {
+    key: 'ai-interview', name: 'AI Interview', icon: 'sparkles',
+    tagline: 'Let AI conduct structured video interviews and score responses against your job criteria.',
+    title: 'AI Video Interview Software for Recruiters | Ralvie Hire',
+    description: 'Run AI video interviews with Ralvie Hire. Role-specific questions, live transcripts and structured candidate scoring, with your team making the final hiring decision.',
+    eyebrow: 'AI video interviews',
+    heroTitle: 'Let AI conduct the interview. <em><span>You make the decision.</span></em>',
+    heroLead: 'Ralvie Hire runs structured AI video interviews based on your job requirements, captures every response and scores answers against the skills you defined, so your team spends time on the candidates who matter.',
+    heroShot: 'ai-interview', heroAlt: 'Ralvie Hire AI video interview with live transcript and scoring',
+    introEyebrow: 'AI Interview', introTitle: 'Scalable interviews that stay <em><span>consistent and fair.</span></em>',
+    introText: 'Every candidate answers the same role-specific questions, and every response is evaluated against the same criteria, giving recruiters comparable results without scheduling every conversation.',
+    highlights: [
+      ['monitor', 'Video interviews', 'Candidates complete an AI-led video interview at a time that suits them.'],
+      ['chat', 'Role-specific questions', 'Questions are aligned to the job and the skills you are assessing.'],
+      ['document', 'Live transcript', 'Capture a full transcript of every response for review.'],
+      ['chart-bar', 'Real-time scoring', 'See communication, problem solving and role knowledge scored as answers come in.'],
+      ['check', 'Consistent criteria', 'Evaluate every candidate against the same predefined criteria.'],
+      ['users', 'Human decision', 'AI recommends. Your team makes the final call.'],
+    ],
+    stories: [
+      { eyebrow: 'AI video interview', title: 'A structured interview, <em><span>no recruiter on the call.</span></em>', text: 'The AI interviewer asks role-specific questions, follows up on answers and records the conversation, so candidates can interview whenever they are ready.', points: ['Automated video interview conduction', 'Follow-up questions generated', 'Question progress shown live'], shot: 'ai-interview', alt: 'AI video interview with live transcript' },
+      { eyebrow: 'Candidate evaluation', title: 'Go beyond resumes. <em><span>Understand capabilities.</span></em>', text: 'Interview responses are analyzed against your job requirements and skills, producing a structured assessment with scores, strengths and an AI summary your team can trust and challenge.', points: ['Skill-based scoring', 'AI-generated summary and strengths', 'Advance, hold or reject with one click'], shot: 'evaluation', alt: 'Candidate evaluation report with skill scores' },
+      { eyebrow: 'Connected workflow', title: 'Results that flow into <em><span>your pipeline.</span></em>', text: 'Scores and summaries attach to each candidate record, so recruiters can sort and compare candidates by AI fit without leaving the pipeline.', points: ['Scores visible on every candidate card', 'Sort and filter by fit', 'One record per candidate'], shot: 'pipeline', alt: 'Pipeline showing candidate fit scores' },
+    ],
+    comparison: [['Schedule every first-round call', 'Candidates interview on their own time'], ['Different questions each time', 'Consistent, role-specific questions'], ['Notes scattered across tools', 'Transcript and scores in one record'], ['Gut-feel comparisons', 'Structured, skill-based scoring'], ['Recruiter bottleneck', 'Interview capacity that scales'], ['Decisions made in isolation', 'AI insight with human final call']],
+    process: ['Questions generated from the job', 'Candidate completes the AI interview', 'Responses scored against criteria', 'Team reviews and decides'],
+    control: { eyebrow: 'Human-controlled decisions', title: 'AI informs. <em><span>People decide.</span></em>', text: 'Ralvie Hire provides structured insight and a recommendation, but advancing, holding or rejecting a candidate is always your team’s decision.', points: ['Recommendations are suggestions, not decisions', 'Reviewers can see the reasoning behind scores', 'Every decision is recorded on the candidate'] },
+    faqs: [
+      ['What is an AI video interview?', 'It is an interview conducted by an AI interviewer using questions based on your job requirements, with responses captured for evaluation.'],
+      ['Does the AI make the hiring decision?', 'No. Ralvie Hire evaluates responses against your criteria and gives a recommendation, but your team makes the final decision.'],
+      ['Are interview questions customizable?', 'Yes. Questions are generated from the role and can be reviewed and edited before interviews begin.'],
+      ['Can I read what the candidate said?', 'A live transcript is captured so reviewers can read every response alongside the scores.'],
+      ['How are candidates scored?', 'Responses are assessed against predefined skills and job requirements such as communication, problem solving and role knowledge.'],
+      ['Does it reduce recruiter workload?', 'Yes. AI handles repetitive first-round interviews so recruiters can focus on engaging promising candidates.'],
+    ],
+  },
+  pipeline: {
+    key: 'pipeline', name: 'Pipeline', icon: 'refresh',
+    tagline: 'See every applicant by stage and keep each hiring process moving.',
+    title: 'Recruitment Pipeline & Applicant Tracking Board | Ralvie Hire',
+    description: 'Manage applicants on a visual recruitment pipeline. Move candidates from Applied to Hired, spot stalled applicants early and keep every hiring process moving with Ralvie Hire.',
+    eyebrow: 'Hiring pipeline',
+    heroTitle: 'See every applicant <em><span>by stage.</span></em>',
+    heroLead: 'A visual recruitment pipeline shows every application from Applied to Hired. Drag candidates between stages, surface stalled applicants and keep each hiring process moving.',
+    heroShot: 'pipeline', heroAlt: 'Ralvie Hire candidate pipeline board by stage',
+    introEyebrow: 'Pipeline', introTitle: 'Know where every candidate stands, <em><span>at a glance.</span></em>',
+    introText: 'Each role has its own board with stage counts, average days in stage and AI fit scores on every card, so recruiters and hiring managers share the same picture.',
+    highlights: [
+      ['squares', 'Visual stages', 'Applied, Screening, Interview, Offer and Hired on one board.'],
+      ['refresh', 'Drag and drop', 'Move candidates between stages in a single gesture.'],
+      ['clock', 'Stalled alerts', 'Candidates idle too long are surfaced automatically.'],
+      ['target', 'AI fit scores', 'See each candidate’s fit directly on the card.'],
+      ['chart-bar', 'Stage metrics', 'Track counts and average days in stage.'],
+      ['users', 'Shared view', 'Recruiters and hiring managers see the same pipeline.'],
+    ],
+    stories: [
+      { eyebrow: 'Pipeline board', title: 'Every stage, <em><span>one visual board.</span></em>', text: 'Applications are organized by stage with counts and key details on each card. Drag a candidate forward when they are ready and the record updates everywhere.', points: ['Stage counts always visible', 'Cards show role, fit and time in stage', 'Move candidates with drag and drop'], shot: 'pipeline', alt: 'Pipeline board with stages' },
+      { eyebrow: 'Candidate records', title: 'Open any card for the <em><span>full candidate picture.</span></em>', text: 'Behind every card is a unified record with the resume, AI interview, evaluation and notes, so decisions are made with full context.', points: ['Interview results on the profile', 'Notes and evaluation together', 'Bulk actions to move people forward'], shot: 'candidates', alt: 'Candidate database with fit scores' },
+      { eyebrow: 'Hiring health', title: 'Spot bottlenecks <em><span>before they cost you talent.</span></em>', text: 'Stalled counts and average days in stage show where candidates are waiting, so you can act before a strong applicant accepts another offer.', points: ['Stalled candidates float to the top', 'Average days per stage', 'Funnel view across all roles'], shot: 'dashboard', alt: 'Hiring dashboard with funnel metrics' },
+    ],
+    comparison: [['Status chased over email', 'One shared pipeline'], ['Candidates lost between stages', 'Stalled applicants surfaced'], ['Different views for each person', 'Same board for the whole team'], ['Fit judged by memory', 'AI fit score on every card'], ['Manual stage updates in sheets', 'Drag and drop updates'], ['No view of delays', 'Average days in stage']],
+    process: ['Applications arrive', 'AI screens and scores', 'Candidates move through stages', 'Offer and hire'],
+    control: { eyebrow: 'You stay in control', title: 'Your team moves <em><span>every candidate.</span></em>', text: 'AI scores and suggestions help prioritize, but stage changes are made by people on your team.', points: ['Stage changes are deliberate actions', 'Scores guide, never decide', 'Full history on each candidate'] },
+    faqs: [
+      ['What stages does the pipeline have?', 'A typical board runs from Applied through Screening, Interview and Offer to Hired, and the stages can reflect how your team hires.'],
+      ['Can I drag candidates between stages?', 'Yes. Drag a card to the next stage and the candidate record updates.'],
+      ['How do I find stalled candidates?', 'Candidates who have waited too long in a stage are surfaced so you can act on them early.'],
+      ['Do I see AI fit scores on the board?', 'Yes. Each candidate card shows their fit score and label.'],
+      ['Is there one pipeline per role?', 'Each role has its own pipeline, and you can view the overall funnel on the dashboard.'],
+      ['Can hiring managers use it too?', 'Yes. Recruiters and hiring managers can work from the same shared view.'],
+    ],
+  },
+  candidates: {
+    key: 'candidates', name: 'Candidates', icon: 'users',
+    tagline: 'One searchable record for every candidate, with interview results and AI fit scores.',
+    title: 'Candidate Database & Talent Management Software | Ralvie Hire',
+    description: 'Keep every candidate in one searchable database. Ralvie Hire stores profiles, AI interview results and evaluations, with filters by AI fit score and side-by-side comparison.',
+    eyebrow: 'Candidate management',
+    heroTitle: 'One record for every <em><span>candidate.</span></em>',
+    heroLead: 'Candidate information, interview results and evaluation records live in one recruitment workspace. Search, filter by AI fit score, compare candidates side by side and move people forward in bulk.',
+    heroShot: 'candidates', heroAlt: 'Ralvie Hire candidate database with AI fit scores',
+    introEyebrow: 'Candidates', introTitle: 'Stop hunting through spreadsheets and <em><span>inboxes.</span></em>',
+    introText: 'Each profile keeps the resume, AI interview, evaluation and notes together, so anyone on the team can pick up the conversation with full context.',
+    highlights: [
+      ['database', 'Central database', 'Every candidate across every role in one searchable place.'],
+      ['target', 'AI fit scores', 'Filter and sort by how well candidates match the role.'],
+      ['document', 'Full profile', 'Resume, interview results, evaluation and notes together.'],
+      ['users', 'Side-by-side compare', 'Compare candidates directly against the same criteria.'],
+      ['bolt', 'Bulk actions', 'Move groups of candidates forward at once.'],
+      ['clock', 'Notes and history', 'Keep team notes and a clear activity history.'],
+    ],
+    stories: [
+      { eyebrow: 'Candidate database', title: 'Find the right person <em><span>in seconds.</span></em>', text: 'Search by name, role or stage and filter by AI fit score to bring the strongest candidates to the top of the list.', points: ['Search and filter in one place', 'Fit score and status per candidate', 'Role and stage always visible'], shot: 'candidates', alt: 'Candidates list with fit scores' },
+      { eyebrow: 'Evaluation records', title: 'Interview insight lives <em><span>on the profile.</span></em>', text: 'AI interview results, skill scores and summaries attach to each candidate record, so assessments are never lost in separate tools.', points: ['Skill scores on the profile', 'AI summary and strengths', 'Reviewer decision recorded'], shot: 'evaluation', alt: 'Candidate evaluation report' },
+      { eyebrow: 'Move forward together', title: 'From shortlist to <em><span>next stage in one click.</span></em>', text: 'Select candidates and move them forward in bulk, then follow their progress on the pipeline board.', points: ['Bulk stage changes', 'Pipeline updates instantly', 'Consistent records across views'], shot: 'pipeline', alt: 'Pipeline updated after bulk move' },
+    ],
+    comparison: [['Resumes in email attachments', 'One central candidate record'], ['Results kept in separate tools', 'Interview and evaluation on the profile'], ['Comparing candidates manually', 'Side-by-side comparison'], ['Re-reading every resume', 'AI fit scores to prioritize'], ['Updating candidates one by one', 'Bulk actions'], ['Lost context between recruiters', 'Notes and history shared']],
+    process: ['Candidate applies', 'Profile is created', 'AI interview and evaluation attach', 'Team compares and decides'],
+    control: { eyebrow: 'Fair and transparent', title: 'Structured records, <em><span>human judgment.</span></em>', text: 'Consistent criteria and complete records help teams compare candidates fairly, while people stay responsible for every hiring decision.', points: ['Same criteria for every candidate', 'Decisions recorded with context', 'Access follows your team permissions'] },
+    faqs: [
+      ['What does a candidate record include?', 'Contact details, resume, AI interview results, skill scores, summaries, notes and activity history.'],
+      ['Can I search and filter candidates?', 'Yes. Search by name, role or stage and filter by AI fit score.'],
+      ['Can I compare candidates?', 'Yes. Compare candidates side by side against the same job criteria.'],
+      ['Can I move many candidates at once?', 'Bulk actions let you move groups of candidates to the next stage.'],
+      ['How is fit score determined?', 'Fit is based on how interview responses and profile information compare with the role’s skills and requirements.'],
+      ['Does it connect to the pipeline?', 'Yes. Candidate records and the pipeline board are always in sync.'],
+    ],
+  },
+  offers: {
+    key: 'offers', name: 'Offers', icon: 'document',
+    tagline: 'Draft, approve and track every offer from draft to accepted.',
+    title: 'Offer Management Software for Recruiters | Ralvie Hire',
+    description: 'Draft, approve and track job offers with Ralvie Hire. Route out-of-band offers for approval and follow every offer from draft to accepted.',
+    eyebrow: 'Offer management',
+    heroTitle: 'Draft, approve and track <em><span>every offer.</span></em>',
+    heroLead: 'Prepare offers once a candidate has interviewed, route anything outside the salary band for approval and follow each offer from draft to accepted.',
+    heroShot: 'offers', heroAlt: 'Ralvie Hire offer management with approval status',
+    introEyebrow: 'Offers', introTitle: 'Close great candidates <em><span>without the back-and-forth.</span></em>',
+    introText: 'Offers stay consistent and compliant. Anything outside the approved salary band is routed to the right approver before it reaches the candidate.',
+    highlights: [
+      ['document', 'Offer drafts', 'Create offers from interview outcomes and role details.'],
+      ['check', 'Approval routing', 'Send out-of-band offers to approvers automatically.'],
+      ['clock', 'Status tracking', 'Follow each offer from draft to sent to accepted.'],
+      ['chart-bar', 'Acceptance rate', 'See how many offers are accepted over time.'],
+      ['users', 'Collaborate', 'Hiring managers and approvers work in one place.'],
+      ['mail', 'Candidate updates', 'Keep candidates informed as offers progress.'],
+    ],
+    stories: [
+      { eyebrow: 'Offer workspace', title: 'Every offer, <em><span>one clear status.</span></em>', text: 'See which offers are in draft, awaiting approval, sent or accepted, so nothing stalls between decision and signature.', points: ['Draft, pending, sent and accepted', 'Salary band checks', 'Owner and approver visible'], shot: 'offers', alt: 'Offers list with approval status' },
+      { eyebrow: 'Approvals', title: 'The right approver, <em><span>at the right time.</span></em>', text: 'Offers outside the approved band are flagged and routed for approval, protecting budgets while keeping hiring moving.', points: ['Out-of-band flags', 'Approval history recorded', 'Fewer surprises at sign-off'], shot: 'candidates', alt: 'Candidate record with offer' },
+      { eyebrow: 'Hiring outcomes', title: 'Measure what happens <em><span>after the offer.</span></em>', text: 'Acceptance rate and offers out roll up to the hiring dashboard, helping you understand where offers succeed or stall.', points: ['Acceptance rate over time', 'Offers out and accepted', 'Funnel context in the dashboard'], shot: 'dashboard', alt: 'Dashboard with offers metrics' },
+    ],
+    comparison: [['Offers drafted from old templates', 'Drafts created from candidate and role'], ['Approval chased over chat', 'Approval routing built in'], ['No view of offer status', 'Draft to accepted tracked'], ['Salary band checked manually', 'Out-of-band offers flagged'], ['Acceptance rate guessed', 'Measured automatically'], ['Candidate left waiting', 'Faster, clearer communication']],
+    process: ['Candidate passes interviews', 'Offer drafted', 'Approval if needed', 'Offer sent and tracked'],
+    control: { eyebrow: 'Approvals you can rely on', title: 'Every offer <em><span>approved by people.</span></em>', text: 'Offers are prepared with help from Ralvie Hire, but the people on your team decide what is offered and approved.', points: ['No offer sent without your team', 'Approver decisions recorded', 'Clear status for everyone'] },
+    faqs: [
+      ['Can I draft offers in Ralvie Hire?', 'Yes. Prepare offers for candidates who have completed interviews and track them from draft to accepted.'],
+      ['What happens if an offer is outside the salary band?', 'It is flagged and routed to an approver before it goes to the candidate.'],
+      ['Can I see offer status?', 'Yes. Each offer shows whether it is in draft, awaiting approval, sent or accepted.'],
+      ['Is acceptance rate tracked?', 'Yes. Acceptance rate and offers out are reported on the dashboard.'],
+      ['Who can approve an offer?', 'Approvers are the people on your team that you configure for approvals.'],
+      ['Does it connect to the candidate record?', 'Yes. Offers attach to the candidate so the full history stays together.'],
+    ],
+  },
+  calendar: {
+    key: 'calendar', name: 'Calendar', icon: 'calendar',
+    tagline: 'AI coordinates AI and panel interviews so scheduling never turns into back-and-forth.',
+    title: 'Automated Interview Scheduling Software | Ralvie Hire',
+    description: 'Automate interview scheduling with Ralvie Hire. Coordinate AI and panel interviews, let candidates pick a time and keep your hiring calendar current without the email back-and-forth.',
+    eyebrow: 'Interview scheduling',
+    heroTitle: 'Goodbye, scheduling <em><span>back-and-forth.</span></em>',
+    heroLead: 'AI coordinates AI and panel interviews for you. Candidates pick a time, invitations and reminders go out automatically and your calendar stays current.',
+    heroShot: 'calendar', heroAlt: 'Ralvie Hire interview calendar with AI and panel interviews',
+    introEyebrow: 'Calendar', introTitle: 'Fewer emails, fewer delays, a <em><span>smoother candidate experience.</span></em>',
+    introText: 'Share your availability once. Ralvie Hire handles slot selection, invites and reminders for every round, whether it is an AI interview or a panel with your team.',
+    highlights: [
+      ['calendar', 'One interview calendar', 'AI and panel interviews together in a month, week or day view.'],
+      ['bolt', 'Automatic scheduling', 'AI coordinates times so nobody trades emails.'],
+      ['users', 'Panel interviews', 'Schedule interviewers alongside AI interviews.'],
+      ['clock', 'Upcoming at a glance', 'See what is happening today and tomorrow.'],
+      ['mail', 'Invites and reminders', 'Confirmations and reminders sent automatically.'],
+      ['check', 'Fewer no-shows', 'Timely reminders keep candidates on schedule.'],
+    ],
+    stories: [
+      { eyebrow: 'Interview calendar', title: 'Every interview, <em><span>one calendar.</span></em>', text: 'See AI interviews, panel rounds and offer calls laid out by month, week or day, with upcoming interviews listed beside the calendar.', points: ['Month, week and day views', 'Color-coded interview types', 'Upcoming list with candidate names'], shot: 'calendar', alt: 'Interview calendar' },
+      { eyebrow: 'Candidate communication', title: 'Confirmations and reminders, <em><span>on autopilot.</span></em>', text: 'Interview confirmations and reminders are sent on the channels candidates use, so they know when to join and what to expect.', points: ['Confirmation on booking', 'Reminders before the interview', 'Email and WhatsApp updates'], shot: 'engage', alt: 'Candidate engagement messages' },
+      { eyebrow: 'Hiring workload', title: 'Reclaim the time <em><span>spent scheduling.</span></em>', text: 'Removing scheduling admin gives recruiters more time to engage candidates and speeds up time to hire across every role.', points: ['Less coordination work', 'Faster interview turnaround', 'Shorter time to hire'], shot: 'dashboard', alt: 'Dashboard with time to hire' },
+    ],
+    comparison: [['Emailing for availability', 'Candidates choose a slot'], ['Separate calendars for each round', 'One interview calendar'], ['Manual invites', 'Automatic invites and reminders'], ['Double-booked panels', 'Coordinated panel scheduling'], ['Candidates forget', 'Timely reminders'], ['Scheduling delays', 'Faster time to hire']],
+    process: ['Set availability', 'Candidate picks a time', 'Invites and reminders sent', 'Interview happens'],
+    control: { eyebrow: 'Your calendar, your rules', title: 'Scheduling that <em><span>respects your team.</span></em>', text: 'Availability, interviewers and interview types are set by your team, so automation works within your constraints.', points: ['You control availability', 'Interviewers choose their slots', 'Changes update everyone'] },
+    faqs: [
+      ['Does Ralvie Hire schedule interviews automatically?', 'Yes. AI coordinates interview times with candidates and your team so there is no email back-and-forth.'],
+      ['Can I schedule panel interviews?', 'Yes. AI interviews and panel rounds appear in the same calendar.'],
+      ['Do candidates get reminders?', 'Yes. Confirmations and reminders go out automatically before each interview.'],
+      ['Can I see upcoming interviews?', 'The calendar and an upcoming list show what is scheduled today and later.'],
+      ['Which views are available?', 'You can switch between month, week and day views.'],
+      ['Does it reduce no-shows?', 'Timely reminders help keep candidates on schedule.'],
+    ],
+  },
+  engage: {
+    key: 'engage', name: 'Engage', icon: 'chat',
+    tagline: 'Keep candidates informed on email and WhatsApp from editable templates.',
+    title: 'Candidate Engagement by Email & WhatsApp | Ralvie Hire',
+    description: 'Keep candidates engaged with Ralvie Hire. Send application confirmations, interview invites, reminders and offer updates by email and WhatsApp from editable templates.',
+    eyebrow: 'Candidate engagement',
+    heroTitle: 'Keep candidates informed on <em><span>email and WhatsApp.</span></em>',
+    heroLead: 'Send application confirmations, interview invites, reminders and offer updates from editable templates, and continue the conversation on WhatsApp. Candidates stay engaged without extra effort from your team.',
+    heroShot: 'engage', heroAlt: 'Ralvie Hire candidate engagement with email templates and WhatsApp',
+    introEyebrow: 'Engage', introTitle: 'Great candidates deserve <em><span>great communication.</span></em>',
+    introText: 'Consistent communication is the easiest way to keep good candidates engaged. Set templates once and reuse them at every stage, in the channel candidates reply on.',
+    highlights: [
+      ['mail', 'Email templates', 'Editable templates for every stage of hiring.'],
+      ['chat', 'WhatsApp', 'Continue conversations on the channel candidates actually use.'],
+      ['bolt', 'Automatic sending', 'Trigger messages when candidates move stages.'],
+      ['check', 'Delivery status', 'See delivered and read status on each message.'],
+      ['clock', 'Reminders', 'Interview reminders sent automatically.'],
+      ['document', 'On-brand messaging', 'Personalize templates with your voice and company details.'],
+    ],
+    stories: [
+      { eyebrow: 'Templates', title: 'Write once, <em><span>reuse at every stage.</span></em>', text: 'Application confirmations, interview invites, reminders and offer updates are ready as editable templates that fill in candidate and role details.', points: ['Templates for every stage', 'Personalized with candidate details', 'Edit any template'], shot: 'engage', alt: 'Email template editor' },
+      { eyebrow: 'Scheduling messages', title: 'Meet candidates <em><span>where they reply.</span></em>', text: 'Follow up on WhatsApp for quick questions and reminders, and keep every message tied to the candidate record.', points: ['Quick replies and follow-ups', 'Delivery and read status', 'History on the candidate'], shot: 'calendar', alt: 'Calendar with candidate reminders' },
+      { eyebrow: 'Experience', title: 'A candidate experience <em><span>that reflects your brand.</span></em>', text: 'Timely, clear updates keep candidates informed and improve the way they see your company, even when the answer is not yet.', points: ['Consistent tone', 'Fewer follow-up questions', 'Higher reply rates'], shot: 'candidates', alt: 'Candidate records with message history' },
+    ],
+    comparison: [['Writing every email by hand', 'Reusable editable templates'], ['Candidates left without updates', 'Automatic stage updates'], ['Email only', 'Email and WhatsApp'], ['No idea if messages arrived', 'Delivery and read status'], ['Messages in personal inboxes', 'History on the candidate record'], ['Inconsistent tone', 'Consistent, on-brand messaging']],
+    process: ['Candidate moves stage', 'Template selected', 'Message sent on email or WhatsApp', 'Reply tracked on the record'],
+    control: { eyebrow: 'Messaging you control', title: 'You approve <em><span>what candidates read.</span></em>', text: 'Templates are written and edited by your team, and messages follow rules you configure.', points: ['Edit every template', 'Choose when messages send', 'Keep a record of what was sent'] },
+    faqs: [
+      ['Which channels does Engage support?', 'Engage supports email and WhatsApp for candidate communication.'],
+      ['Can I edit the templates?', 'Yes. Every template is editable and can be personalized.'],
+      ['Can messages send automatically?', 'Messages can be triggered when a candidate reaches a stage, such as an interview invite or reminder.'],
+      ['Can I see if a candidate read my message?', 'Delivery and read status are shown on each message where the channel provides it.'],
+      ['Is the conversation saved?', 'Yes. Messages are attached to the candidate record.'],
+      ['Does it include offer updates?', 'Yes. Offer updates can be sent using templates just like other messages.'],
+    ],
+  },
+  dashboard: {
+    key: 'dashboard', name: 'Dashboard', icon: 'chart-bar',
+    tagline: 'Track your funnel, time to hire and the items that need attention.',
+    title: 'Recruitment Analytics Dashboard & Hiring Metrics | Ralvie Hire',
+    description: 'Make data-informed hiring decisions with Ralvie Hire’s recruitment analytics dashboard. Track funnel, time to hire, AI interviews and items that need attention.',
+    eyebrow: 'Recruitment analytics',
+    heroTitle: 'Make data-informed <em><span>hiring decisions.</span></em>',
+    heroLead: 'Track your funnel, time to hire and the items that need attention. Structured interview assessments and clear hiring metrics help your team improve every hiring cycle.',
+    heroShot: 'dashboard', heroAlt: 'Ralvie Hire recruitment analytics dashboard',
+    introEyebrow: 'Dashboard', introTitle: 'See where hiring <em><span>is working, and where it is not.</span></em>',
+    introText: 'See where candidates drop off, which roles are slow and where AI is saving the most time, then act before a vacancy turns into a lost quarter.',
+    highlights: [
+      ['chart-bar', 'Hiring funnel', 'From applied to hired across every role.'],
+      ['clock', 'Time to hire', 'Track how long hiring takes and how it is improving.'],
+      ['sparkles', 'AI interview metrics', 'See interview volume and results over time.'],
+      ['target', 'Needs attention', 'Alerts for expiring links, pending approvals and idle candidates.'],
+      ['briefcase', 'Open roles', 'Know how many roles are open and how they are progressing.'],
+      ['check', 'Offers and acceptance', 'Track offers out and acceptance rate.'],
+    ],
+    stories: [
+      { eyebrow: 'Overview', title: 'Your whole hiring picture, <em><span>in one place.</span></em>', text: 'Open roles, candidates, AI interviews and offers are shown with key trends at the top, so you can understand the state of hiring in seconds.', points: ['Key hiring metrics', 'Trends over the period', 'Open roles and candidates'], shot: 'dashboard', alt: 'Hiring dashboard overview' },
+      { eyebrow: 'Funnel', title: 'Find the stage where <em><span>candidates drop off.</span></em>', text: 'The funnel shows how many candidates reach each stage, from applied to hired, so you can see where to improve.', points: ['Applied to hired funnel', 'AI screened and interviewed counts', 'Stage-by-stage comparison'], shot: 'pipeline', alt: 'Pipeline funnel by stage' },
+      { eyebrow: 'Action', title: 'Know what needs <em><span>attention today.</span></em>', text: 'Items such as expiring interview links, offers awaiting approval and candidates idle for a week are surfaced so nothing slips.', points: ['Needs-attention alerts', 'Direct links to act', 'Time to hire trend'], shot: 'offers', alt: 'Offers awaiting approval' },
+    ],
+    comparison: [['Metrics pulled from spreadsheets', 'Live hiring dashboard'], ['Time to hire estimated', 'Measured automatically'], ['Bottlenecks discovered late', 'Needs-attention alerts'], ['Reports built manually', 'Always up to date'], ['Opinions on what works', 'Data on every stage'], ['Separate reports per tool', 'One connected view']],
+    process: ['Hiring activity captured', 'Metrics calculated', 'Needs-attention surfaced', 'Team acts and improves'],
+    control: { eyebrow: 'Trustworthy insight', title: 'Clear metrics, <em><span>your decisions.</span></em>', text: 'The dashboard gives you the picture. Your team decides what to change.', points: ['Metrics based on your own hiring data', 'Visibility follows team permissions', 'Insight to support, not replace, judgment'] },
+    faqs: [
+      ['What can I see on the dashboard?', 'Open roles, candidates, AI interviews, offers out, the hiring funnel, time to hire and items needing attention.'],
+      ['Does it show time to hire?', 'Yes. Time to hire and its trend are tracked on the dashboard.'],
+      ['What does needs attention mean?', 'It highlights items such as expiring interview links, offers awaiting approval and candidates idle for several days.'],
+      ['Can I see the funnel by stage?', 'Yes. The funnel shows how many candidates reach each stage from applied to hired.'],
+      ['Is the data live?', 'Metrics are calculated from your hiring activity in Ralvie Hire.'],
+      ['Who can see the dashboard?', 'Access follows the permissions you set for your team.'],
+    ],
+  },
+};

@@ -1,0 +1,519 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import HireFinalCta from '../components/HireFinalCta.astro';
+import dashboardShot from '../assets/hire/hire-dashboard.svg';
+import jobsShot from '../assets/hire/hire-jobs.svg';
+import jobCreatorShot from '../assets/hire/hire-job-creator.svg';
+import interviewShot from '../assets/hire/hire-ai-interview.svg';
+import evaluationShot from '../assets/hire/hire-evaluation.svg';
+import pipelineShot from '../assets/hire/hire-pipeline.svg';
+import candidatesShot from '../assets/hire/hire-candidates.svg';
+import calendarShot from '../assets/hire/hire-calendar.svg';
+import offersShot from '../assets/hire/hire-offers.svg';
+import engageShot from '../assets/hire/hire-engage.svg';
+import '../styles/productivity.css';
+import '../styles/ralvie-product-ui.css';
+import '../styles/hire.css';
+
+const title = 'AI Hiring Software & Recruitment Platform | Ralvie Hire';
+const description =
+  'Ralvie Hire is AI recruiting software: AI job descriptions, automated interview scheduling, AI video interviews and candidate evaluation. Book a free demo.';
+
+const keyFeatures = [
+  ['sparkles', 'AI Job Description Generator', 'Create comprehensive, role-specific job descriptions in minutes, with responsibilities, qualifications and requirements generated from your hiring needs.'],
+  ['target', 'Intelligent Skill Identification', 'Automatically identify the technical, behavioral and professional skills each role needs, so evaluation criteria are clear from day one.'],
+  ['chat', 'AI-Generated Interview Questions', 'Generate relevant, role-specific interview questions aligned with job requirements, skills and competencies.'],
+  ['calendar', 'Automated Interview Scheduling', 'Eliminate repetitive scheduling with AI-powered coordination that cuts the back-and-forth between candidates and recruiters.'],
+  ['monitor', 'AI-Powered Video Interviews', 'Run structured video interviews without a recruiter in the room. AI asks role-specific questions and captures every answer.'],
+  ['chart-bar', 'Intelligent Candidate Evaluation', 'Evaluate responses against predefined skills, competencies and job requirements to produce structured assessment insights.'],
+  ['users', 'Centralized Candidate Management', 'Access candidate information, interview results and evaluation records in one unified recruitment workspace.'],
+  ['shield-check', 'Human-Controlled Decisions', 'Review AI-generated assessments and candidate insights while keeping complete control of every final hiring decision.'],
+];
+
+const benefits = [
+  ['clock', 'Reduce Time to Hire', 'Accelerate recruitment by automating job creation, interview scheduling, interviews and candidate evaluation.'],
+  ['bolt', 'Minimize Recruitment Workload', 'Cut repetitive administrative tasks so recruiters can focus on strategic hiring.'],
+  ['users', 'Interview More Candidates', 'Scale interview capacity without increasing the time your team spends on individual interviews.'],
+  ['check', 'Improve Evaluation Consistency', 'Assess every candidate with structured questions and standardized, role-specific criteria.'],
+  ['heart', 'Enhance Candidate Experience', 'Give candidates a streamlined process and remove unnecessary scheduling delays.'],
+  ['chart-bar', 'Make Data-Informed Decisions', 'Use structured interview assessments and candidate insights to support better hires.'],
+  ['building', 'Scale Recruitment Operations', 'Manage growing hiring volume with AI-powered workflows and no extra operational complexity.'],
+  ['shield-check', 'Maintain Human Oversight', 'Use AI for recruitment assistance while final hiring decisions stay with your team.'],
+];
+
+const audiences = [
+  ['user', 'HR Professionals', 'Simplify recruitment operations, automate repetitive tasks and improve hiring efficiency.'],
+  ['users', 'Talent Acquisition Teams', 'Manage interviews at scale and focus on engaging qualified candidates.'],
+  ['briefcase', 'Hiring Managers', 'Evaluate candidates against role-specific requirements and decide with more confidence.'],
+  ['building', 'Recruitment Agencies', 'Handle multiple hiring requirements and streamline candidate interviews and assessments.'],
+  ['bolt', 'Startups & Growing Businesses', 'Build efficient, scalable recruitment without adding administrative overhead.'],
+  ['globe', 'Enterprises', 'Standardize recruitment workflows and candidate evaluations across departments and teams.'],
+];
+
+const comparison = [
+  ['Job descriptions', 'Manual job description creation', 'AI-generated job descriptions'],
+  ['Skill identification', 'Manual skill identification', 'AI-powered skill identification'],
+  ['Interview preparation', 'Time-consuming interview preparation', 'AI-generated interview questions'],
+  ['Scheduling', 'Back-and-forth interview scheduling', 'Automated interview scheduling'],
+  ['First-round interviews', 'Recruiter-led initial interviews', 'AI-powered video interviews'],
+  ['Candidate evaluation', 'Manual candidate evaluation', 'AI-powered structured assessments'],
+  ['Candidate data', 'Scattered candidate information', 'Centralized candidate records'],
+  ['Overall workflow', 'Time-intensive recruitment workflows', 'Streamlined AI-powered recruitment'],
+];
+
+const faqs = [
+  ['What is Ralvie Hire?', 'Ralvie Hire is an AI-powered recruitment platform that simplifies job creation, interview scheduling, video interviews and candidate evaluation.'],
+  ['Can Ralvie Hire automatically create job descriptions?', 'Yes. Ralvie Hire uses AI to generate job descriptions, identify relevant skills and create interview questions based on your hiring requirements.'],
+  ['Can AI automatically schedule candidate interviews?', 'Yes. Ralvie Hire automates interview scheduling, helping reduce manual coordination and administrative effort.'],
+  ['Does Ralvie Hire conduct video interviews?', 'Yes. Ralvie Hire conducts AI-powered video interviews using structured questions aligned with the job role and hiring requirements.'],
+  ['How does AI evaluate candidates?', 'AI evaluates candidate interview responses against predefined skills, competencies and job-specific criteria to generate structured assessment insights.'],
+  ['Can recruiters customize AI-generated interview questions?', 'Yes. Hiring teams can review and refine AI-generated interview questions to align them with their specific recruitment requirements.'],
+  ['Does Ralvie Hire replace human recruiters?', 'No. Ralvie Hire assists recruiters by automating repetitive recruitment activities and providing structured candidate insights. Final hiring decisions remain with your hiring team.'],
+  ['Who can use Ralvie Hire?', 'Ralvie Hire is designed for HR professionals, talent acquisition teams, hiring managers, recruitment agencies, startups and enterprises.'],
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Ralvie Hire',
+  applicationCategory: 'BusinessApplication',
+  applicationSubCategory: 'Recruiting software',
+  operatingSystem: 'Web',
+  description,
+  url: 'https://www.ralvie.ai/hire/',
+  provider: { '@type': 'Organization', name: 'Ralvie AI', url: 'https://www.ralvie.ai' },
+  featureList: [
+    'AI job description generator',
+    'AI skill identification',
+    'AI interview question generation',
+    'Automated interview scheduling',
+    'AI video interviews',
+    'AI candidate evaluation',
+    'Candidate pipeline and applicant tracking',
+    'Email and WhatsApp candidate engagement',
+  ],
+};
+const half = Math.max(1, Math.ceil(faqs.length / 2) - 2);
+const leftFaqs = faqs.slice(0, half);
+const rightFaqs = faqs.slice(half);
+---
+
+<Layout title={title} description={description} theme="light" showScene={false}>
+  <Header title="Ralvie AI" theme="light" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(softwareSchema)} />
+  <main class="productivity-page hire-page">
+    <!-- 1. Hero -->
+    <section class="hire-hero">
+      <div class="hire-hero-aurora" aria-hidden="true"></div>
+      <div class="productivity-shell hire-hero-grid">
+        <div class="hire-hero-copy">
+          <span class="hire-hero-badge"><i></i>AI-Powered Recruitment &amp; Interview Automation</span>
+          <h1>Hire Smarter. Interview Faster. Find the <em>Right Talent.</em></h1>
+          <p>
+            Transform your recruitment process with AI-powered job creation, automated interview scheduling,
+            intelligent video interviews and structured candidate evaluation. Reduce manual effort and make more
+            informed hiring decisions with one unified platform.
+          </p>
+          <div class="hire-hero-actions">
+            <a class="hire-btn hire-btn-primary" href="https://me.ralvie.ai/auth/signup" target="_blank" rel="noopener noreferrer">Start Free Trial <Icon name="arrow-right" /></a>
+            <a class="hire-btn hire-btn-ghost" href="/book-demo"><Icon name="calendar" /> Book a Demo</a>
+          </div>
+        </div>
+        <div class="hire-hero-visual">
+          <img class="hire-hero-shot" src={dashboardShot.src} width="1360" height="920" alt="Ralvie Hire AI recruiting dashboard showing hiring funnel, open roles and candidate pipeline" loading="eager" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Product introduction -->
+    <section class="section soft-mesh" id="overview">
+      <div class="productivity-shell">
+        <div class="hire-intro">
+          <span class="eyebrow">Recruitment reimagined with AI</span>
+          <h2>Hiring the right talent shouldn&rsquo;t be <em>this slow.</em></h2>
+          <p>
+            Ralvie Hire combines artificial intelligence and recruitment automation to simplify your entire hiring
+            journey. From generating job descriptions and identifying relevant skills to scheduling interviews,
+            conducting AI-powered video interviews and evaluating candidates, it empowers your hiring team to focus on
+            finding the right talent.
+          </p>
+          <p>Let AI handle repetitive recruitment activities while you stay in control of every hiring decision.</p>
+          <div class="hire-pillars">
+            <span>AI recruiting software</span><span>Applicant tracking</span><span>AI candidate screening</span><span>Interview automation</span><span>Talent acquisition</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Key features -->
+    <section class="section" id="key-features">
+      <div class="productivity-shell">
+        <div class="section-heading centered">
+          <span class="eyebrow">Key features</span>
+          <h2>Everything you need for <em>intelligent recruitment.</em></h2>
+        </div>
+        <div class="capability-grid is-four" style="margin-top:3rem">
+          {keyFeatures.map(([icon, name, copy], i) => (
+            <article class={`capability-card tone-${i + 1}`}>
+              <span class="icon-box"><Icon name={icon} /></span>
+              <h3>{name}</h3>
+              <p>{copy}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Product tour: scroll-linked, sticky screen on the right -->
+    <section class="section soft-mesh hire-tour" id="product-tour">
+      <div class="productivity-shell hire-tour-grid">
+        <div class="hire-tour-steps">
+          <article class="hire-tour-step is-active" data-tour-step="0" id="jobs">
+            <div class="section-copy">
+          <span class="eyebrow">AI job creation</span>
+          <h2>Post a role in minutes, <em>not days.</em></h2>
+          <p>
+            Describe the role and let Ralvie Hire&rsquo;s AI job description generator draft responsibilities,
+            qualifications and requirements. It identifies the skills that matter and writes role-specific interview
+            questions you can review, edit and publish.
+          </p>
+          <ul class="check-list">
+            <li>AI-generated job descriptions and requirements</li>
+            <li>Automatic skill identification for clear evaluation criteria</li>
+            <li>Editable, role-specific interview questions</li>
+            <li>Track every open role, candidate count and stage in one view</li>
+          </ul>
+            </div>
+            <img class="hire-tour-inline" src={jobCreatorShot.src} width="1360" height="920" alt="Ralvie Hire AI job description generator with skills and interview questions" loading="lazy" />
+          </article>
+          <article class="hire-tour-step" data-tour-step="1">
+            <div class="section-copy">
+          <span class="eyebrow">Open roles at a glance</span>
+          <h2>Every job, every candidate, <em>one workspace.</em></h2>
+          <p>
+            See each opening with its candidate count, AI-interviewed and shortlisted totals, and how long it has been
+            open, so stalled roles never slip through.
+          </p>
+          <p>
+            Filter by status or department to focus on what matters today, and see which roles need more candidates before they become a problem.
+          </p>
+            <ul class="check-list">
+              <li>Candidate, AI-interviewed and shortlisted counts per role</li>
+              <li>Days open at a glance</li>
+              <li>Active and draft roles in one view</li>
+            </ul>
+            </div>
+            <img class="hire-tour-inline" src={jobsShot.src} width="1360" height="920" alt="Ralvie Hire jobs overview with candidates per role and progress" loading="lazy" />
+          </article>
+          <article class="hire-tour-step" data-tour-step="2" id="ai-interview">
+            <div class="section-copy">
+          <span class="eyebrow">Intelligent interview automation</span>
+          <h2>Let AI conduct the interview. <em>You make the decision.</em></h2>
+          <p>
+            Transform traditional interviews into a scalable recruitment experience. Ralvie Hire conducts AI-powered
+            video interviews based on your job requirements, asking candidates relevant questions and capturing their
+            responses for evaluation.
+          </p>
+          <ul class="check-list">
+            <li>Automated video interview conduction</li>
+            <li>Role-specific interview questions</li>
+            <li>Structured candidate assessments</li>
+            <li>Reduced recruiter dependency during interviews</li>
+            <li>Consistent evaluation criteria and centralized results</li>
+          </ul>
+          <p class="showcase-note">Spend less time on repetitive interviews and more time engaging promising candidates.</p>
+            </div>
+            <img class="hire-tour-inline" src={interviewShot.src} width="1360" height="920" alt="Ralvie Hire AI video interview with live transcript and real-time candidate scoring" loading="lazy" />
+          </article>
+          <article class="hire-tour-step" data-tour-step="3" id="candidate-evaluation">
+            <div class="section-copy">
+          <span class="eyebrow">Intelligent candidate insights</span>
+          <h2>Go beyond resumes. <em>Understand capabilities.</em></h2>
+          <p>
+            Make more informed hiring decisions with AI candidate evaluation. Ralvie Hire analyzes interview responses
+            against predefined job requirements and skills, so hiring teams see structured assessment insights, not
+            guesswork.
+          </p>
+          <ul class="check-list">
+            <li>Skill-based candidate evaluation</li>
+            <li>Job-specific assessment criteria</li>
+            <li>AI-generated interview insights and summaries</li>
+            <li>Candidate assessment records</li>
+            <li>Human-led final decision-making</li>
+          </ul>
+            </div>
+            <img class="hire-tour-inline" src={evaluationShot.src} width="1360" height="920" alt="Ralvie Hire AI candidate evaluation report with skill scores and AI summary" loading="lazy" />
+          </article>
+          <article class="hire-tour-step" data-tour-step="4" id="pipeline">
+            <div class="section-copy">
+          <span class="eyebrow">Hiring pipeline</span>
+          <h2>See every applicant <em>by stage.</em></h2>
+          <p>
+            A visual recruitment pipeline shows every open application from Applied to Hired. Drag candidates between
+            stages, spot stalled applicants early and keep each hiring process moving.
+          </p>
+          <p>
+            Every role gets its own board, so recruiters and hiring managers always know where a candidate stands and what needs to happen next, without chasing status updates over email.
+          </p>
+            <ul class="check-list">
+              <li>Visual board from Applied to Hired</li>
+              <li>Drag-and-drop stage changes</li>
+              <li>Stalled candidates surfaced automatically</li>
+              <li>Stage counts and average days in stage</li>
+            </ul>
+            </div>
+            <img class="hire-tour-inline" src={pipelineShot.src} width="1360" height="920" alt="Ralvie Hire candidate pipeline board by stage" loading="lazy" />
+          </article>
+          <article class="hire-tour-step" data-tour-step="5" id="candidates">
+            <div class="section-copy">
+          <span class="eyebrow">Centralized candidate management</span>
+          <h2>One record for every <em>candidate.</em></h2>
+          <p>
+            Candidate information, interview results and evaluation records live in a unified recruitment workspace.
+            Search, filter by AI fit score, compare candidates side by side and move people forward in bulk.
+          </p>
+          <p>
+            Stop hunting through spreadsheets and inboxes. Each profile keeps the resume, AI interview, evaluation and notes together, so anyone on the team can pick up the conversation with full context.
+          </p>
+            <ul class="check-list">
+              <li>Search and filter by role, stage or AI fit score</li>
+              <li>Side-by-side candidate comparison</li>
+              <li>Interview results and evaluation on one profile</li>
+              <li>Bulk actions to move people forward</li>
+            </ul>
+            </div>
+            <img class="hire-tour-inline" src={candidatesShot.src} width="1360" height="920" alt="Ralvie Hire centralized candidate database with AI fit scores" loading="lazy" />
+          </article>
+          <article class="hire-tour-step" data-tour-step="6" id="calendar">
+            <div class="section-copy">
+          <span class="eyebrow">Automated interview scheduling</span>
+          <h2>Goodbye, scheduling <em>back-and-forth.</em></h2>
+          <p>
+            AI coordinates AI and panel interviews for you, so candidates pick a time and your calendar stays
+            current. Fewer emails, fewer delays and a smoother candidate experience.
+          </p>
+          <p>
+            Share your availability once. Candidates choose a slot, invitations go out, reminders are sent and the calendar updates itself, whether the round is an AI interview or a panel with your team.
+          </p>
+            <ul class="check-list">
+              <li>AI and panel interviews in one calendar</li>
+              <li>Self-serve slot selection for candidates</li>
+              <li>Automatic invites and reminders</li>
+              <li>Fewer no-shows and reschedules</li>
+            </ul>
+            </div>
+            <img class="hire-tour-inline" src={calendarShot.src} width="1360" height="920" alt="Ralvie Hire interview calendar with AI and panel interviews" loading="lazy" />
+          </article>
+          <article class="hire-tour-step" data-tour-step="7" id="engage">
+            <div class="section-copy">
+          <span class="eyebrow">Candidate engagement</span>
+          <h2>Keep candidates informed on <em>email and WhatsApp.</em></h2>
+          <p>
+            Send application confirmations, interview invites, reminders and offer updates from editable email
+            templates, and continue the conversation on WhatsApp. Candidates stay engaged without extra effort from
+            your team.
+          </p>
+          <p>
+            Consistent communication is the easiest way to keep good candidates engaged. Set templates once and reuse them at every stage, in the channel candidates actually reply on.
+          </p>
+            <ul class="check-list">
+              <li>Editable email templates for every stage</li>
+              <li>WhatsApp follow-ups and quick replies</li>
+              <li>Delivery and read status on each message</li>
+              <li>Interview reminders sent automatically</li>
+            </ul>
+            </div>
+            <img class="hire-tour-inline" src={engageShot.src} width="1360" height="920" alt="Ralvie Hire candidate engagement with email templates and WhatsApp" loading="lazy" />
+          </article>
+          <article class="hire-tour-step" data-tour-step="8" id="offers">
+            <div class="section-copy">
+          <span class="eyebrow">Offer management</span>
+          <h2>Draft, approve and track <em>every offer.</em></h2>
+          <p>
+            Prepare offers once a candidate has interviewed, route anything outside the salary band for approval and
+            follow each offer from draft to accepted.
+          </p>
+          <p>
+            Offers stay consistent and compliant. Anything outside the approved salary band is routed to the right approver before it reaches the candidate, and you see exactly where each offer stands.
+          </p>
+            <ul class="check-list">
+              <li>Offer drafts from interview outcomes</li>
+              <li>Approval routing for out-of-band offers</li>
+              <li>Status from draft to sent to accepted</li>
+              <li>Acceptance rate tracked over time</li>
+            </ul>
+            </div>
+            <img class="hire-tour-inline" src={offersShot.src} width="1360" height="920" alt="Ralvie Hire offer management with approval status" loading="lazy" />
+          </article>
+          <article class="hire-tour-step" data-tour-step="9" id="dashboard">
+            <div class="section-copy">
+          <span class="eyebrow">Recruitment analytics</span>
+          <h2>Make data-informed <em>hiring decisions.</em></h2>
+          <p>
+            Track your funnel, time to hire and the items that need attention. Structured interview assessments and
+            clear hiring metrics help your team improve every hiring cycle.
+          </p>
+          <p>
+            See where candidates drop off, which roles are slow and where AI is saving the most time, then act on it before a vacancy turns into a lost quarter.
+          </p>
+            <ul class="check-list">
+              <li>Hiring funnel from applied to hired</li>
+              <li>Time to hire and acceptance rate</li>
+              <li>Needs-attention alerts for stalled work</li>
+              <li>Interview and evaluation trends</li>
+            </ul>
+            </div>
+            <img class="hire-tour-inline" src={dashboardShot.src} width="1360" height="920" alt="Ralvie Hire recruitment analytics dashboard" loading="lazy" />
+          </article>
+        </div>
+        <div class="hire-tour-stage" aria-hidden="false">
+          <div class="hire-tour-frame">
+            <img class="hire-tour-shot is-active" data-tour-shot="0" src={jobCreatorShot.src} width="1360" height="920" alt="Ralvie Hire AI job description generator with skills and interview questions" loading="eager" decoding="async" />
+            <img class="hire-tour-shot" data-tour-shot="1" src={jobsShot.src} width="1360" height="920" alt="Ralvie Hire jobs overview with candidates per role and progress" loading="eager" decoding="async" />
+            <img class="hire-tour-shot" data-tour-shot="2" src={interviewShot.src} width="1360" height="920" alt="Ralvie Hire AI video interview with live transcript and real-time candidate scoring" loading="lazy" decoding="async" />
+            <img class="hire-tour-shot" data-tour-shot="3" src={evaluationShot.src} width="1360" height="920" alt="Ralvie Hire AI candidate evaluation report with skill scores and AI summary" loading="lazy" decoding="async" />
+            <img class="hire-tour-shot" data-tour-shot="4" src={pipelineShot.src} width="1360" height="920" alt="Ralvie Hire candidate pipeline board by stage" loading="lazy" decoding="async" />
+            <img class="hire-tour-shot" data-tour-shot="5" src={candidatesShot.src} width="1360" height="920" alt="Ralvie Hire centralized candidate database with AI fit scores" loading="lazy" decoding="async" />
+            <img class="hire-tour-shot" data-tour-shot="6" src={calendarShot.src} width="1360" height="920" alt="Ralvie Hire interview calendar with AI and panel interviews" loading="lazy" decoding="async" />
+            <img class="hire-tour-shot" data-tour-shot="7" src={engageShot.src} width="1360" height="920" alt="Ralvie Hire candidate engagement with email templates and WhatsApp" loading="lazy" decoding="async" />
+            <img class="hire-tour-shot" data-tour-shot="8" src={offersShot.src} width="1360" height="920" alt="Ralvie Hire offer management with approval status" loading="lazy" decoding="async" />
+            <img class="hire-tour-shot" data-tour-shot="9" src={dashboardShot.src} width="1360" height="920" alt="Ralvie Hire recruitment analytics dashboard" loading="lazy" decoding="async" />
+          </div>
+          <div class="hire-tour-dots" aria-hidden="true"><i data-tour-dot="0" class="is-active"></i><i data-tour-dot="1"></i><i data-tour-dot="2"></i><i data-tour-dot="3"></i><i data-tour-dot="4"></i><i data-tour-dot="5"></i><i data-tour-dot="6"></i><i data-tour-dot="7"></i><i data-tour-dot="8"></i><i data-tour-dot="9"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Business benefits -->
+    <section class="section" id="benefits">
+      <div class="productivity-shell">
+        <div class="section-heading centered">
+          <span class="eyebrow">Business benefits</span>
+          <h2>Better hiring. Less effort. <em>Greater efficiency.</em></h2>
+        </div>
+        <div class="capability-grid is-four" style="margin-top:3rem">
+          {benefits.map(([icon, name, copy], i) => (
+            <article class={`capability-card tone-${i + 1}`}>
+              <span class="icon-box"><Icon name={icon} /></span>
+              <h3>{name}</h3>
+              <p>{copy}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Who is it for -->
+    <section class="section soft-mesh" id="who-is-it-for">
+      <div class="productivity-shell">
+        <div class="section-heading centered">
+          <span class="eyebrow">Who is it for?</span>
+          <h2>Built for every <em>hiring team.</em></h2>
+        </div>
+        <div class="audience-grid">
+          {audiences.map(([icon, name, copy], i) => (
+            <article class={`audience-card tone-${i + 1}`}>
+              <span class="icon-box"><Icon name={icon} /></span>
+              <h3>{name}</h3>
+              <p>{copy}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Comparison -->
+    <section class="section comparison-section">
+      <div class="productivity-shell">
+        <div class="section-heading centered">
+          <span class="eyebrow">Traditional hiring vs. Ralvie Hire</span>
+          <h2>Move beyond <em>traditional recruitment.</em></h2>
+        </div>
+        <div class="comparison-table">
+          <div class="table-row table-head"><span>Capability</span><span>Traditional hiring</span><span>Ralvie Hire</span></div>
+          {comparison.map(([cap, old, next]) => (
+            <div class="table-row">
+              <span>{cap}</span>
+              <span>{old}</span>
+              <span class="positive"><Icon name="check" /> {next}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Why Ralvie Hire -->
+    <section class="section soft-mesh" id="why-ralvie-hire">
+      <div class="productivity-shell">
+        <div class="why-card glass-panel">
+          <span class="eyebrow">Why Ralvie Hire?</span>
+          <h2>AI that empowers recruiters, <em>not replaces them.</em></h2>
+          <p>
+            Ralvie Hire combines intelligent automation with human expertise to create a more efficient recruitment
+            experience. By automating time-consuming activities, conducting intelligent interviews and generating
+            structured candidate insights, it helps hiring teams focus on what matters most: finding the right people
+            for their organization.
+          </p>
+          <strong>One platform. Intelligent interviews. Smarter hiring decisions.</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FAQ -->
+    <section class="section faq-section" id="faq">
+      <div class="productivity-shell faq-layout" data-faq-manual-columns>
+        <div class="faq-column">
+          <div class="section-heading">
+            <span class="eyebrow">Frequently asked questions</span>
+            <h2>Everything you need to know about <em>Ralvie Hire.</em></h2>
+            <p>Looking for something specific? Book a demo and we&rsquo;ll walk through your hiring workflow.</p>
+          </div>
+          <div class="faq-list">
+            {leftFaqs.map(([q, a], i) => (
+              <details open={i === 0}><summary>{q}<span>+</span></summary><p>{a}</p></details>
+            ))}
+          </div>
+        </div>
+        <div class="faq-column">
+          <div class="faq-list">
+            {rightFaqs.map(([q, a]) => (
+              <details><summary>{q}<span>+</span></summary><p>{a}</p></details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Final CTA -->
+    <HireFinalCta />
+  </main>
+  <Footer theme="light" />
+  <script>
+    const tourSteps = Array.from(document.querySelectorAll('[data-tour-step]'));
+    const tourShots = Array.from(document.querySelectorAll('[data-tour-shot]'));
+    const tourDots = Array.from(document.querySelectorAll('[data-tour-dot]'));
+    if (tourSteps.length && 'IntersectionObserver' in window) {
+      let current = 0;
+      const show = (i) => {
+        if (i === current) return;
+        current = i;
+        tourShots.forEach((el, n) => el.classList.toggle('is-active', n === i));
+        tourDots.forEach((el, n) => el.classList.toggle('is-active', n === i));
+        tourSteps.forEach((el, n) => el.classList.toggle('is-active', n === i));
+      };
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) show(Number((e.target as HTMLElement).dataset.tourStep)); });
+      }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+      tourSteps.forEach((el) => io.observe(el));
+    }
+  </script>
+</Layout>

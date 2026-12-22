@@ -1,0 +1,160 @@
+/* Ralvie Hire overview page: additions on top of productivity.css */
+.hire-page .hire-intro { max-width: 860px; margin: 0 auto; text-align: center; }
+.hire-page .hire-intro p { margin-top: 1.4rem; }
+.hire-page .hire-pillars { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: 2rem; }
+.hire-page .hire-pillars span { padding: .6rem 1.1rem; border: 1px solid rgba(113,107,178,.18); border-radius: 999px; background: rgba(255,255,255,.75); color: #4a4f7a; font-size: .88rem; font-weight: 700; backdrop-filter: blur(10px); }
+
+.hire-page .capability-grid.is-four { grid-template-columns: repeat(4, 1fr); }
+.hire-page .capability-grid.is-four .capability-card { min-height: 0; padding: 24px; }
+.hire-page .capability-grid.is-four .capability-card h3 { font-size: 18px; }
+.hire-page .tone-7 .icon-box { background: #ffe9d2; color: #b4560c; }
+.hire-page .tone-8 .icon-box { background: #d9f5ea; color: #12805c; }
+
+/* seven-step workflow */
+.hire-page #hire-how .steps-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.hire-page #hire-how .step-card { flex: 0 1 calc(25% - 14px); min-width: 230px; }
+
+.hire-page .audience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 3rem; }
+.hire-page .audience-card { padding: 28px; border: 1px solid rgba(113,107,178,.14); border-radius: 24px; background: rgba(255,255,255,.82); box-shadow: 0 16px 45px rgba(43,46,92,.08); backdrop-filter: blur(14px); }
+.hire-page .audience-card h3 { margin-top: 22px; font-size: 20px; }
+.hire-page .audience-card p { margin-top: 10px; color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+
+.hire-page .check-list { display: grid; gap: 12px; margin: 26px 0 0; padding: 0; list-style: none; }
+.hire-page .check-list li { display: flex; align-items: flex-start; gap: 12px; color: #3b3f66; font-size: 15.5px; font-weight: 600; line-height: 1.5; }
+.hire-page .check-list li::before { content: ''; flex: 0 0 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: linear-gradient(135deg, #4a6cf3, #7b5cf0) no-repeat center / 100%; -webkit-mask: none; box-shadow: 0 4px 10px rgba(88,92,240,.3); }
+.hire-page .check-list li { position: relative; }
+.hire-page .check-list li::after { content: ''; position: absolute; left: 7px; top: 7px; width: 8px; height: 4.5px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translate(1px, -1px); }
+
+.hire-page .showcase-note { margin-top: 1.4rem; color: #5d6288; font-size: .95rem; font-weight: 600; }
+.hire-page .text-link { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.6rem; color: #4d3cc2; font-weight: 700; }
+.hire-page .text-link svg { width: 1rem; height: 1rem; }
+
+.hire-page .showcase-shot { display: block; width: 100%; height: auto; border-radius: 17px; }
+.hire-page .hire-hero-shot { display: block; width: 100%; height: auto; border-radius: 22px; }
+
+.hire-page .why-card { max-width: 980px; margin: 0 auto; padding: clamp(32px, 5vw, 64px); border-radius: 32px; text-align: center; }
+.hire-page .why-card h2 { font-size: clamp(34px, 4vw, 54px); line-height: 1.08; letter-spacing: -0.04em; }
+.hire-page .why-card p { margin: 1.4rem auto 0; max-width: 760px; color: var(--muted); font-size: 17px; line-height: 1.75; }
+.hire-page .why-card strong { display: block; margin-top: 2rem; color: #4d3cc2; font-size: 1.15rem; }
+
+@media (max-width: 1100px) {
+  .hire-page .capability-grid.is-four { grid-template-columns: repeat(2, 1fr); }
+  .hire-page .audience-grid { grid-template-columns: repeat(2, 1fr); }
+  .hire-page #hire-how .step-card { flex-basis: calc(50% - 9px); }
+}
+@media (max-width: 680px) {
+  .hire-page .capability-grid.is-four, .hire-page .audience-grid { grid-template-columns: 1fr; }
+  .hire-page #hire-how .step-card { flex-basis: 100%; }
+}
+
+/* hero + intro headings */
+.hire-page.productivity-page .productivity-hero-reference .hero-copy h1 { font-size: clamp(34px, 4.1vw, 58px); }
+.hire-page .productivity-hero-reference { padding-bottom: 5rem; }
+.hire-page .hire-intro h2 { margin-top: 15px; font-size: clamp(37px, 4.2vw, 58px); line-height: 1.05; letter-spacing: -0.045em; }
+.hire-page .hire-intro p { color: var(--muted); font-size: 17px; line-height: 1.75; }
+.hire-page .why-card .eyebrow { display: inline-flex; }
+
+/* Hire screens carry their own mesh background: remove the outer wrapper card */
+.hire-page .media-card.workspace-preview,
+.hire-page .hero-visual.glass-panel {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.hire-page .media-card.workspace-preview::before,
+.hire-page .media-card.workspace-preview::after,
+.hire-page .hero-visual.glass-panel::before,
+.hire-page .hero-visual.glass-panel::after { display: none !important; }
+.hire-page .showcase-shot, .hire-page .hire-hero-shot { border-radius: 28px; }
+
+/* ===== Hire hero: light aurora, split layout (distinct from the centred productivity hero) ===== */
+.hire-page .hire-hero { position: relative; overflow: hidden; isolation: isolate; padding: clamp(96px, 8vw, 112px) 0 clamp(56px, 6vw, 84px); color: #1b2250; background: #f6fbff; }
+.hire-page .hire-hero-aurora { position: absolute; inset: 0; z-index: -1; background:
+  radial-gradient(55% 55% at 88% 15%, rgba(123,92,240,.28), transparent 65%),
+  radial-gradient(45% 50% at 8% 90%, rgba(74,108,243,.22), transparent 65%),
+  radial-gradient(40% 40% at 50% 105%, rgba(167,139,250,.22), transparent 65%),
+  linear-gradient(160deg, #f8f9ff 0%, #f1f3ff 55%, #f5f0ff 100%); }
+.hire-page .hire-hero-aurora::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(88,92,240,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(88,92,240,.06) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(70% 70% at 50% 40%, #000, transparent); mask-image: radial-gradient(70% 70% at 50% 40%, #000, transparent); }
+.hire-page .hire-hero-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr); align-items: center; gap: clamp(32px, 4vw, 64px); }
+.hire-page .hire-hero-copy { text-align: left; }
+.hire-page .hire-hero-badge { display: inline-flex; align-items: center; gap: .6rem; padding: .5rem 1rem; border: 1px solid rgba(88,92,240,.28); border-radius: 999px; background: rgba(255,255,255,.7); color: #4d3cc2; font-size: .82rem; font-weight: 700; letter-spacing: .02em; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.hire-page .hire-hero-badge i { width: 8px; height: 8px; border-radius: 50%; background: #6a5cf0; box-shadow: 0 0 0 4px rgba(106,92,240,.2); }
+.hire-page .hire-hero h1 { margin: 1.4rem 0 0; color: #0f1738; font-size: clamp(37px, 4.2vw, 58px); line-height: 1.05; letter-spacing: -0.045em; font-weight: 400; text-align: left; }
+.hire-page .hire-hero h1 em { font-style: normal; background: linear-gradient(90deg, #4a6cf3, #7b5cf0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hire-page .hire-hero p { margin-top: 1.5rem; max-width: 560px; color: #4a5378; font-size: 1.08rem; line-height: 1.7; text-align: left; }
+.hire-page .hire-hero-actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 2.1rem; }
+.hire-page .hire-btn { display: inline-flex; align-items: center; gap: .6rem; padding: .95rem 1.6rem; border-radius: 14px; font-weight: 700; font-size: 1rem; transition: transform .2s, box-shadow .2s; }
+.hire-page .hire-btn svg { width: 1.1rem; height: 1.1rem; }
+.hire-page .hire-btn:hover { transform: translateY(-2px); }
+.hire-page .hire-btn-primary { background: linear-gradient(135deg, #4a6cf3, #7b5cf0); color: #fff; box-shadow: 0 12px 28px rgba(88,92,240,.32); }
+.hire-page .hire-btn-ghost { border: 1px solid rgba(15,23,56,.16); background: rgba(255,255,255,.7); color: #0f1738; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.hire-page .hire-hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-top: 2.6rem; max-width: 560px; }
+.hire-page .hire-hero-stats div { padding: 1rem 1.1rem; border: 1px solid rgba(255,255,255,.9); border-radius: 18px; background: linear-gradient(145deg, rgba(255,255,255,.85), rgba(255,255,255,.5)); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 10px 28px rgba(40,70,120,.1), inset 0 1px 0 #fff; }
+.hire-page .hire-hero-stats strong { display: block; color: #0f1738; font-size: 1.7rem; font-weight: 700; line-height: 1; }
+.hire-page .hire-hero-stats small { color: #4a6cf3; font-size: .9rem; font-weight: 600; }
+.hire-page .hire-hero-stats span { display: block; margin-top: .45rem; color: #5a638a; font-size: .78rem; font-weight: 600; }
+.hire-page .hire-hero-visual { position: relative; }
+.hire-page .hire-hero-visual::before { content: ""; position: absolute; inset: 8% -4% -6% 8%; z-index: -1; border-radius: 40px; background: linear-gradient(135deg, rgba(74,108,243,.35), rgba(123,92,240,.28)); filter: blur(60px); }
+.hire-page .hire-hero-visual .hire-hero-shot { border-radius: 28px; box-shadow: 0 30px 70px rgba(40,60,120,.22), 0 0 0 1px rgba(255,255,255,.8); }
+@media (max-width: 960px) {
+  .hire-page .hire-hero-grid { grid-template-columns: 1fr; }
+  .hire-page .hire-hero-stats { max-width: none; }
+}
+@media (max-width: 520px) { .hire-page .hire-hero-stats { grid-template-columns: 1fr; } }
+
+/* ===== Product tour: scrolling copy left, sticky screen right ===== */
+.hire-page .hire-tour { padding-block: clamp(40px, 6vw, 80px); }
+.hire-page .hire-tour-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.hire-page .hire-tour-step { display: flex; align-items: center; min-height: 82vh; opacity: .35; transition: opacity .6s ease; scroll-margin-top: 120px; }
+.hire-page .hire-tour-step.is-active { opacity: 1; }
+.hire-page .hire-tour-step .section-copy { max-width: 540px; }
+.hire-page .hire-tour-inline { display: none; }
+.hire-page .hire-tour-stage { position: sticky; top: calc(50vh - min(21vw, 300px)); align-self: start; }
+.hire-page .hire-tour-frame { position: relative; aspect-ratio: 1360 / 920; border-radius: 28px; box-shadow: 0 30px 70px rgba(60,60,140,.18); }
+.hire-page .hire-tour-shot { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 28px; opacity: 0; transform: scale(.985); transition: opacity .8s cubic-bezier(.4,0,.2,1), transform .8s cubic-bezier(.4,0,.2,1); will-change: opacity, transform; pointer-events: none; }
+.hire-page .hire-tour-shot.is-active { opacity: 1; transform: none; }
+.hire-page .hire-tour-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+.hire-page .hire-tour-dots i { width: 8px; height: 8px; border-radius: 99px; background: rgba(88,92,240,.22); transition: width .4s ease, background .4s ease; }
+.hire-page .hire-tour-dots i.is-active { width: 26px; background: linear-gradient(90deg, #4a6cf3, #7b5cf0); }
+@media (max-width: 900px) {
+  .hire-page .hire-tour-grid { grid-template-columns: 1fr; }
+  .hire-page .hire-tour-stage { display: none; }
+  .hire-page .hire-tour-step { display: block; min-height: 0; opacity: 1; padding: 36px 0; }
+  .hire-page .hire-tour-inline { display: block; width: 100%; height: auto; margin-top: 24px; border-radius: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .hire-page .hire-tour-shot, .hire-page .hire-tour-step { transition: none; } }
+
+/* overflow:hidden on the page wrapper would break position:sticky; clip does not */
+main.productivity-page.hire-page { overflow: visible; overflow-x: clip; }
+
+/* tour: smaller navy titles, screen kept clear of the header */
+.hire-page .hire-tour-step h2 { font-size: clamp(22px, 2vw, 28px); line-height: 1.25; letter-spacing: -0.02em; font-weight: 700; color: #17204a; }
+.hire-page .hire-tour-step h2 em { color: inherit; background: none; -webkit-text-fill-color: currentColor; font-style: normal; }
+.hire-page .hire-tour-stage { top: 110px; }
+
+/* tour: description sizes (single source of truth) */
+.hire-page .hire-tour-step .section-copy p { font-size: 14px !important; line-height: 1.65; margin-top: .9rem; }
+.hire-page .hire-tour-step .section-copy p.showcase-note { font-size: 14px !important; font-weight: 600; }
+.hire-page .hire-tour-step .check-list { gap: 9px; margin-top: 18px; }
+.hire-page .hire-tour-step .check-list li { font-size: 13.5px !important; }
+
+.hire-page .faq-layout .section-heading { position: static; }
+
+/* Lighter hero backgrounds */
+.hire-page .hire-hero-aurora { background:
+  radial-gradient(55% 55% at 88% 15%, rgba(123,92,240,.12), transparent 65%),
+  radial-gradient(45% 50% at 8% 90%, rgba(74,108,243,.09), transparent 65%),
+  radial-gradient(40% 40% at 50% 105%, rgba(167,139,250,.09), transparent 65%),
+  linear-gradient(160deg, #fdfdff 0%, #f9faff 55%, #fbf9ff 100%); }
+.hire-page .hire-hero-aurora::after { opacity: .5; }
+.hire-page .hire-hero-visual::before { opacity: .5; }
+.hf-page .pf-hero { background: linear-gradient(145deg, #fff 8%, #fcfcff 60%, #f8f7ff); }
+.hf-page .pf-hero .pf-mesh i { opacity: .12 !important; }
+.hf-page .pf-hero .pf-mesh i:nth-child(3) { opacity: .06 !important; }
+
+/* Lighter benefit cards on Hire feature pages */
+.hf-page .pf-highlight { background: linear-gradient(145deg, #fff, color-mix(in srgb, var(--card-tint) 30%, #fff)); box-shadow: 0 12px 30px rgba(42, 48, 92, .05); }
+.hf-page .pf-highlight:after { opacity: .06; }

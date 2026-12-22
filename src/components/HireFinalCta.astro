@@ -1,0 +1,38 @@
+---
+import Icon from './Icon.astro';
+---
+<section class="productivity-shared-cta" id="get-started">
+  <div class="cta-glow cta-glow-left" aria-hidden="true"></div>
+  <div class="cta-glow cta-glow-center" aria-hidden="true"></div>
+  <div class="cta-inner">
+    <span class="cta-pill">Ralvie Hire</span>
+    <h2><span>Your Next Great Hire</span><span class="gradient-line">Starts Here</span></h2>
+    <p>Automate recruitment, conduct intelligent AI interviews and make more informed hiring decisions with Ralvie Hire. Spend less time managing the hiring process and more time building your team.</p>
+    <div class="cta-actions">
+      <a href="https://me.ralvie.ai/auth/signup" target="_blank" rel="noopener noreferrer" class="cta-primary">Start Free Trial <Icon name="arrow-right" /></a>
+      <a href="/book-demo" class="cta-secondary"><Icon name="calendar" /> Book a Demo</a>
+    </div>
+    <small>Faster hiring. Structured interviews. Human-controlled decisions.</small>
+  </div>
+</section>
+
+<style>
+  .productivity-shared-cta{position:relative;isolation:isolate;overflow:hidden;padding:7rem 1.5rem;background:linear-gradient(120deg,#25234f 0%,#132657 49%,#111b42 100%);color:#fff;text-align:center}
+  .cta-glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none}
+  .cta-glow-left{left:-8%;top:-30%;width:520px;height:520px;background:rgba(123,92,240,.38)}
+  .cta-glow-center{right:-6%;bottom:-40%;width:560px;height:560px;background:rgba(74,108,243,.34)}
+  .cta-inner{max-width:880px;margin:0 auto}
+  .cta-pill{display:inline-block;padding:.5rem 1.1rem;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.1);color:#d9d4ff;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(10px)}
+  .productivity-shared-cta h2{display:grid;gap:.1em;margin:2rem 0 0;font-size:clamp(2.6rem,5.2vw,4.4rem);font-weight:700;line-height:1.05;letter-spacing:-.04em}
+  .productivity-shared-cta h2>span{display:block}
+  .gradient-line{background:linear-gradient(90deg,#8aa0ff,#b79dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .productivity-shared-cta p{max-width:720px;margin:1.6rem auto 0;color:#c7cdee;font-size:1.1rem;line-height:1.75}
+  .cta-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-top:2.4rem}
+  .cta-primary,.cta-secondary{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.8rem;border-radius:14px;font-size:1rem;font-weight:700;transition:transform .2s,box-shadow .2s,filter .2s}
+  .cta-primary{background:linear-gradient(135deg,#4a6cf3,#7b5cf0);color:#fff;box-shadow:0 14px 34px rgba(88,92,240,.4)}
+  .cta-secondary{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;backdrop-filter:blur(10px)}
+  .cta-primary:hover,.cta-secondary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+  .cta-primary :global(svg),.cta-secondary :global(svg){width:1.1rem;height:1.1rem}
+  .productivity-shared-cta small{display:block;margin-top:1.8rem;color:#9fa7d6;font-size:.92rem}
+  @media(max-width:640px){.productivity-shared-cta{padding:5rem 1.25rem}.productivity-shared-cta h2{font-size:2.55rem}}
+</style>

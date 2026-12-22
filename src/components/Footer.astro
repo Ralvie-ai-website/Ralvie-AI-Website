@@ -29,6 +29,10 @@ const productGroups = [
     ],
   },
 ];
+const hireGroup = {
+  title: 'Ralvie AI Hire',
+  links: ['Jobs', 'AI Interview', 'Pipeline', 'Candidates', 'Offers', 'Calendar', 'Engage', 'Dashboard'],
+};
 const solutionGroups = [
   {
     title: 'Productivity',
@@ -98,7 +102,18 @@ const productivityLinks: Record<string, string> = {
   'Education institutions': '/frontdesk/industries/education-institutions',
   'Financial services': '/frontdesk/industries/financial-services',
 };
-const hrefFor = (link: string) =>
+const hireLinks: Record<string, string> = {
+  Jobs: '/hire/jobs',
+  'AI Interview': '/hire/ai-interview',
+  Pipeline: '/hire/pipeline',
+  Candidates: '/hire/candidates',
+  Offers: '/hire/offers',
+  Calendar: '/hire/calendar',
+  Engage: '/hire/engage',
+  Dashboard: '/hire/dashboard',
+};
+const hrefFor = (link: string, group = '') =>
+  (group === 'Ralvie AI Hire' ? hireLinks[link] : undefined) ??
   productivityLinks[link] ??
   (link === 'AI Phone Receptionist'
     ? '/ai-phone-receptionist'
@@ -134,14 +149,14 @@ const hrefFor = (link: string) =>
           <div class="footer__group">
             <>
               <h3>
-                <a href={group.title === 'Ralvie AI Productivity' ? '/productivity' : '/frontdesk'}>
+                <a href={group.title === 'Ralvie AI Productivity' ? '/productivity' : group.title === 'Ralvie AI Hire' ? '/hire' : '/frontdesk'}>
                   {group.title}
                 </a>
               </h3>
               <ul>
                 {group.links.map((link) => (
                   <li>
-                    <a href={hrefFor(link)}>{link}</a>
+                    <a href={hrefFor(link, group.title)}>{link}</a>
                   </li>
                 ))}
               </ul>
@@ -176,6 +191,10 @@ const hrefFor = (link: string) =>
     </div>
 
     <div class="footer__column">
+      <div class="footer__group">
+        <h3><a href="/hire">{hireGroup.title}</a></h3>
+        <ul>{hireGroup.links.map((link) => <li><a href={hrefFor(link, hireGroup.title)}>{link}</a></li>)}</ul>
+      </div>
       <div class="footer__group">
         <h2>Get Started</h2>
         <ul>

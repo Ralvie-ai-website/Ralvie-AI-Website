@@ -1,11 +1,20 @@
 # Ralvie AI
 
-Ralvie AI provides two connected products: Ralvie AI Productivity for workplace activity, time, task, project, and analytics context; and Ralvie AI Frontdesk for AI-assisted customer communication across calls, chat, email, SMS, web voice, and forms.
+Ralvie AI provides connected products, including Ralvie Hire (AI recruiting software for AI job descriptions, interview scheduling, AI video interviews and candidate evaluation), and: Ralvie AI Productivity for workplace activity, time, task, project, and analytics context; and Ralvie AI Frontdesk for AI-assisted customer communication across calls, chat, email, SMS, web voice, and forms.
 
 ## Key pages
 
 - https://www.ralvie.ai/productivity/
 - https://www.ralvie.ai/frontdesk/
+- https://www.ralvie.ai/hire/
+- https://www.ralvie.ai/hire/jobs/
+- https://www.ralvie.ai/hire/ai-interview/
+- https://www.ralvie.ai/hire/pipeline/
+- https://www.ralvie.ai/hire/candidates/
+- https://www.ralvie.ai/hire/offers/
+- https://www.ralvie.ai/hire/calendar/
+- https://www.ralvie.ai/hire/engage/
+- https://www.ralvie.ai/hire/dashboard/
 - https://www.ralvie.ai/pricing/
 - https://www.ralvie.ai/blog/
 - https://www.ralvie.ai/sitemap.xml

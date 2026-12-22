@@ -1,0 +1,299 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../Header.astro';
+import Footer from '../Footer.astro';
+import Icon from '../Icon.astro';
+import HireFinalCta from '../HireFinalCta.astro';
+import OtherCoreFeatures from '../productivity/OtherCoreFeatures.astro';
+import { hireFeaturePages, hireFeatureOrder } from '../../data/hireFeaturePages';
+import type { HireFeaturePage, HireShot } from '../../data/hireFeaturePages';
+import '../../styles/productivity-features.css';
+import '../../styles/hire.css';
+import dashboard from '../../assets/hire/hire-dashboard.svg';
+import jobs from '../../assets/hire/hire-jobs.svg';
+import jobCreator from '../../assets/hire/hire-job-creator.svg';
+import pipeline from '../../assets/hire/hire-pipeline.svg';
+import candidates from '../../assets/hire/hire-candidates.svg';
+import aiInterview from '../../assets/hire/hire-ai-interview.svg';
+import evaluation from '../../assets/hire/hire-evaluation.svg';
+import calendar from '../../assets/hire/hire-calendar.svg';
+import offers from '../../assets/hire/hire-offers.svg';
+import engage from '../../assets/hire/hire-engage.svg';
+
+interface Props { page: HireFeaturePage }
+const { page } = Astro.props;
+const shots: Record<HireShot, { src: string }> = { dashboard, jobs, 'job-creator': jobCreator, pipeline, candidates, 'ai-interview': aiInterview, evaluation, calendar, offers, engage };
+type Variant = 'split' | 'split-r' | 'stacked' | 'cards' | 'chips';
+const storyLayouts: Record<string, Variant[]> = {
+  jobs: ['split', 'stacked', 'cards'],
+  'ai-interview': ['stacked', 'split-r', 'chips'],
+  pipeline: ['chips', 'split', 'cards'],
+  candidates: ['split-r', 'cards', 'stacked'],
+  offers: ['cards', 'split', 'stacked'],
+  calendar: ['chips', 'stacked', 'split-r'],
+  engage: ['split', 'chips', 'stacked'],
+  dashboard: ['stacked', 'cards', 'split'],
+};
+type Look = { hero: string; hl: string; cmp: string; proc: string; ctl: string; faq: string };
+const looks: Record<string, Look> = {
+  jobs: { hero: 'split', hl: 'grid', cmp: 'default', proc: 'row', ctl: 'default', faq: 'default' },
+  'ai-interview': { hero: 'center', hl: 'list', cmp: 'split', proc: 'timeline', ctl: 'center', faq: 'center' },
+  pipeline: { hero: 'reverse', hl: 'bento', cmp: 'flip', proc: 'grid2', ctl: 'light', faq: 'equal' },
+  candidates: { hero: 'wide', hl: 'rows', cmp: 'center', proc: 'grid2', ctl: 'light', faq: 'center' },
+  offers: { hero: 'reverse', hl: 'tiles', cmp: 'split', proc: 'timeline', ctl: 'default', faq: 'equal' },
+  calendar: { hero: 'center', hl: 'bento', cmp: 'flip', proc: 'row', ctl: 'light', faq: 'default' },
+  engage: { hero: 'wide', hl: 'list', cmp: 'center', proc: 'grid2', ctl: 'center', faq: 'equal' },
+  dashboard: { hero: 'split', hl: 'rows', cmp: 'flip', proc: 'timeline', ctl: 'light', faq: 'center' },
+};
+const look = looks[page.key];
+const url = `https://www.ralvie.ai/hire/${page.key}/`;
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: page.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.ralvie.ai/' },
+  { '@type': 'ListItem', position: 2, name: 'Ralvie Hire', item: 'https://www.ralvie.ai/hire/' },
+  { '@type': 'ListItem', position: 3, name: page.name, item: url },
+] };
+const navItems = hireFeatureOrder.map((key) => ({ key, icon: hireFeaturePages[key].icon, title: hireFeaturePages[key].name, text: hireFeaturePages[key].tagline }));
+---
+
+<Layout title={page.title} description={page.description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(crumbs)} />
+  </Fragment>
+  <Header title="Ralvie AI" theme="light" />
+  <main class={`pf-page hf-page hf-h-${look.hero} hf-hl-${look.hl} hf-cmp-${look.cmp} hf-pr-${look.proc} hf-ct-${look.ctl} hf-fq-${look.faq}`}>
+    <section class="pf-hero">
+      <div class="pf-mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="pf-shell pf-hero-grid">
+        <div class="pf-hero-copy pf-reveal">
+          <span class="pf-eyebrow"><i></i>{page.eyebrow}</span>
+          <h1 set:html={page.heroTitle}></h1>
+          <p>{page.heroLead}</p>
+          <div class="pf-actions"><a href="https://me.ralvie.ai/auth/signup" target="_blank" rel="noopener noreferrer">Start Free Trial <Icon name="arrow-right" /></a><a href="/book-demo"><Icon name="calendar" /> Book a Demo</a></div>
+        </div>
+        <div class="pf-hero-product pf-reveal">
+          <div class="hf-shot"><img src={shots[page.heroShot].src} width="1360" height="920" alt={page.heroAlt} loading="eager" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pf-section pf-intro">
+      <div class="pf-shell pf-intro-grid">
+        <div><span class="pf-eyebrow">{page.introEyebrow}</span><h2 set:html={page.introTitle}></h2></div>
+        <p>{page.introText}</p>
+      </div>
+      <div class="pf-shell pf-highlight-grid">{page.highlights.map(([icon, title, text], index) => <article class={`pf-highlight tint-${index + 1}`}><span><Icon name={icon} /></span><h3>{title}</h3><p>{text}</p></article>)}</div>
+    </section>
+
+    <section class="pf-section pf-stories">
+      <div class="pf-shell">{page.stories.map((story, index) => {
+        const variant = storyLayouts[page.key][index];
+        const shot = <div class="hf-shot"><img src={shots[story.shot].src} width="1360" height="920" alt={story.alt} loading="lazy" /></div>;
+        return variant === 'stacked' ? (
+          <article class="hf-story hf-stacked">
+            <div class="hf-stacked-head"><span class="pf-eyebrow">{story.eyebrow}</span><h2 set:html={story.title}></h2><p>{story.text}</p></div>
+            <div class="hf-stacked-shot">{shot}</div>
+            <ul class="hf-points hf-points-row">{story.points.map((point) => <li>{point}</li>)}</ul>
+          </article>
+        ) : variant === 'cards' ? (
+          <article class="hf-story hf-cards">
+            <div class="hf-cards-copy">
+              <span class="pf-eyebrow">{story.eyebrow}</span><h2 set:html={story.title}></h2><p>{story.text}</p>
+              <ol class="hf-point-cards">{story.points.map((point, i) => <li><b>0{i + 1}</b><span>{point}</span></li>)}</ol>
+            </div>
+            <div class="hf-cards-shot">{shot}</div>
+          </article>
+        ) : variant === 'chips' ? (
+          <article class="hf-story hf-chips">
+            <div class="hf-chips-shot">{shot}</div>
+            <div class="hf-chips-body">
+              <div><span class="pf-eyebrow">{story.eyebrow}</span><h2 set:html={story.title}></h2></div>
+              <div><p>{story.text}</p><div class="hf-chip-row">{story.points.map((point) => <span>{point}</span>)}</div></div>
+            </div>
+          </article>
+        ) : (
+          <article class:list={['pf-story', variant === 'split-r' && 'reverse']}>
+            <div class="pf-story-copy">
+              <span class="pf-eyebrow">{story.eyebrow}</span>
+              <h2 set:html={story.title}></h2>
+              <p>{story.text}</p>
+              <ul class="hf-points">{story.points.map((point) => <li>{point}</li>)}</ul>
+            </div>
+            <div class="pf-story-screen">{shot}</div>
+          </article>
+        );
+      })}</div>
+    </section>
+
+    <OtherCoreFeatures
+      current={page.key}
+      items={navItems}
+      basePath="/hire"
+      overview={{ icon: 'sparkles', title: 'Ralvie Hire', text: 'Explore the complete AI recruiting platform, from job creation and AI interviews to offers and analytics.', href: '/hire' }}
+      headTitle="Explore the rest of the <em><span>connected<br />Ralvie Hire platform.</span></em>"
+      headText="Every capability shares the same candidate record and hiring context, so jobs, interviews, evaluations, offers and analytics work together as one connected recruitment workflow."
+    />
+
+    <section class="pf-section pf-compare-section">
+      <div class="pf-shell pf-compare-grid">
+        <div><span class="pf-eyebrow">A clearer way to hire</span><h2>Move from scattered tools to <em><span>one connected workflow.</span></em></h2><p>Keep control of your hiring process while removing the repetitive work around it.</p></div>
+        {look.cmp === 'split' ? (<div class="hf-cmp-panels"><div class="hf-cmp-before"><h3>Before</h3><ul>{page.comparison.map(([before]) => <li><Icon name="x-mark" />{before}</li>)}</ul></div><div class="hf-cmp-after"><h3>With Ralvie Hire</h3><ul>{page.comparison.map(([, after]) => <li><Icon name="check" />{after}</li>)}</ul></div></div>) : (<div class="pf-compare">{page.comparison.map(([before, after]) => <article><span><Icon name="x-mark" />{before}</span><b><Icon name="check" />{after}</b></article>)}</div>)}
+      </div>
+    </section>
+
+    <section class="pf-section pf-process-section">
+      <div class="pf-shell"><div class="pf-section-head"><span class="pf-eyebrow">How it works</span><h2>From first step to <em><span>confident decision.</span></em></h2></div><div class="pf-process">{page.process.map((step, index) => <article><span>0{index + 1}</span><h3>{step}</h3>{index < page.process.length - 1 && <i><Icon name="arrow-right" /></i>}</article>)}</div></div>
+    </section>
+
+    <section class="pf-section pf-responsible"><div class="pf-shell"><div class="pf-responsible-card"><div><span class="pf-responsible-label">{page.control.eyebrow}</span><h2 set:html={page.control.title}></h2><p>{page.control.text}</p></div><div>{page.control.points.map((point, index) => <article><span>0{index + 1}</span><p>{point}</p></article>)}</div></div></div></section>
+
+    <section class="pf-section pf-faq">
+      <div class="pf-shell pf-faq-grid">
+        <div class="pf-faq-primary">
+          <div class="pf-faq-intro">
+            <span class="pf-faq-label">Frequently asked questions</span>
+            <h2>{page.name}, <em><span>explained.</span></em></h2>
+            <p>Clear answers about how {page.name} works in Ralvie Hire.</p>
+          </div>
+          {page.faqs[0] && <details open><summary>{page.faqs[0][0]}<span aria-hidden="true">+</span></summary><p>{page.faqs[0][1]}</p></details>}
+        </div>
+        <div class="pf-faq-list">
+          {page.faqs.slice(1).map(([question, answer]) => <details><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}
+        </div>
+      </div>
+    </section>
+
+    <HireFinalCta />
+  </main>
+  <Footer theme="light" />
+</Layout>
+
+<style is:global>
+  .hf-page .hf-shot { position: relative; border-radius: 28px; box-shadow: 0 30px 70px rgba(60, 60, 140, .2); }
+  .hf-page .hf-shot img { display: block; width: 100%; height: auto; border-radius: 28px; }
+  .hf-page .pf-hero-product { transform: none; }
+  .hf-page .hf-points { display: grid; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
+  .hf-page .hf-points li { position: relative; padding-left: 32px; color: #3b3f66; font-size: 15px; font-weight: 600; line-height: 1.5; }
+  .hf-page .hf-points li::before { content: ''; position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #4a6cf3, #7b5cf0); box-shadow: 0 4px 10px rgba(88, 92, 240, .3); }
+  .hf-page .hf-points li::after { content: ''; position: absolute; left: 7px; top: 7px; width: 8px; height: 4.5px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translate(1px, -1px); }
+  .hf-page .pf-story-screen { width: 100%; max-width: none; }
+  /* story layout variants */
+  .hf-page .hf-story { padding: 5rem 0; border-bottom: 1px solid var(--pf-line); }
+  .hf-page .hf-story h2 { font-size: clamp(30px, 3.2vw, 46px); line-height: 1.08; letter-spacing: -0.04em; font-weight: 400; margin: 1rem 0 1.1rem; }
+  .hf-page .hf-story p { color: var(--pf-muted); font-size: 15px; line-height: 1.75; }
+  .hf-page .hf-stacked-head { max-width: 780px; margin: 0 auto; text-align: center; }
+  .hf-page .hf-stacked-shot { max-width: 1040px; margin: 3rem auto 0; }
+  .hf-page .hf-points-row { grid-template-columns: repeat(3, 1fr); max-width: 1040px; margin: 2.2rem auto 0; gap: 18px 28px; }
+  .hf-page .hf-cards { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 4rem; align-items: center; }
+  .hf-page .hf-point-cards { display: grid; gap: 12px; margin: 26px 0 0; padding: 0; list-style: none; }
+  .hf-page .hf-point-cards li { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border: 1px solid var(--pf-line); border-radius: 18px; background: linear-gradient(145deg, #fff, #f8f7ff); box-shadow: 0 10px 26px rgba(42, 48, 92, .05); color: #2d3157; font-size: 14.5px; font-weight: 600; }
+  .hf-page .hf-point-cards b { display: grid; place-items: center; flex: 0 0 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #4a6cf3, #7b5cf0); color: #fff; font-size: 13px; }
+  .hf-page .hf-chips-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: start; margin-top: 3rem; }
+  .hf-page .hf-chips-body h2 { margin-top: 1rem; }
+  .hf-page .hf-chip-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .hf-page .hf-chip-row span { padding: 10px 16px; border: 1px solid rgba(88, 92, 240, .2); border-radius: 999px; background: #f4f3ff; color: #4d3cc2; font-size: 13.5px; font-weight: 700; }
+  /* ---- per-page section looks ---- */
+  @media (min-width: 1001px) {
+    /* hero */
+    .hf-page.hf-h-reverse .pf-hero-grid { grid-template-columns: minmax(620px, 1.17fr) minmax(0, .83fr); }
+    .hf-page.hf-h-reverse .pf-hero-copy { order: 2; }
+    .hf-page.hf-h-reverse .pf-hero-product { order: 1; justify-self: start; margin: 0 0 0 -3rem; }
+    .hf-page.hf-h-center .pf-hero-grid { grid-template-columns: 1fr; gap: 3rem; text-align: center; }
+    .hf-page.hf-h-center .pf-hero-copy { max-width: 860px; margin: 0 auto; }
+    .hf-page.hf-h-center .pf-hero-copy > p { margin-inline: auto; }
+    .hf-page.hf-h-center .pf-actions { justify-content: center; }
+    .hf-page.hf-h-center .pf-hero-product { width: 100%; max-width: 1020px; margin: 0 auto !important; }
+    .hf-page.hf-h-wide .pf-hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .hf-page.hf-h-wide .pf-hero-copy { max-width: none; display: grid; grid-template-columns: 1.15fr .85fr; column-gap: 5rem; align-items: end; }
+    .hf-page.hf-h-wide .pf-hero-copy .pf-eyebrow { grid-column: 1 / -1; justify-self: start; }
+    .hf-page.hf-h-wide .pf-hero-copy h1 { grid-column: 1; grid-row: 2 / span 2; }
+    .hf-page.hf-h-wide .pf-hero-copy > p { grid-column: 2; grid-row: 2; margin: 0; }
+    .hf-page.hf-h-wide .pf-hero-copy .pf-actions { grid-column: 2; grid-row: 3; }
+    .hf-page.hf-h-wide .pf-hero-product { width: 100%; max-width: 1080px; margin: 0 auto !important; }
+    /* compare */
+    .hf-page.hf-cmp-flip .pf-compare-grid { grid-template-columns: 1.15fr .85fr; }
+    .hf-page.hf-cmp-flip .pf-compare-grid > div:first-child { order: 2; }
+    .hf-page.hf-cmp-center .pf-compare-grid { grid-template-columns: 1fr; gap: 2.5rem; text-align: center; }
+    .hf-page.hf-cmp-center .pf-compare-grid > div:first-child p { max-width: 640px; margin-inline: auto; }
+    .hf-page.hf-cmp-center .pf-compare { max-width: 940px; width: 100%; margin: 0 auto; text-align: left; }
+    .hf-page.hf-cmp-split .pf-compare-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    /* control */
+    .hf-page.hf-ct-center .pf-responsible-card { grid-template-columns: 1fr; gap: 2.5rem; text-align: center; }
+    .hf-page.hf-ct-center .pf-responsible-card > div:last-child { grid-template-columns: repeat(3, 1fr); text-align: left; }
+    .hf-page.hf-ct-center .pf-responsible-card > div:first-child { max-width: 760px; margin: 0 auto; }
+    .hf-page.hf-ct-light .pf-responsible-card > div:first-child { order: 2; }
+    /* faq */
+    .hf-page.hf-fq-center .pf-faq-grid, .hf-page.hf-fq-equal .pf-faq-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hf-page.hf-fq-center .pf-faq-grid { max-width: 860px; margin-inline: auto; }
+    .hf-page.hf-fq-center .pf-faq-intro { max-width: none; width: 100%; margin-inline: auto; text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .hf-page.hf-fq-center .pf-faq-intro h2, .hf-page.hf-fq-center .pf-faq-intro p { max-width: none; text-align: center; margin-inline: auto; }
+    .hf-page.hf-fq-equal .pf-faq-list { grid-template-columns: 1fr 1fr; align-items: start; gap: 1rem 1.5rem; }
+    .hf-page.hf-fq-equal .pf-faq-primary > details { margin-top: 2rem; }
+  }
+  /* highlights */
+  .hf-page.hf-hl-list .pf-highlight-grid { grid-template-columns: 1fr 1fr; }
+  .hf-page.hf-hl-list .pf-highlight { display: grid; grid-template-columns: 56px 1fr; column-gap: 18px; align-items: start; min-height: 0; }
+  .hf-page.hf-hl-list .pf-highlight > span { grid-row: 1 / span 2; }
+  .hf-page.hf-hl-list .pf-highlight h3, .hf-page.hf-hl-list .pf-highlight p { margin: 0; }
+  .hf-page.hf-hl-list .pf-highlight p { margin-top: 6px; }
+  .hf-page.hf-hl-rows .pf-intro-grid, .hf-page.hf-hl-tiles .pf-intro-grid { grid-template-columns: 1fr; gap: 1.2rem; text-align: center; justify-items: center; }
+  .hf-page.hf-hl-rows .pf-intro-grid > p, .hf-page.hf-hl-tiles .pf-intro-grid > p { max-width: 680px; }
+  .hf-page.hf-hl-rows .pf-highlight-grid { grid-template-columns: 1fr; gap: .8rem; max-width: 980px; }
+  .hf-page.hf-hl-rows .pf-highlight { display: grid; grid-template-columns: 56px 260px 1fr; column-gap: 24px; align-items: center; min-height: 0; padding: 20px 26px; }
+  .hf-page.hf-hl-rows .pf-highlight h3, .hf-page.hf-hl-rows .pf-highlight p { margin: 0; }
+  .hf-page.hf-hl-bento .pf-highlight-grid { grid-template-columns: repeat(3, 1fr); grid-auto-flow: dense; }
+  .hf-page.hf-hl-bento .pf-highlight:first-child { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; justify-content: flex-end; padding: 36px; min-height: 280px; }
+  .hf-page.hf-hl-bento .pf-highlight:first-child h3 { font-size: 26px; line-height: 1.15; }
+  .hf-page.hf-hl-bento .pf-highlight:first-child p { font-size: 15.5px; max-width: 520px; }
+  .hf-page.hf-hl-tiles .pf-highlight-grid { gap: 2.2rem 2rem; }
+  .hf-page.hf-hl-tiles .pf-highlight { text-align: center; background: none; border: 0; border-top: 3px solid #6c63f0; border-radius: 0; box-shadow: none; padding: 28px 8px 0; }
+  .hf-page.hf-hl-tiles .pf-highlight::after { display: none; }
+  .hf-page.hf-hl-tiles .pf-highlight > span { margin-inline: auto; }
+  /* compare split panels */
+  .hf-page .hf-cmp-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .hf-page .hf-cmp-panels > div { padding: 32px; border-radius: 26px; }
+  .hf-page .hf-cmp-panels h3 { margin: 0 0 18px; font-size: 20px; font-weight: 500; }
+  .hf-page .hf-cmp-panels ul { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .hf-page .hf-cmp-panels li { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; line-height: 1.5; }
+  .hf-page .hf-cmp-panels li svg { flex: 0 0 18px; width: 18px; margin-top: 2px; }
+  .hf-page .hf-cmp-before { background: #fff; border: 1px dashed #cfd2e3; color: #8a8fa6; }
+  .hf-page .hf-cmp-after { background: linear-gradient(145deg, #4a5fe0, #7b5cf0); color: #fff; box-shadow: 0 24px 50px rgba(88, 92, 240, .28); }
+  .hf-page .hf-cmp-after h3 { color: #fff; }
+  .hf-page .hf-cmp-after li { font-weight: 600; }
+  /* process */
+  .hf-page.hf-pr-timeline .pf-process { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; gap: 0; position: relative; }
+  .hf-page.hf-pr-timeline .pf-process::before { content: ''; position: absolute; left: 29px; top: 20px; bottom: 20px; width: 2px; background: linear-gradient(#6c63f0, #cfd0f5); }
+  .hf-page.hf-pr-timeline .pf-process article { display: grid; grid-template-columns: 60px 1fr; align-items: center; min-height: 0; padding: 18px 0; border: 0; background: none; box-shadow: none; }
+  .hf-page.hf-pr-timeline .pf-process article > span { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #fff; border: 2px solid #6c63f0; position: relative; z-index: 1; font-size: 14px; }
+  .hf-page.hf-pr-timeline .pf-process h3 { margin: 0 0 0 24px; font-size: 18px; font-weight: 500; }
+  .hf-page.hf-pr-timeline .pf-process article > i { display: none; }
+  .hf-page.hf-pr-timeline .pf-section-head { text-align: center; }
+  .hf-page.hf-pr-grid2 .pf-process { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .hf-page.hf-pr-grid2 .pf-process article { min-height: 170px; padding: 28px 30px; }
+  .hf-page.hf-pr-grid2 .pf-process article > span { font-size: 44px; font-weight: 300; line-height: 1; opacity: .5; }
+  .hf-page.hf-pr-grid2 .pf-process h3 { margin-top: 1.4rem; font-size: 19px; font-weight: 500; }
+  .hf-page.hf-pr-grid2 .pf-process article > i { display: none; }
+  /* control light */
+  .hf-page.hf-ct-light .pf-responsible-card { color: #2d3157; background: linear-gradient(145deg, #f7f6ff, #eef2ff 60%, #f7f0ff); border: 1px solid #e3e1fa; box-shadow: 0 24px 60px rgba(70, 60, 160, .1); }
+  .hf-page.hf-ct-light .pf-responsible-card h2 { color: #1f2350; }
+  .hf-page.hf-ct-light .pf-responsible-card > div > p { color: #5d6285; }
+  .hf-page.hf-ct-light .pf-responsible-label { color: #5b43d6 !important; -webkit-text-fill-color: #5b43d6 !important; }
+  .hf-page.hf-ct-light .pf-responsible-card article { background: #fff; border-color: #e6e4fb; box-shadow: 0 8px 22px rgba(70, 60, 160, .06); }
+  .hf-page.hf-ct-light .pf-responsible-card article span { background: #efecff; color: #5b43d6; }
+  .hf-page.hf-ct-light .pf-responsible-card article p { color: #3b3f66; }
+  @media (max-width: 1000px) {
+    .hf-page .hf-cmp-panels { grid-template-columns: 1fr; }
+    .hf-page.hf-hl-list .pf-highlight-grid, .hf-page.hf-hl-bento .pf-highlight-grid, .hf-page.hf-hl-tiles .pf-highlight-grid { grid-template-columns: 1fr; }
+    .hf-page.hf-hl-bento .pf-highlight:first-child { grid-column: auto; grid-row: auto; min-height: 0; padding: 26px; }
+    .hf-page.hf-hl-rows .pf-highlight { grid-template-columns: 52px 1fr; }
+    .hf-page.hf-hl-rows .pf-highlight p { grid-column: 1 / -1; margin-top: 10px; }
+    .hf-page.hf-pr-grid2 .pf-process { grid-template-columns: 1fr; }
+    .hf-page.hf-fq-equal .pf-faq-list { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 900px) {
+    .hf-page .hf-cards, .hf-page .hf-chips-body { grid-template-columns: 1fr; gap: 2rem; }
+    .hf-page .hf-points-row { grid-template-columns: 1fr; }
+    .hf-page .hf-story { padding: 3rem 0; }
+  }
+</style>
